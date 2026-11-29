@@ -11,14 +11,14 @@ const DL_BASE = `https://github.com/${REPO}/releases`;
 const FALLBACK = {
   ok: true,
   source: "fallback",
-  mobileVersion: "2.1.0",
-  windowsVersion: "2.2.0",
-  mobileTag: "v2.1.0",
-  windowsTag: "windows-v2.2.0",
+  mobileVersion: "2.2.4",
+  windowsVersion: "2.3.5",
+  mobileTag: "v2.2.4",
+  windowsTag: "windows-v2.3.5",
   assets: {
     androidUniversal: {
       url: `${DL_BASE}/latest/download/Lume-TV-Android.apk`,
-      sizeMb: "49,2"
+      sizeMb: "49,3"
     },
     androidArm64: {
       url: `${DL_BASE}/latest/download/Lume-TV-ARM64.apk`,
@@ -30,20 +30,21 @@ const FALLBACK = {
     },
     iphone: {
       url: `${DL_BASE}/latest/download/Lume-TV-iPhone.ipa`,
-      sizeMb: "46,0"
+      file: "Lume-TV-2.2.2-iPhone.ipa",
+      sizeMb: "46,1"
     },
     windowsInstaller: {
-      url: `${DL_BASE}/download/windows-v2.2.0/Instalar-Lume-TV-2.2.0.exe`,
-      file: "Instalar-Lume-TV-2.2.0.exe",
-      sizeMb: "95,2"
+      url: `${DL_BASE}/download/windows-v2.3.5/Instalar-Lume-TV-2.3.5.exe`,
+      file: "Instalar-Lume-TV-2.3.5.exe",
+      sizeMb: "91,5"
     },
     windowsPortable64: {
-      url: `${DL_BASE}/download/windows-v2.2.0/LumeTV-2.2.0-Win64.zip`,
-      sizeMb: "63,9"
+      url: `${DL_BASE}/download/windows-v2.3.5/LumeTV-2.3.5-Win64.zip`,
+      sizeMb: "61,1"
     },
     windowsPortable32: {
-      url: `${DL_BASE}/download/windows-v2.2.0/LumeTV-2.2.0-Win7-x86.zip`,
-      sizeMb: "59,8"
+      url: `${DL_BASE}/download/windows-v2.3.5/LumeTV-2.3.5-Win7-x86.zip`,
+      sizeMb: "57,0"
     }
   }
 };
@@ -127,6 +128,7 @@ export async function onRequestGet() {
         },
         iphone: {
           url: aIos?.browser_download_url || `${DL_BASE}/latest/download/Lume-TV-iPhone.ipa`,
+          file: aIos?.name || FALLBACK.assets.iphone.file,
           sizeMb: fmtMb(aIos?.size, FALLBACK.assets.iphone.sizeMb)
         },
         windowsInstaller: {

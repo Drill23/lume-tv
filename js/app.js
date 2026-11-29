@@ -15,8 +15,8 @@
   // 1. Dados da Central de Downloads (links oficiais + sincronizados automaticamente com GitHub)
   const DOWNLOADS = {
     android: {
-      badge: "● Versão 2.1.0",
-      size: "APK Universal · 49,2 MB",
+      badge: "● Versão 2.2.4",
+      size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Celular & Tablet Android",
       desc: "Baixe o player direto no celular ou aponte a câmera para o QR Code ao lado. Compatível com qualquer celular, tablet Android ou Fire Stick (API 25+).",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk",
@@ -38,7 +38,7 @@
       showQrSwitch: true
     },
     firestick: {
-      badge: "● Versão 2.1.0",
+      badge: "● Versão 2.2.4",
       size: "APK 32 bits Leve · 25,9 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
       desc: "Compilação leve compatível até com Fire Stick mais antigo (API 25+), rodando seus vídeos em PT-BR com fluidez e áudio FFmpeg.",
@@ -46,7 +46,7 @@
       mainLabel: "Baixar versão Fire Stick (.apk)",
       variants: [
         {
-          label: "Universal (49,2 MB)",
+          label: "Universal (49,3 MB)",
           url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk"
         }
       ],
@@ -61,8 +61,8 @@
       showQrSwitch: false
     },
     androidtv: {
-      badge: "● Versão 2.1.0",
-      size: "APK Universal · 49,2 MB",
+      badge: "● Versão 2.2.4",
+      size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Android TV & Google TV",
       desc: "Interface feita para o controle remoto com Top 10 da semana, capas em PT-BR, YouTube na barra superior e áudio FFmpeg.",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk",
@@ -79,24 +79,24 @@
       showQrSwitch: false
     },
     windows: {
-      badge: "● Versão 2.2.0",
-      size: "Instalador Universal · 95,2 MB",
+      badge: "● Versão 2.3.5",
+      size: "Instalador Universal · 91,5 MB",
       title: "Lume TV Player para Windows (7 ao 11)",
       desc: "App nativo com player acoplado. Roda liso no Windows 11, 10, 8 e até em PCs antigos com Windows 7 (inclusive sem SP1) e atualiza por cima sem erro.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.2.0/Instalar-Lume-TV-2.2.0.exe",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.5/Instalar-Lume-TV-2.3.5.exe",
       mainLabel: "Baixar Instalador Windows (.exe)",
       variants: [
         {
-          label: "Portátil x64 (63,9 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.2.0/LumeTV-2.2.0-Win64.zip"
+          label: "Portátil x64 (61,1 MB)",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.5/LumeTV-2.3.5-Win64.zip"
         },
         {
-          label: "Portátil Win7 32-bit (59,8 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.2.0/LumeTV-2.2.0-Win7-x86.zip"
+          label: "Portátil Win7 32-bit (57,0 MB)",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.5/LumeTV-2.3.5-Win7-x86.zip"
         }
       ],
       steps: [
-        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.2.0.exe</code>.",
+        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.3.5.exe</code>.",
         "Se aparecer a tela azul do SmartScreen, clique em <strong>Mais informações → Executar assim mesmo</strong>.",
         `Abra o Lume TV pela Área de Trabalho e digite o código <strong class="mono">HJUZJ4</strong>.`
       ],
@@ -106,15 +106,15 @@
       showQrSwitch: false
     },
     iphone: {
-      badge: "● Versão 2.1.0",
-      size: "Pacote iOS (.ipa) · 46,0 MB",
+      badge: "● Versão 2.2.2",
+      size: "Pacote iOS (.ipa) · 46,1 MB",
       title: "Lume TV Player para iPhone (iOS)",
       desc: "Visual Liquid Glass nativo, Picture-in-Picture (PiP), capas e títulos em PT-BR, Top 10 da semana e YouTube no topo.",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-iPhone.ipa",
       mainLabel: "Baixar Lume TV iPhone (.ipa)",
       variants: [],
       steps: [
-        "Baixe o arquivo oficial <code>Lume-TV-2.1.0-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
+        "Baixe o arquivo oficial <code>Lume-TV-2.2.2-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
         "Instale via <strong>SideStore + LocalDevVPN</strong> ou dentro do <strong>LiveContainer</strong> (veja o guia ilustrado abaixo).",
         `Abra o Lume TV no iPhone e ative com o código <strong class="mono">HJUZJ4</strong>.`
       ],
@@ -1494,10 +1494,11 @@
       if (wVars.length) DOWNLOADS.windows.variants = wVars;
     }
     if (a.iphone) {
-      DOWNLOADS.iphone.badge = `● Versão ${mv}`;
+      const iv = (String(a.iphone.file || "").match(/(\d+\.\d+\.\d+)/) || [])[1] || mv;
+      DOWNLOADS.iphone.badge = `● Versão ${iv}`;
       DOWNLOADS.iphone.size = `Pacote iOS (.ipa) · ${a.iphone.sizeMb} MB`;
       DOWNLOADS.iphone.mainUrl = a.iphone.url;
-      DOWNLOADS.iphone.steps[0] = `Baixe o arquivo oficial <code>Lume-TV-${mv}-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.`;
+      DOWNLOADS.iphone.steps[0] = `Baixe o arquivo oficial <code>${a.iphone.file || `Lume-TV-${mv}-iPhone.ipa`}</code> pelo Safari e salve em <strong>Arquivos</strong>.`;
     }
 
     document.querySelectorAll("[data-mobile-version]").forEach((el) => { el.textContent = mv; });
@@ -1514,7 +1515,8 @@
         const data = await res.json();
         if (data && data.assets) {
           applyReleaseManifest(data);
-          return;
+          // a função do site esbarrou no limite do GitHub e devolveu o reserva: tenta direto pelo navegador
+          if (data.source === "github") return;
         }
       }
     } catch (_) {}
@@ -1528,8 +1530,8 @@
       const wRel = list.find((r) => !r.draft && !r.prerelease && /^windows-v(\d+\.\d+\.\d+)$/.test(String(r.tag_name || "")));
       const mb = (bytes, fb) => (Number.isFinite(bytes) && bytes > 0) ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : fb;
       const pick = (rel, re) => (Array.isArray(rel?.assets) ? rel.assets.find((x) => re.test(String(x?.name || ""))) : null);
-      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.1.0";
-      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.2.0";
+      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.2.4";
+      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.3.5";
       const aUni = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?Android\.apk$/i);
       const aArm = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?ARM64\.apk$/i);
       const aFs = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?FireStick\.apk$/i);
@@ -1544,7 +1546,7 @@
           androidUniversal: { url: aUni?.browser_download_url || DOWNLOADS.android.mainUrl, sizeMb: mb(aUni?.size, "49,2") },
           androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[0].url, sizeMb: mb(aArm?.size, "25,3") },
           fireStick: { url: aFs?.browser_download_url || DOWNLOADS.firestick.mainUrl, sizeMb: mb(aFs?.size, "25,9") },
-          iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, sizeMb: mb(aIos?.size, "46,0") },
+          iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, file: aIos?.name, sizeMb: mb(aIos?.size, "46,1") },
           windowsInstaller: { url: wExe?.browser_download_url || DOWNLOADS.windows.mainUrl, file: wExe?.name || `Instalar-Lume-TV-${wv}.exe`, sizeMb: mb(wExe?.size, "95,2") },
           windowsPortable64: { url: wZip64?.browser_download_url || DOWNLOADS.windows.variants[0].url, sizeMb: mb(wZip64?.size, "63,9") },
           windowsPortable32: { url: wZip32?.browser_download_url || DOWNLOADS.windows.variants[1].url, sizeMb: mb(wZip32?.size, "59,8") }
