@@ -35,7 +35,8 @@
       qr: "assets/qr/qr-android.svg",
       qrTitle: "Aponte a câmera do celular",
       qrSub: "Baixa o instalador oficial do player Android direto no telefone.",
-      showQrSwitch: true
+      showQrSwitch: true,
+      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "O Android não deixa instalar uma versão mais antiga por cima da atual: desinstale o Lume TV primeiro (segure o ícone → <strong>Desinstalar</strong>), instale a anterior e entre de novo com o seu código. Se o app avisar de atualização, toque em <strong>Agora não</strong> até sair a correção." }
     },
     firestick: {
       badge: "● Versão 2.2.4",
@@ -58,7 +59,8 @@
       qr: "assets/qr/qr-firestick.svg",
       qrTitle: "QR Code · Fire TV Stick (25,9 MB)",
       qrSub: "Link direto da versão leve 32 bits para Fire Stick (API 25+).",
-      showQrSwitch: false
+      showQrSwitch: false,
+      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk", note: "No Fire Stick, desinstale o Lume TV atual primeiro (<strong>Configurações → Aplicativos → Gerenciar aplicativos instalados → Lume TV → Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code> e entre de novo com o seu código." }
     },
     androidtv: {
       badge: "● Versão 2.2.4",
@@ -76,7 +78,8 @@
       qr: "assets/qr/qr-android.svg",
       qrTitle: "QR Code · Android TV (49,2 MB)",
       qrSub: "Escaneie no celular para baixar e enviar para sua TV.",
-      showQrSwitch: false
+      showQrSwitch: false,
+      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "Na TV, desinstale o Lume TV atual primeiro (Configurações → Apps → Lume TV → <strong>Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code> e entre de novo com o seu código." }
     },
     windows: {
       badge: "● Versão 2.3.5",
@@ -103,7 +106,8 @@
       qr: "assets/qr/qr-site.svg",
       qrTitle: "Abrir lume-tv-be0.pages.dev",
       qrSub: "Compartilhe o link oficial do Lume TV Player.",
-      showQrSwitch: false
+      showQrSwitch: false,
+      previous: { version: "2.3.2", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.2/Instalar-Lume-TV-2.3.2.exe", note: "No Windows, o instalador anterior instala por cima, sem apagar sua conta nem seus dados. Enquanto usa a versão anterior, desligue <strong>Ajustes → Atualização automática</strong> para o app não voltar sozinho para a versão nova." }
     },
     iphone: {
       badge: "● Versão 2.2.2",
@@ -121,7 +125,8 @@
       qr: "assets/qr/qr-site.svg",
       qrTitle: "Abrir página oficial no iPhone",
       qrSub: "Escaneie no iPhone para baixar o pacote .ipa diretamente.",
-      showQrSwitch: false
+      showQrSwitch: false,
+      previous: { version: "2.2.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.0-iPhone.ipa", note: "No iPhone, instale o <code>.ipa</code> anterior pelo SideStore ou pelo LiveContainer, por cima do atual." }
     }
   };
 
@@ -1336,6 +1341,23 @@
     const dlWinNote = document.getElementById("dlWinNote");
     if (dlWinNote) dlWinNote.hidden = key !== "windows";
 
+    // Plano B: versão anterior (se a atual der problema, a pessoa volta para ela e espera a correção)
+    const prevBox = document.getElementById("dlPrev");
+    if (prevBox) {
+      const p = data.previous;
+      prevBox.hidden = !(p && p.url);
+      if (p && p.url) {
+        const pv = document.getElementById("dlPrevVersion");
+        const pb = document.getElementById("dlPrevBtn");
+        const pl = document.getElementById("dlPrevLabel");
+        const pn = document.getElementById("dlPrevNote");
+        if (pv) pv.textContent = p.version;
+        if (pb) pb.href = p.url;
+        if (pl) pl.textContent = `Baixar versão anterior ${p.version}`;
+        if (pn) pn.innerHTML = p.note || "";
+      }
+    }
+
     if (dlSteps) {
       dlSteps.innerHTML = data.steps.map((s) => `<li>${withActiveCode(s)}</li>`).join("");
     }
@@ -1501,11 +1523,44 @@
       DOWNLOADS.iphone.steps[0] = `Baixe o arquivo oficial <code>${a.iphone.file || `Lume-TV-${mv}-iPhone.ipa`}</code> pelo Safari e salve em <strong>Arquivos</strong>.`;
     }
 
+    if (data.previous && typeof data.previous === "object") {
+      Object.keys(data.previous).forEach((k) => {
+        const p = data.previous[k];
+        if (DOWNLOADS[k] && DOWNLOADS[k].previous && p && p.url && p.version) {
+          DOWNLOADS[k].previous.url = p.url;
+          DOWNLOADS[k].previous.version = p.version;
+        }
+      });
+    }
+
     document.querySelectorAll("[data-mobile-version]").forEach((el) => { el.textContent = mv; });
     document.querySelectorAll("[data-windows-version]").forEach((el) => { el.textContent = wv; });
     const pill = document.getElementById("dlSyncPill");
     if (pill) pill.textContent = `✓ GitHub v${mv} · Win v${wv}`;
     selectPlatform(activeDownloadPlatform);
+  }
+
+  // Versão anterior de cada plataforma a partir da lista de releases (a mais nova vem primeiro)
+  function previousFrom(list) {
+    const ok = (r, re) => r && !r.draft && !r.prerelease && re.test(String(r.tag_name || ""));
+    const mob = list.filter((r) => ok(r, /^v\d+\.\d+\.\d+$/));
+    const win = list.filter((r) => ok(r, /^windows-v\d+\.\d+\.\d+$/));
+    const asset = (rel, re) => (rel && Array.isArray(rel.assets) ? rel.assets.find((x) => re.test(String(x.name || ""))) : null);
+    const ver = (name) => ((String(name || "").match(/(\d+\.\d+\.\d+)/) || [])[1] || "");
+    const out = {};
+    const prevMob = mob[1];
+    const uni = asset(prevMob, /^Lume-TV-\d+\.\d+\.\d+-Android\.apk$/i);
+    const fs = asset(prevMob, /^Lume-TV-\d+\.\d+\.\d+-FireStick\.apk$/i);
+    if (uni) { out.android = { version: ver(uni.name), url: uni.browser_download_url }; out.androidtv = out.android; }
+    if (fs) out.firestick = { version: ver(fs.name), url: fs.browser_download_url };
+    const curIos = ver((asset(mob[0], /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i) || {}).name);
+    for (const r of mob.slice(1)) {
+      const a = asset(r, /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i);
+      if (a && ver(a.name) !== curIos) { out.iphone = { version: ver(a.name), url: a.browser_download_url }; break; }
+    }
+    const wExe = asset(win[1], /^Instalar-Lume-TV-.*\.exe$/i);
+    if (wExe) out.windows = { version: ver(wExe.name), url: wExe.browser_download_url };
+    return out;
   }
 
   (async () => {
@@ -1540,6 +1595,7 @@
       const wZip64 = pick(wRel, /^LumeTV-.*-Win64\.zip$/i);
       const wZip32 = pick(wRel, /^LumeTV-.*-Win7-x86\.zip$/i);
       applyReleaseManifest({
+        previous: previousFrom(list),
         mobileVersion: mv,
         windowsVersion: wv,
         assets: {

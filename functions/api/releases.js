@@ -59,6 +59,27 @@ function findAsset(release, regex) {
   return list.find((a) => regex.test(String(a?.name || ""))) || null;
 }
 
+// Versão anterior de cada plataforma (plano B do site): a release logo abaixo da atual.
+function previousFrom(list) {
+  const ok = (r, re) => r && !r.draft && !r.prerelease && re.test(String(r.tag_name || ""));
+  const mob = list.filter((r) => ok(r, /^v\d+\.\d+\.\d+$/));
+  const win = list.filter((r) => ok(r, /^windows-v\d+\.\d+\.\d+$/));
+  const ver = (name) => ((String(name || "").match(/(\d+\.\d+\.\d+)/) || [])[1] || "");
+  const out = {};
+  const uni = findAsset(mob[1], /^Lume-TV-\d+\.\d+\.\d+-Android\.apk$/i);
+  const fs = findAsset(mob[1], /^Lume-TV-\d+\.\d+\.\d+-FireStick\.apk$/i);
+  if (uni) { out.android = { version: ver(uni.name), url: uni.browser_download_url }; out.androidtv = out.android; }
+  if (fs) out.firestick = { version: ver(fs.name), url: fs.browser_download_url };
+  const curIos = ver((findAsset(mob[0], /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i) || {}).name);
+  for (const r of mob.slice(1)) {
+    const a = findAsset(r, /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i);
+    if (a && ver(a.name) !== curIos) { out.iphone = { version: ver(a.name), url: a.browser_download_url }; break; }
+  }
+  const wExe = findAsset(win[1], /^Instalar-Lume-TV-.*\.exe$/i);
+  if (wExe) out.windows = { version: ver(wExe.name), url: wExe.browser_download_url };
+  return out;
+}
+
 function respond(payload) {
   return new Response(JSON.stringify(payload), {
     status: 200,
@@ -113,6 +134,7 @@ export async function onRequestGet() {
       windowsVersion,
       mobileTag: mobileRel ? mobileRel.tag_name : FALLBACK.mobileTag,
       windowsTag: winRel ? winRel.tag_name : FALLBACK.windowsTag,
+      previous: previousFrom(releases),
       assets: {
         androidUniversal: {
           url: aUni?.browser_download_url || `${DL_BASE}/latest/download/Lume-TV-Android.apk`,

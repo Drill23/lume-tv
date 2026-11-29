@@ -3282,3 +3282,40 @@ a:focus-visible,
 
 /* Botão copiar chave Pix (apoie) */
 .support-copy { margin-top: 10px; cursor: pointer; }
+
+
+/* ---------- Versão anterior (plano B) ---------- */
+.dl-prev {
+  margin-bottom: 12px;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 181, 71, 0.08), rgba(255, 107, 107, 0.05));
+  border: 1px solid rgba(255, 181, 71, 0.22);
+}
+.dl-prev[hidden] { display: none; }
+.dl-prev-top { display: flex; gap: 12px; align-items: flex-start; }
+.dl-prev-icon {
+  flex: 0 0 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 181, 71, 0.14); color: var(--amber);
+}
+.dl-prev-icon svg { width: 18px; height: 18px; }
+.dl-prev-copy .howto-label { margin-bottom: 4px; }
+.dl-prev-lead { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-soft); }
+.dl-prev-lead strong { color: var(--text); }
+.dl-prev-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 12px 0 0 46px; padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem; font-weight: 700;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+  color: var(--text);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.dl-prev-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: var(--border-strong); }
+.dl-prev-btn .icon-svg { width: 16px; height: 16px; }
+.dl-prev-note { margin: 10px 0 0 46px; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
+.dl-prev-note:empty { display: none; }
+@media (max-width: 560px) {
+  .dl-prev-btn, .dl-prev-note { margin-left: 0; }
+}
