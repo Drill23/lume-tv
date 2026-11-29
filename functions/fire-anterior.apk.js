@@ -1,25 +1,8 @@
 // Atalho curto para o Downloader: baixa a VERSÃO ANTERIOR do APK (FireStick).
-// Descobre sozinho qual é a release anterior no GitHub; se a consulta falhar, usa a reserva abaixo.
+// Mantém o atalho na versão de reserva publicada no site.
 const REPO = "Drill23/lume-tv-atualizacoes";
-const FALLBACK_APK = "https://github.com/" + REPO + "/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk";
+const PREVIOUS_APK = "https://github.com/" + REPO + "/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk";
 const APK_CONTENT_TYPE = "application/vnd.android.package-archive";
-
-async function previousApk() {
-  try {
-    const res = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=15", {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "LumeTV-Site" },
-      signal: AbortSignal.timeout(3500)
-    });
-    if (!res.ok) return FALLBACK_APK;
-    const list = await res.json();
-    const mob = (Array.isArray(list) ? list : []).filter((r) => !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(String(r.tag_name || "")));
-    const prev = mob[1];
-    const a = prev && (prev.assets || []).find((x) => /^Lume-TV-\d+\.\d+\.\d+-FireStick\.apk$/i.test(String(x.name || "")));
-    return a ? a.browser_download_url : FALLBACK_APK;
-  } catch {
-    return FALLBACK_APK;
-  }
-}
 
 export async function onRequest({ request }) {
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -31,7 +14,7 @@ export async function onRequest({ request }) {
     if (value) headers.set(name, value);
   }
   try {
-    const upstream = await fetch(await previousApk(), { method: request.method, headers });
+    const upstream = await fetch(PREVIOUS_APK, { method: request.method, headers });
     if (upstream.status === 416 && headers.has("Range")) return upstream;
     if (upstream.ok && upstream.headers.get("Content-Type") === APK_CONTENT_TYPE) return upstream;
   } catch {

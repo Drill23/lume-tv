@@ -8,13 +8,24 @@ const REPO = "Drill23/lume-tv-atualizacoes";
 const GH_RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=15`;
 const DL_BASE = `https://github.com/${REPO}/releases`;
 
+// Downloads de reserva escolhidos para cada plataforma.
+const PREVIOUS = {
+  android: { version: "2.2.1", url: `${DL_BASE}/download/v2.2.1/Lume-TV-2.2.1-Android.apk` },
+  androidtv: { version: "2.2.1", url: `${DL_BASE}/download/v2.2.1/Lume-TV-2.2.1-Android.apk` },
+  firestick: { version: "2.2.1", url: `${DL_BASE}/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk` },
+  iphone: { version: "2.2.0", url: `${DL_BASE}/download/v2.2.1/Lume-TV-2.2.0-iPhone.ipa` },
+  windows: { version: "2.3.2", url: `${DL_BASE}/download/windows-v2.3.2/Instalar-Lume-TV-2.3.2.exe` }
+};
+
 const FALLBACK = {
   ok: true,
   source: "fallback",
-  mobileVersion: "2.2.4",
-  windowsVersion: "2.3.5",
-  mobileTag: "v2.2.4",
-  windowsTag: "windows-v2.3.5",
+  mobileVersion: "2.2.6",
+  windowsVersion: "2.3.7",
+  mobileTag: "v2.2.6",
+  windowsTag: "windows-v2.3.7",
+  iosVersion: "2.2.4",
+  previous: PREVIOUS,
   assets: {
     androidUniversal: {
       url: `${DL_BASE}/latest/download/Lume-TV-Android.apk`,
@@ -30,20 +41,20 @@ const FALLBACK = {
     },
     iphone: {
       url: `${DL_BASE}/latest/download/Lume-TV-iPhone.ipa`,
-      file: "Lume-TV-2.2.2-iPhone.ipa",
+      file: "Lume-TV-2.2.4-iPhone.ipa",
       sizeMb: "46,1"
     },
     windowsInstaller: {
-      url: `${DL_BASE}/download/windows-v2.3.5/Instalar-Lume-TV-2.3.5.exe`,
-      file: "Instalar-Lume-TV-2.3.5.exe",
+      url: `${DL_BASE}/download/windows-v2.3.7/Instalar-Lume-TV-2.3.7.exe`,
+      file: "Instalar-Lume-TV-2.3.7.exe",
       sizeMb: "91,5"
     },
     windowsPortable64: {
-      url: `${DL_BASE}/download/windows-v2.3.5/LumeTV-2.3.5-Win64.zip`,
+      url: `${DL_BASE}/download/windows-v2.3.7/LumeTV-2.3.7-Win64.zip`,
       sizeMb: "61,1"
     },
     windowsPortable32: {
-      url: `${DL_BASE}/download/windows-v2.3.5/LumeTV-2.3.5-Win7-x86.zip`,
+      url: `${DL_BASE}/download/windows-v2.3.7/LumeTV-2.3.7-Win7-x86.zip`,
       sizeMb: "57,0"
     }
   }
@@ -57,27 +68,6 @@ function fmtMb(bytes, fallbackMb) {
 function findAsset(release, regex) {
   const list = Array.isArray(release?.assets) ? release.assets : [];
   return list.find((a) => regex.test(String(a?.name || ""))) || null;
-}
-
-// Versão anterior de cada plataforma (plano B do site): a release logo abaixo da atual.
-function previousFrom(list) {
-  const ok = (r, re) => r && !r.draft && !r.prerelease && re.test(String(r.tag_name || ""));
-  const mob = list.filter((r) => ok(r, /^v\d+\.\d+\.\d+$/));
-  const win = list.filter((r) => ok(r, /^windows-v\d+\.\d+\.\d+$/));
-  const ver = (name) => ((String(name || "").match(/(\d+\.\d+\.\d+)/) || [])[1] || "");
-  const out = {};
-  const uni = findAsset(mob[1], /^Lume-TV-\d+\.\d+\.\d+-Android\.apk$/i);
-  const fs = findAsset(mob[1], /^Lume-TV-\d+\.\d+\.\d+-FireStick\.apk$/i);
-  if (uni) { out.android = { version: ver(uni.name), url: uni.browser_download_url }; out.androidtv = out.android; }
-  if (fs) out.firestick = { version: ver(fs.name), url: fs.browser_download_url };
-  const curIos = ver((findAsset(mob[0], /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i) || {}).name);
-  for (const r of mob.slice(1)) {
-    const a = findAsset(r, /^Lume-TV-\d+\.\d+\.\d+-iPhone\.ipa$/i);
-    if (a && ver(a.name) !== curIos) { out.iphone = { version: ver(a.name), url: a.browser_download_url }; break; }
-  }
-  const wExe = findAsset(win[1], /^Instalar-Lume-TV-.*\.exe$/i);
-  if (wExe) out.windows = { version: ver(wExe.name), url: wExe.browser_download_url };
-  return out;
 }
 
 function respond(payload) {
@@ -134,7 +124,8 @@ export async function onRequestGet() {
       windowsVersion,
       mobileTag: mobileRel ? mobileRel.tag_name : FALLBACK.mobileTag,
       windowsTag: winRel ? winRel.tag_name : FALLBACK.windowsTag,
-      previous: previousFrom(releases),
+      iosVersion: (aIos?.name?.match(/\d+\.\d+\.\d+/) || [])[0] || FALLBACK.iosVersion,
+      previous: PREVIOUS,
       assets: {
         androidUniversal: {
           url: aUni?.browser_download_url || `${DL_BASE}/latest/download/Lume-TV-Android.apk`,
