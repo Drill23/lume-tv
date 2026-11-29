@@ -867,7 +867,7 @@
           title: "3. Conclua o instalador em 1 clique",
           desc: "Siga o assistente clicando em <strong>Avançar / Instalar</strong>. No Windows 7/8/10/11 ele configura automaticamente os componentes necessários e cria o atalho na Área de Trabalho.",
           mock: {
-            head: "Instalação · Lume TV 2.2.0",
+            head: "Instalação · Lume TV",
             rows: [
               { label: "Configurando player, certificados e atalho..." }
             ],
@@ -918,8 +918,8 @@
           q: "Erro de DLL no Windows 7 (api-ms-win-crt-runtime-l1-1-0.dll / ucrtbase.dll)",
           intro: "Ocorre no Windows 7 sem Service Pack 1 quando se tenta rodar versão antiga.",
           steps: [
-            "Baixe sempre a versão <strong>2.2.0</strong> aqui do site: ela já embute as <strong>41 DLLs oficiais do Universal CRT</strong> ao lado do player para rodar até no Windows 7 sem SP1.",
-            "Se você atualizou de uma versão antiga, execute o <strong>Instalador Universal 2.2.0 (.exe)</strong> por cima — ele fecha processos antigos com segurança e mantém seus perfis intactos."
+            "Baixe a <strong>versão atual</strong> aqui do site: ela já embute as <strong>41 DLLs oficiais do Universal CRT</strong> ao lado do player para rodar até no Windows 7 sem SP1.",
+            "Se você atualizou de uma versão antiga, execute o <strong>Instalador Universal atual (.exe)</strong> por cima — ele fecha processos antigos com segurança e mantém seus perfis intactos."
           ]
         },
         {
@@ -947,7 +947,7 @@
           intro: "Drivers antigos de vídeo no Windows 7/8 podem rejeitar aceleração padrão.",
           steps: [
             "A versão <strong>2.2.0</strong> já detecta automaticamente Windows 7/8 e aplica fallbacks seguros contra tela preta.",
-            "Se o PC estiver sem WebView2 no Windows 10/11, execute o <strong>Instalador Universal 2.2.0 (.exe)</strong> que ele baixa e instala o runtime oficial automaticamente."
+            "Se o PC estiver sem WebView2 no Windows 10/11, execute o <strong>Instalador Universal atual (.exe)</strong> que ele baixa e instala o runtime oficial automaticamente."
           ]
         },
         {
@@ -964,7 +964,7 @@
           q: "Erro ao instalar a versão nova por cima de uma versão antiga no Windows",
           intro: "Se uma versão antiga deixou o processo aberto em segundo plano, o Windows bloqueia a substituição do arquivo.",
           steps: [
-            "No instalador novo (<strong>2.2.0</strong>), ele já fecha automaticamente processos antigos (<code>LumeTV.exe</code>, <code>mpv.exe</code>, <code>torrserver.exe</code>) antes de atualizar, preservando perfis e preferências.",
+            "No instalador atual, ele já fecha automaticamente processos antigos (<code>LumeTV.exe</code>, <code>mpv.exe</code>, <code>torrserver.exe</code>) antes de atualizar, preservando perfis e preferências.",
             "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-2.3.7.exe</code> por cima normalmente (não precisa desinstalar)."
           ]
         },
@@ -973,7 +973,7 @@
           q: "Tela ficou preta depois de sair do modo Tela Cheia (Fullscreen) ou minimizado",
           intro: "Em alguns drivers de placa de vídeo Windows, alternar tela cheia pausava o redesenho da janela.",
           steps: [
-            "Atualize para a versão <strong>2.2.0</strong>, que corrige definitivamente a tela preta ao restaurar do Fullscreen.",
+            "Atualize para a <strong>versão atual</strong>, que corrige definitivamente a tela preta ao restaurar do Fullscreen.",
             "Se estiver em versão antiga presa agora, aperte <code>Alt + Enter</code> (ou <code>F11</code>) para alternar o modo da janela antes de fechar."
           ]
         },
@@ -982,7 +982,7 @@
           q: "O vídeo toca no Windows, mas sai sem som (ou mudo no HDMI/Bluetooth)",
           intro: "A v2.2.0 adiciona cadeia automática WASAPI → WinMM → SDL e verificação anti-mudo.",
           steps: [
-            "Atualize para a <strong>2.2.0</strong>: se um driver falhar, o player alterna automaticamente para a próxima saída de áudio sem ficar mudo.",
+            "Atualize para a <strong>versão atual</strong>: se um driver falhar, o player alterna automaticamente para a próxima saída de áudio sem ficar mudo.",
             "Confira no canto do relógio do Windows (ícone de alto-falante) se o dispositivo de saída correto (TV HDMI ou fone) está selecionado antes de abrir o vídeo."
           ]
         },
