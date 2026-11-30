@@ -20,11 +20,11 @@ const PREVIOUS = {
 const FALLBACK = {
   ok: true,
   source: "fallback",
-  mobileVersion: "2.2.6",
-  windowsVersion: "2.3.7",
-  mobileTag: "v2.2.6",
-  windowsTag: "windows-v2.3.7",
-  iosVersion: "2.2.4",
+  mobileVersion: "2.2.7",
+  windowsVersion: "2.3.8",
+  mobileTag: "v2.2.7",
+  windowsTag: "windows-v2.3.8",
+  iosVersion: "2.2.5",
   previous: PREVIOUS,
   assets: {
     androidUniversal: {
@@ -33,7 +33,7 @@ const FALLBACK = {
     },
     androidArm64: {
       url: `${DL_BASE}/latest/download/Lume-TV-ARM64.apk`,
-      sizeMb: "25,3"
+      sizeMb: "25,4"
     },
     fireStick: {
       url: `${DL_BASE}/latest/download/Lume-TV-FireStick.apk`,
@@ -41,21 +41,21 @@ const FALLBACK = {
     },
     iphone: {
       url: `${DL_BASE}/latest/download/Lume-TV-iPhone.ipa`,
-      file: "Lume-TV-2.2.4-iPhone.ipa",
-      sizeMb: "46,1"
+      file: "Lume-TV-2.2.5-iPhone.ipa",
+      sizeMb: "46,2"
     },
     windowsInstaller: {
-      url: `${DL_BASE}/download/windows-v2.3.7/Instalar-Lume-TV-2.3.7.exe`,
-      file: "Instalar-Lume-TV-2.3.7.exe",
-      sizeMb: "91,5"
+      url: `${DL_BASE}/download/windows-v2.3.8/Instalar-Lume-TV-2.3.8.exe`,
+      file: "Instalar-Lume-TV-2.3.8.exe",
+      sizeMb: "90,8"
     },
     windowsPortable64: {
-      url: `${DL_BASE}/download/windows-v2.3.7/LumeTV-2.3.7-Win64.zip`,
-      sizeMb: "61,1"
+      url: `${DL_BASE}/download/windows-v2.3.8/LumeTV-2.3.8-Win64.zip`,
+      sizeMb: "60,8"
     },
     windowsPortable32: {
-      url: `${DL_BASE}/download/windows-v2.3.7/LumeTV-2.3.7-Win7-x86.zip`,
-      sizeMb: "57,0"
+      url: `${DL_BASE}/download/windows-v2.3.8/LumeTV-2.3.8-Win7-x86.zip`,
+      sizeMb: "56,8"
     }
   }
 };

@@ -15,7 +15,7 @@
   // 1. Dados da Central de Downloads (links oficiais + sincronizados automaticamente com GitHub)
   const DOWNLOADS = {
     android: {
-      badge: "● Versão 2.2.6",
+      badge: "● Versão 2.2.7",
       size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Celular & Tablet Android",
       desc: "Baixe o player direto no celular ou aponte a câmera para o QR Code ao lado. Compatível com qualquer celular, tablet Android ou Fire Stick (API 25+).",
@@ -23,7 +23,7 @@
       mainLabel: "Baixar Lume TV Android (.apk)",
       variants: [
         {
-          label: "ARM64 Leve (25,3 MB)",
+          label: "ARM64 Leve (25,4 MB)",
           url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-ARM64.apk"
         }
       ],
@@ -39,7 +39,7 @@
       previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "O Android não deixa instalar uma versão mais antiga por cima da atual: desinstale o Lume TV primeiro (segure o ícone → <strong>Desinstalar</strong>), instale a anterior e entre de novo com o seu código. Se o app avisar de atualização, toque em <strong>Agora não</strong> até sair a correção." }
     },
     firestick: {
-      badge: "● Versão 2.2.6",
+      badge: "● Versão 2.2.7",
       size: "APK 32 bits Leve · 25,9 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
       desc: "Compilação leve compatível até com Fire Stick mais antigo (API 25+), rodando seus vídeos em PT-BR com fluidez e áudio FFmpeg.",
@@ -63,7 +63,7 @@
       previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk", note: "No Fire Stick, desinstale o Lume TV atual primeiro (<strong>Configurações → Aplicativos → Gerenciar aplicativos instalados → Lume TV → Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code> e entre de novo com o seu código." }
     },
     androidtv: {
-      badge: "● Versão 2.2.6",
+      badge: "● Versão 2.2.7",
       size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Android TV & Google TV",
       desc: "Interface feita para o controle remoto com Top 10 da semana, capas em PT-BR, YouTube na barra superior e áudio FFmpeg.",
@@ -82,24 +82,24 @@
       previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "Na TV, desinstale o Lume TV atual primeiro (Configurações → Apps → Lume TV → <strong>Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code> e entre de novo com o seu código." }
     },
     windows: {
-      badge: "● Versão 2.3.7",
-      size: "Instalador Universal · 91,5 MB",
+      badge: "● Versão 2.3.8",
+      size: "Instalador Universal · 90,8 MB",
       title: "Lume TV Player para Windows (7 ao 11)",
       desc: "App nativo com player acoplado. Roda liso no Windows 11, 10, 8 e até em PCs antigos com Windows 7 (inclusive sem SP1) e atualiza por cima sem erro.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.7/Instalar-Lume-TV-2.3.7.exe",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/Instalar-Lume-TV-2.3.8.exe",
       mainLabel: "Baixar Instalador Windows (.exe)",
       variants: [
         {
-          label: "Portátil x64 (61,1 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.7/LumeTV-2.3.7-Win64.zip"
+          label: "Portátil x64 (60,8 MB)",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/LumeTV-2.3.8-Win64.zip"
         },
         {
-          label: "Portátil Win7 32-bit (57,0 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.7/LumeTV-2.3.7-Win7-x86.zip"
+          label: "Portátil Win7 32-bit (56,8 MB)",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/LumeTV-2.3.8-Win7-x86.zip"
         }
       ],
       steps: [
-        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.3.7.exe</code>.",
+        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.3.8.exe</code>.",
         "Se aparecer a tela azul do SmartScreen, clique em <strong>Mais informações → Executar assim mesmo</strong>.",
         `Abra o Lume TV pela Área de Trabalho e digite o código <strong class="mono">HJUZJ4</strong>.`
       ],
@@ -110,15 +110,15 @@
       previous: { version: "2.3.2", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.2/Instalar-Lume-TV-2.3.2.exe", note: "No Windows, o instalador anterior instala por cima, sem apagar sua conta nem seus dados. Enquanto usa a versão anterior, desligue <strong>Ajustes → Atualização automática</strong> para o app não voltar sozinho para a versão nova." }
     },
     iphone: {
-      badge: "● Versão 2.2.4",
-      size: "Pacote iOS (.ipa) · 46,1 MB",
+      badge: "● Versão 2.2.5",
+      size: "Pacote iOS (.ipa) · 46,2 MB",
       title: "Lume TV Player para iPhone (iOS)",
       desc: "Visual Liquid Glass nativo, Picture-in-Picture (PiP), capas e títulos em PT-BR, Top 10 da semana e YouTube no topo.",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-iPhone.ipa",
       mainLabel: "Baixar Lume TV iPhone (.ipa)",
       variants: [],
       steps: [
-        "Baixe o arquivo oficial <code>Lume-TV-2.2.4-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
+        "Baixe o arquivo oficial <code>Lume-TV-2.2.5-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
         "Instale via <strong>SideStore + LocalDevVPN</strong> ou dentro do <strong>LiveContainer</strong> (veja o guia ilustrado abaixo).",
         `Abra o Lume TV no iPhone e ative com o código <strong class="mono">HJUZJ4</strong>.`
       ],
@@ -834,15 +834,15 @@
     },
 
     windows: {
-      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-2.3.7.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
+      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-2.3.8.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
       steps: [
         {
           title: "1. Baixe e execute o Instalador Universal (.exe)",
-          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-2.3.7.exe</code> na pasta Downloads.",
+          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-2.3.8.exe</code> na pasta Downloads.",
           mock: {
             head: "Explorador de Arquivos · Downloads",
             rows: [
-              { label: "Instalar-Lume-TV-2.3.7.exe (91,5 MB)", target: true }
+              { label: "Instalar-Lume-TV-2.3.8.exe (90,8 MB)", target: true }
             ],
             hint: "Dê dois cliques no instalador oficial (.exe)."
           }
@@ -965,7 +965,7 @@
           intro: "Se uma versão antiga deixou o processo aberto em segundo plano, o Windows bloqueia a substituição do arquivo.",
           steps: [
             "No instalador atual, ele já fecha automaticamente processos antigos (<code>LumeTV.exe</code>, <code>mpv.exe</code>, <code>torrserver.exe</code>) antes de atualizar, preservando perfis e preferências.",
-            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-2.3.7.exe</code> por cima normalmente (não precisa desinstalar)."
+            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-2.3.8.exe</code> por cima normalmente (não precisa desinstalar)."
           ]
         },
         {
@@ -1474,10 +1474,10 @@
   // 8.6 Sincronização automática das últimas releases do GitHub (/api/releases + fallback GitHub REST)
   function applyReleaseManifest(manifest) {
     if (!manifest || !manifest.assets) return;
-    const mv = String(manifest.mobileVersion || "2.2.6");
-    const wv = String(manifest.windowsVersion || "2.3.7");
+    const mv = String(manifest.mobileVersion || "2.2.7");
+    const wv = String(manifest.windowsVersion || "2.3.8");
     const a = manifest.assets;
-    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.2.4");
+    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.2.5");
 
     if (a.androidUniversal) {
       DOWNLOADS.android.badge = `● Versão ${mv}`;
@@ -1553,8 +1553,8 @@
       const wRel = list.find((r) => !r.draft && !r.prerelease && /^windows-v(\d+\.\d+\.\d+)$/.test(String(r.tag_name || "")));
       const mb = (bytes, fb) => (Number.isFinite(bytes) && bytes > 0) ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : fb;
       const pick = (rel, re) => (Array.isArray(rel?.assets) ? rel.assets.find((x) => re.test(String(x?.name || ""))) : null);
-      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.2.6";
-      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.3.7";
+      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.2.7";
+      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.3.8";
       const aUni = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?Android\.apk$/i);
       const aArm = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?ARM64\.apk$/i);
       const aFs = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?FireStick\.apk$/i);
@@ -1567,9 +1567,9 @@
         windowsVersion: wv,
         assets: {
           androidUniversal: { url: aUni?.browser_download_url || DOWNLOADS.android.mainUrl, sizeMb: mb(aUni?.size, "49,2") },
-          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[0].url, sizeMb: mb(aArm?.size, "25,3") },
+          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[0].url, sizeMb: mb(aArm?.size, "25,4") },
           fireStick: { url: aFs?.browser_download_url || DOWNLOADS.firestick.mainUrl, sizeMb: mb(aFs?.size, "25,9") },
-          iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, file: aIos?.name, sizeMb: mb(aIos?.size, "46,1") },
+          iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, file: aIos?.name, sizeMb: mb(aIos?.size, "46,2") },
           windowsInstaller: { url: wExe?.browser_download_url || DOWNLOADS.windows.mainUrl, file: wExe?.name || `Instalar-Lume-TV-${wv}.exe`, sizeMb: mb(wExe?.size, "95,2") },
           windowsPortable64: { url: wZip64?.browser_download_url || DOWNLOADS.windows.variants[0].url, sizeMb: mb(wZip64?.size, "63,9") },
           windowsPortable32: { url: wZip32?.browser_download_url || DOWNLOADS.windows.variants[1].url, sizeMb: mb(wZip32?.size, "59,8") }
