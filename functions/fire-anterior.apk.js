@@ -1,7 +1,7 @@
 // Atalho curto para o Downloader: baixa a VERSÃO ANTERIOR do APK (FireStick).
 // Mantém o atalho na versão de reserva publicada no site.
 const REPO = "Drill23/lume-tv-atualizacoes";
-const PREVIOUS_APK = "https://github.com/" + REPO + "/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk";
+const PREVIOUS_APK = "https://github.com/" + REPO + "/releases/download/v2.2.7/Lume-TV-2.2.7-FireStick.apk";
 const APK_CONTENT_TYPE = "application/vnd.android.package-archive";
 
 export async function onRequest({ request }) {

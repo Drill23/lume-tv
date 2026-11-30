@@ -3319,3 +3319,138 @@ a:focus-visible,
 @media (max-width: 560px) {
   .dl-prev-btn, .dl-prev-note { margin-left: 0; }
 }
+
+/* ==================== AVISO LEGAL EM LINHA + COMO ENTRAR ==================== */
+.legal-inline {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.legal-inline.legal-center {
+  max-width: 760px;
+  margin: 14px auto 0;
+  text-align: center;
+}
+
+.footer-legal {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-legal p {
+  margin: 0;
+  max-width: 860px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.enter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.enter-card {
+  padding: 26px;
+}
+
+.enter-card-wide {
+  grid-column: 1 / -1;
+}
+
+.enter-head {
+  margin-bottom: 16px;
+}
+
+.enter-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 181, 71, 0.12);
+  border: 1px solid rgba(255, 181, 71, 0.32);
+  color: var(--amber);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.enter-head h3 {
+  margin: 10px 0 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.enter-lead {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.enter-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: enter;
+  display: grid;
+  gap: 12px;
+}
+
+.enter-steps li {
+  counter-increment: enter;
+  position: relative;
+  padding-left: 42px;
+  min-height: 30px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.enter-steps li::before {
+  content: counter(enter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1a1206;
+  background: var(--grad);
+}
+
+.enter-steps strong {
+  color: #FFE0A6;
+}
+
+.enter-steps code {
+  overflow-wrap: anywhere;
+}
+
+.enter-help {
+  margin-top: 22px;
+  padding: 24px;
+}
+
+.enter-help .faq-list {
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .enter-grid {
+    grid-template-columns: 1fr;
+  }
+  .enter-card {
+    padding: 20px;
+  }
+  .legal-inline {
+    text-align: center;
+  }
+}

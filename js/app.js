@@ -5,135 +5,131 @@
 (() => {
   "use strict";
 
-  let activeAccessCode = "HJUZJ4";
   let activeDownloadPlatform = "android";
-
-  function withActiveCode(text) {
-    return String(text || "").replace(/HJUZJ4/g, activeAccessCode);
-  }
 
   // 1. Dados da Central de Downloads (links oficiais + sincronizados automaticamente com GitHub)
   const DOWNLOADS = {
     android: {
-      badge: "● Versão 2.2.7",
+      badge: "● Versão 2.3.1",
       size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Celular & Tablet Android",
       desc: "Baixe o player direto no celular ou aponte a câmera para o QR Code ao lado. Compatível com qualquer celular, tablet Android ou Fire Stick (API 25+).",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-Android.apk",
       mainLabel: "Baixar Lume TV Android (.apk)",
       variants: [
         {
-          label: "ARM64 Leve (25,4 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-ARM64.apk"
+          label: "versão mais leve para celulares recentes",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-ARM64.apk"
         }
       ],
       steps: [
         "Aponte a câmera do celular para o QR Code ou toque em <strong>Baixar Lume TV Android</strong>.",
         "Abra o arquivo <code>Lume-TV-Android.apk</code> e, se o Android pedir, permita <strong>Instalar apps desconhecidos</strong>.",
-        `Abra o player, ative com o código <strong class="mono">HJUZJ4</strong> e organize seus conteúdos.`
+        "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google."
       ],
       qr: "assets/qr/qr-android.svg",
       qrTitle: "Aponte a câmera do celular",
       qrSub: "Baixa o instalador oficial do player Android direto no telefone.",
-      showQrSwitch: true,
-      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "O Android não deixa instalar uma versão mais antiga por cima da atual: desinstale o Lume TV primeiro (segure o ícone → <strong>Desinstalar</strong>), instale a anterior e entre de novo com o seu código. Se o app avisar de atualização, toque em <strong>Agora não</strong> até sair a correção." }
+      showQrSwitch: false,
+      previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-Android.apk", note: "O Android não deixa instalar uma versão mais antiga por cima da atual: desinstale o Lume TV primeiro (segure o ícone → <strong>Desinstalar</strong>), instale a anterior e entre de novo com o seu código. Se o app avisar de atualização, toque em <strong>Agora não</strong> até sair a correção." }
     },
     firestick: {
-      badge: "● Versão 2.2.7",
+      badge: "● Versão 2.3.1",
       size: "APK 32 bits Leve · 25,9 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
       desc: "Compilação leve compatível até com Fire Stick mais antigo (API 25+), rodando seus vídeos em PT-BR com fluidez e áudio FFmpeg.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-FireStick.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-FireStick.apk",
       mainLabel: "Baixar versão Fire Stick (.apk)",
       variants: [
         {
           label: "Universal (49,3 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-Android.apk"
         }
       ],
       steps: [
-        "Na loja da Amazon no Fire Stick, instale o app gratuito <strong>Downloader</strong> e libere <em>Instalar apps desconhecidos</em> para ele.",
-        "<strong>Não precisa de código numérico:</strong> na caixinha da tela inicial do Downloader, digite <code>lume-tv-be0.pages.dev/fire.apk</code> e aperte <strong>Go</strong>.",
-        `Instale o aplicativo, apague o <code>.apk</code> ao finalizar e ative com o código <strong class="mono">HJUZJ4</strong>.`
+        "Na loja da Amazon no Fire Stick, instale o app <strong>Downloader</strong> e libere <em>Instalar apps desconhecidos</em> para ele.",
+        "<strong>Sem código:</strong> na caixinha da tela inicial do Downloader, digite <code>lume-tv-be0.pages.dev/fire.apk</code> e aperte <strong>Go</strong>.",
+        "Instale o aplicativo e apague o <code>.apk</code> ao finalizar.",
+        "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google. Na TV aparece um QR para entrar pelo celular."
       ],
       qr: "assets/qr/qr-firestick.svg",
       qrTitle: "QR Code · Fire TV Stick (25,9 MB)",
       qrSub: "Link direto da versão leve 32 bits para Fire Stick (API 25+).",
       showQrSwitch: false,
-      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-FireStick.apk", note: "No Fire Stick, desinstale o Lume TV atual primeiro (<strong>Configurações → Aplicativos → Gerenciar aplicativos instalados → Lume TV → Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code> e entre de novo com o seu código." }
+      previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-FireStick.apk", note: "No Fire Stick, desinstale o Lume TV atual primeiro (<strong>Configurações → Aplicativos → Gerenciar aplicativos instalados → Lume TV → Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code> e entre de novo com o seu código." }
     },
     androidtv: {
-      badge: "● Versão 2.2.7",
+      badge: "● Versão 2.3.1",
       size: "APK Universal · 49,3 MB",
       title: "Lume TV Player para Android TV & Google TV",
       desc: "Interface feita para o controle remoto com Top 10 da semana, capas em PT-BR, YouTube na barra superior e áudio FFmpeg.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-Android.apk",
       mainLabel: "Baixar para Android TV (.apk)",
       variants: [],
       steps: [
         "Na Play Store da TV, instale o <strong>Downloader</strong> (ou <strong>Send Files to TV</strong>) e permita instalar apps desconhecidos.",
         "<strong>Sem código numérico:</strong> na caixa do Downloader, digite <code>lume-tv-be0.pages.dev/tv.apk</code> e aperte <strong>Go</strong> (ou envie pelo celular).",
-        `Abra o Lume TV Player e ative com o código <strong class="mono">HJUZJ4</strong>.`
+        "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google. Na TV aparece um QR para entrar pelo celular."
       ],
       qr: "assets/qr/qr-android.svg",
       qrTitle: "QR Code · Android TV (49,3 MB)",
       qrSub: "Escaneie no celular para baixar e enviar para sua TV.",
       showQrSwitch: false,
-      previous: { version: "2.2.1", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.1-Android.apk", note: "Na TV, desinstale o Lume TV atual primeiro (Configurações → Apps → Lume TV → <strong>Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code> e entre de novo com o seu código." }
+      previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-Android.apk", note: "Na TV, desinstale o Lume TV atual primeiro (Configurações → Apps → Lume TV → <strong>Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code> e entre de novo com o seu código." }
     },
     windows: {
-      badge: "● Versão 2.3.8",
+      badge: "● Versão 2.4.1",
       size: "Instalador Universal · 90,8 MB",
       title: "Lume TV Player para Windows (7 ao 11)",
       desc: "App nativo com player acoplado. Roda liso no Windows 11, 10, 8 e até em PCs antigos com Windows 7 (inclusive sem SP1) e atualiza por cima sem erro.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/Instalar-Lume-TV-2.3.8.exe",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.4.1/Instalar-Lume-TV-2.4.1.exe",
       mainLabel: "Baixar Instalador Windows (.exe)",
       variants: [
         {
           label: "Portátil x64 (60,8 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/LumeTV-2.3.8-Win64.zip"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.4.1/LumeTV-2.4.1-Win64.zip"
         },
         {
           label: "Portátil Win7 32-bit (56,8 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/LumeTV-2.3.8-Win7-x86.zip"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.4.1/LumeTV-2.4.1-Win7-x86.zip"
         }
       ],
       steps: [
-        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.3.8.exe</code>.",
+        "Baixe e execute o arquivo <code>Instalar-Lume-TV-2.4.1.exe</code>.",
         "Se aparecer a tela azul do SmartScreen, clique em <strong>Mais informações → Executar assim mesmo</strong>.",
-        `Abra o Lume TV pela Área de Trabalho e digite o código <strong class="mono">HJUZJ4</strong>.`
+        "Abra o Lume TV pela Área de Trabalho, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto) e entre com sua conta Google: aparece um QR para entrar pelo celular."
       ],
       qr: "assets/qr/qr-site.svg",
       qrTitle: "Abrir lume-tv-be0.pages.dev",
       qrSub: "Compartilhe o link oficial do Lume TV Player.",
       showQrSwitch: false,
-      previous: { version: "2.3.2", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.2/Instalar-Lume-TV-2.3.2.exe", note: "No Windows, o instalador anterior instala por cima, sem apagar sua conta nem seus dados. Enquanto usa a versão anterior, desligue <strong>Ajustes → Atualização automática</strong> para o app não voltar sozinho para a versão nova." }
+      previous: { version: "2.3.8", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.3.8/Instalar-Lume-TV-2.3.8.exe", note: "No Windows, o instalador anterior instala por cima, sem apagar sua conta nem seus dados. Enquanto usa a versão anterior, desligue <strong>Ajustes → Atualização automática</strong> para o app não voltar sozinho para a versão nova." }
     },
     iphone: {
-      badge: "● Versão 2.2.5",
+      badge: "● Versão 2.2.7",
       size: "Pacote iOS (.ipa) · 46,2 MB",
       title: "Lume TV Player para iPhone (iOS)",
       desc: "Visual Liquid Glass nativo, Picture-in-Picture (PiP), capas e títulos em PT-BR, Top 10 da semana e YouTube no topo.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/latest/download/Lume-TV-iPhone.ipa",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-iPhone.ipa",
       mainLabel: "Baixar Lume TV iPhone (.ipa)",
       variants: [],
       steps: [
-        "Baixe o arquivo oficial <code>Lume-TV-2.2.5-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
+        "Baixe o arquivo oficial <code>Lume-TV-2.2.7-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
         "Instale via <strong>SideStore + LocalDevVPN</strong> ou dentro do <strong>LiveContainer</strong> (veja o guia ilustrado abaixo).",
-        `Abra o Lume TV no iPhone e ative com o código <strong class="mono">HJUZJ4</strong>.`
+        "Abra o Lume TV, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google."
       ],
       qr: "assets/qr/qr-site.svg",
       qrTitle: "Abrir página oficial no iPhone",
       qrSub: "Escaneie no iPhone para baixar o pacote .ipa diretamente.",
       showQrSwitch: false,
-      previous: { version: "2.2.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.1/Lume-TV-2.2.0-iPhone.ipa", note: "No iPhone, instale o <code>.ipa</code> anterior pelo SideStore ou pelo LiveContainer, por cima do atual." }
+      previous: { version: "2.2.5", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.5-iPhone.ipa", note: "No iPhone, instale o <code>.ipa</code> anterior pelo SideStore ou pelo LiveContainer, por cima do atual." }
     }
   };
 
   // 2. Guias visuais passo a passo + Erros mais comuns e soluções por plataforma
   const INSTALL_GUIDES = {
     android: {
-      summary: "<strong>Celular &amp; Tablet Android:</strong> leva menos de 1 minuto. Você baixa o arquivo <code>.apk</code>, libera uma única vez a permissão do seu navegador ou gerenciador de arquivos e ativa o player com o código <strong>HJUZJ4</strong>.",
+      summary: "<strong>Celular &amp; Tablet Android:</strong> leva menos de 1 minuto. Você baixa o arquivo <code>.apk</code>, libera uma única vez a permissão do seu navegador ou gerenciador de arquivos e entra com a conta Google escolhendo <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço o Lume TV</strong> (apoio de R$ 10,00 por 30 dias).",
       steps: [
         {
           title: "Baixe o arquivo .apk oficial",
@@ -177,17 +173,17 @@
           }
         },
         {
-          title: "Abra e ative com o código HJUZJ4",
-          desc: "Toque em <strong>Abrir</strong>, escolha <strong>Entrar com código</strong> e digite <strong class=\"mono\">HJUZJ4</strong> para sincronizar seus perfis, suas listas e começar a usar o player.",
+          title: "Abra e escolha: teste grátis ou apoio pelo Pix",
+          desc: "Toque em <strong>Abrir</strong>. Em <strong>Bem-vindo ao Lume TV Player</strong>, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias, pelo Pix do app) e entre com sua conta Google.",
           mock: {
             head: "Lume TV Player · Início",
             rows: [
-              { label: "Código de ativação: HJUZJ4", target: true }
+              { label: "Bem-vindo ao Lume TV Player", target: true }
             ],
             actions: [
-              { label: "Entrar com código", type: "target" }
+              { label: "Sou novo aqui · 24 h grátis", type: "target" }
             ],
-            hint: "Pronto! Seu perfil já fica salvo e sincronizado."
+            hint: "Depois de 24 horas, apoie o projeto com R$ 10,00 pelo Pix (30 dias) para continuar."
           }
         }
       ],
@@ -303,15 +299,15 @@
     iphone: {
       methods: {
         sidestore: {
-          summary: "<strong>Opção 1 · SideStore + LocalDevVPN (grátis, sem cabo toda semana):</strong> você configura 1 única vez no computador com o <strong>iloader</strong>. Depois disso, o SideStore renova o Lume TV pelo Wi-Fi direto no seu iPhone usando o <strong>LocalDevVPN</strong>.",
+          summary: "<strong>Opção 1 · SideStore + LocalDevVPN (sem cabo toda semana):</strong> você configura 1 única vez no computador com o <strong>iloader</strong>. Depois disso, o SideStore renova o Lume TV pelo Wi-Fi direto no seu iPhone usando o <strong>LocalDevVPN</strong>.",
           steps: [
             {
               title: "1. Instale o LocalDevVPN e ligue o Modo Desenvolvedor",
-              desc: "Na App Store do iPhone, baixe o app gratuito <strong>LocalDevVPN</strong>. Depois abra <strong>Ajustes → Privacidade e Segurança → Modo de Desenvolvedor</strong> e ative (o iPhone vai reiniciar).",
+              desc: "Na App Store do iPhone, baixe o app <strong>LocalDevVPN</strong>. Depois abra <strong>Ajustes → Privacidade e Segurança → Modo de Desenvolvedor</strong> e ative (o iPhone vai reiniciar).",
               mock: {
                 head: "iPhone · Ajustes",
                 rows: [
-                  { label: "App Store: LocalDevVPN (grátis)" },
+                  { label: "App Store: LocalDevVPN" },
                   { label: "Modo de Desenvolvedor", toggle: true, target: true }
                 ],
                 hint: "Reinicie o iPhone quando pedir para ativar o Modo de Desenvolvedor."
@@ -346,12 +342,12 @@
               }
             },
             {
-              title: "4. Adicione o Lume TV (.ipa) no SideStore e ative HJUZJ4",
-              desc: "Baixe o <code>Lume-TV-2.1.0-iPhone.ipa</code> aqui no site (salve em <strong>Arquivos</strong>). Com o LocalDevVPN conectado, abra <strong>SideStore → My Apps → +</strong>, escolha o <code>.ipa</code> e ative com <strong class=\"mono\">HJUZJ4</strong>.",
+              title: "4. Adicione o Lume TV (.ipa) no SideStore e abra o app",
+              desc: "Baixe o <code>Lume-TV-2.2.7-iPhone.ipa</code> aqui no site (salve em <strong>Arquivos</strong>). Com o LocalDevVPN conectado, abra <strong>SideStore → My Apps → +</strong>, escolha o <code>.ipa</code> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
               mock: {
                 head: "SideStore · My Apps",
                 rows: [
-                  { label: "Lume-TV-2.1.0-iPhone.ipa" }
+                  { label: "Lume-TV-2.2.7-iPhone.ipa" }
                 ],
                 actions: [
                   { label: "+ Adicionar IPA", type: "target" },
@@ -363,7 +359,7 @@
           ]
         },
         livecontainer: {
-          summary: "<strong>Opção 2 · LiveContainer (ideal para quem já tem 3 apps):</strong> a conta Apple gratuita só deixa 3 apps assinados fora da loja. O <strong>LiveContainer</strong> roda o Lume TV dentro dele sem gastar uma vaga extra de aplicativo no iPhone!",
+          summary: "<strong>Opção 2 · LiveContainer (ideal para quem já tem 3 apps):</strong> a conta Apple comum só deixa 3 apps instalados por fora da App Store. O <strong>LiveContainer</strong> roda o Lume TV dentro dele sem gastar uma vaga extra de aplicativo no iPhone!",
           steps: [
             {
               title: "1. Tenha o SideStore + LocalDevVPN funcionando",
@@ -393,19 +389,19 @@
             },
             {
               title: "3. Importe o certificado do SideStore no LiveContainer",
-              desc: "Abra o <strong>LiveContainer → Settings (Engrenagem)</strong> e toque em <strong>Import Certificate from SideStore</strong> para ele herdar a assinatura automática sem pedir senha de novo.",
+              desc: "Abra o <strong>LiveContainer → Settings (Engrenagem)</strong> e toque em <strong>Import Certificate from SideStore</strong> para ele herdar o certificado automático sem pedir senha de novo.",
               mock: {
                 head: "LiveContainer · Settings",
                 rows: [
                   { label: "Import Certificate from SideStore", target: true },
-                  { label: "Usar assinatura compartilhada do SideStore" }
+                  { label: "Usar certificado compartilhado do SideStore" }
                 ],
                 hint: "Faça esse passo uma única vez após instalar o LiveContainer."
               }
             },
             {
               title: "4. Adicione o Lume TV (.ipa) e dê Play",
-              desc: "Baixe <code>Lume-TV-2.1.0-iPhone.ipa</code> aqui no site, abra o <strong>LiveContainer → botão +</strong>, selecione o arquivo do Lume TV, toque nele para iniciar e entre com <strong class=\"mono\">HJUZJ4</strong>.",
+              desc: "Baixe <code>Lume-TV-2.2.7-iPhone.ipa</code> aqui no site, abra o <strong>LiveContainer → botão +</strong>, selecione o arquivo do Lume TV, toque nele para iniciar, escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
               mock: {
                 head: "LiveContainer · Apps",
                 rows: [
@@ -455,8 +451,8 @@
         },
         {
           tag: "LIMITE 3 APPS",
-          q: "“Maximum number of apps for free developer profile reached” (limite de 3 apps)",
-          intro: "Contas Apple gratuitas só permitem até 3 apps assinados simultaneamente (o SideStore já conta como 1) e 10 App IDs por semana.",
+          q: "“Maximum number of apps for free developer profile reached” (aviso da Apple) (limite de 3 apps)",
+          intro: "Contas Apple comuns só permitem até 3 apps instalados por fora da loja ao mesmo tempo (o SideStore já conta como 1) e 10 App IDs por semana.",
           steps: [
             "Use a <strong>Opção 2: LiveContainer</strong>! Remova outros apps extras do SideStore deixando só o SideStore + LiveContainer, e rode o Lume TV dentro do LiveContainer.",
             "Se atingiu o limite de <em>10 App IDs semanais</em>, basta aguardar os dias expirarem (o SideStore mostra a contagem regressiva em <em>View App IDs</em>)."
@@ -465,7 +461,7 @@
         {
           tag: "EXPIROU 7 DIAS",
           q: "“Lume TV não está mais disponível” ou fecha imediatamente ao abrir",
-          intro: "Passaram 7 dias desde a última renovação da assinatura gratuita da Apple.",
+          intro: "Passaram 7 dias desde a última renovação do certificado da sua conta Apple.",
           steps: [
             "Conecte no Wi-Fi, abra o <strong>LocalDevVPN</strong> e toque em <strong>Connect</strong>.",
             "Abra o <strong>SideStore → My Apps</strong> e toque em <strong>Refresh All</strong> (ou no botão verde de dias ao lado do app).",
@@ -496,7 +492,7 @@
           q: "Como atualizar o Lume TV no iPhone sem perder perfis nem histórico?",
           intro: "Você não precisa apagar o aplicativo antigo nem perder onde parou nos episódios.",
           steps: [
-            "Baixe o novo <code>Lume-TV-2.1.0-iPhone.ipa</code> aqui pelo Safari e salve em <strong>Arquivos</strong>.",
+            "Baixe o novo <code>Lume-TV-2.2.7-iPhone.ipa</code> aqui pelo Safari e salve em <strong>Arquivos</strong>.",
             "No <strong>SideStore</strong> ou <strong>LiveContainer</strong>, toque em <strong>+ / Importar</strong> e selecione o novo <code>.ipa</code> por cima — seus dados ficam preservados.",
             "Na primeira abertura após atualizar, marque os 2 itens dos <strong>Termos de Uso</strong> para liberar o player."
           ]
@@ -548,7 +544,7 @@
         },
         {
           title: "2. Instale o app Downloader e dê permissão",
-          desc: "Na lupa da loja Amazon, baixe o app gratuito <strong>Downloader</strong> (ícone laranja). Depois volte em <strong>Configurações → Minha Fire TV → Opções para desenvolvedores → Instalar apps desconhecidos</strong> e mude o Downloader para <strong>ATIVADO</strong>.",
+          desc: "Na lupa da loja Amazon, baixe o app <strong>Downloader</strong> (ícone laranja). Depois volte em <strong>Configurações → Minha Fire TV → Opções para desenvolvedores → Instalar apps desconhecidos</strong> e mude o Downloader para <strong>ATIVADO</strong>.",
           mock: {
             head: "Opções para desenvolvedores",
             rows: [
@@ -572,8 +568,8 @@
           }
         },
         {
-          title: "4. Instale, apague o APK e ative HJUZJ4",
-          desc: "Clique em <strong>Instalar</strong> → <strong>Concluído</strong>. Na tela do Downloader, clique em <strong>Delete</strong> para liberar espaço da memória. Abra o Lume TV em <em>Seus Aplicativos</em> e digite <strong class=\"mono\">HJUZJ4</strong>.",
+          title: "4. Instale, apague o APK e abra o app",
+          desc: "Clique em <strong>Instalar</strong> → <strong>Concluído</strong>. Na tela do Downloader, clique em <strong>Delete</strong> para liberar espaço da memória. Abra o Lume TV em <em>Seus Aplicativos</em> e escolha <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço</strong> e entre com sua conta Google: na TV aparece um QR para fazer pelo celular.",
           mock: {
             head: "Downloader · Limpeza",
             rows: [
@@ -594,11 +590,11 @@
           q: "Tem código numérico para colocar no Downloader? Como baixar por ele?",
           intro: "Você NÃO precisa de código numérico — no Downloader basta digitar o endereço curto oficial na mesma caixinha.",
           steps: [
-            "Na loja da Amazon, baixe o app gratuito <strong>Downloader</strong> (ícone laranja) e ative <em>Configurações → Minha Fire TV → Opções para desenvolvedores → Instalar apps desconhecidos → Downloader (ATIVADO)</em>.",
+            "Na loja da Amazon, baixe o app <strong>Downloader</strong> (ícone laranja) e ative <em>Configurações → Minha Fire TV → Opções para desenvolvedores → Instalar apps desconhecidos → Downloader (ATIVADO)</em>.",
             "Abra o <strong>Downloader</strong> na aba <strong>Home</strong> e selecione o campo branco <em>Enter a URL or Search Term</em>.",
             "No teclado na tela, digite exatamente: <code>lume-tv-be0.pages.dev/fire.apk</code> (não precisa pôr <code>https://</code>).",
             "Desça até o botão laranja <strong>Go</strong> e aperte <strong>OK</strong> — o download da versão mais recente começa automaticamente, sem depender de código que expira.",
-            "Ao terminar, clique em <strong>Instalar → Concluído → Delete → Delete</strong> para limpar o instalador e entre no Lume TV com o código <strong class=\"mono\">HJUZJ4</strong>."
+            "Ao terminar, clique em <strong>Instalar → Concluído → Delete → Delete</strong> para limpar o instalador e abra o Lume TV: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google (aparece um QR para fazer pelo celular)."
           ]
         },
         {
@@ -647,7 +643,7 @@
           intro: "Você pode digitar o atalho direto do APK na tela inicial do Downloader.",
           steps: [
             "Na tela <strong>Home</strong> do Downloader, digite <code>https://lume-tv-be0.pages.dev/fire.apk</code> e pressione <strong>Go</strong> para baixar a versão leve oficial direto.",
-            "Alternativa ainda mais rápida: baixe o APK no celular Android e envie sem cabo para o Fire Stick usando o app gratuito <strong>Send Files to TV</strong>."
+            "Alternativa ainda mais rápida: baixe o APK no celular Android e envie sem cabo para o Fire Stick usando o app <strong>Send Files to TV</strong>."
           ]
         },
         {
@@ -705,11 +701,11 @@
       steps: [
         {
           title: "1. Instale o Send Files to TV (ou Downloader) na Play Store da TV",
-          desc: "Abra a <strong>Google Play Store</strong> na sua TV e instale o app gratuito <strong>Send Files to TV</strong> (instale também no seu celular se quiser enviar do telefone).",
+          desc: "Abra a <strong>Google Play Store</strong> na sua TV e instale o app <strong>Send Files to TV</strong> (instale também no seu celular se quiser enviar do telefone).",
           mock: {
             head: "Google Play Store · TV",
             rows: [
-              { label: "Send Files to TV (Grátis)", target: true },
+              { label: "Send Files to TV", target: true },
               { label: "Downloader by AFTVnews (Alternativa)" }
             ],
             hint: "Os dois funcionam perfeitamente em qualquer Android TV / Google TV."
@@ -742,12 +738,12 @@
           }
         },
         {
-          title: "4. Fixe na tela inicial e ative com HJUZJ4",
-          desc: "Instale o app, toque em <strong>Abrir</strong> e digite o código <strong class=\"mono\">HJUZJ4</strong>. Na tela inicial do Google TV, toque no <strong>+</strong> de <em>Seus apps</em> se quiser fixar o Lume TV logo na primeira fileira.",
+          title: "4. Fixe na tela inicial e abra o app",
+          desc: "Instale o app, toque em <strong>Abrir</strong>, escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google (aparece um QR para fazer pelo celular). Na tela inicial do Google TV, toque no <strong>+</strong> de <em>Seus apps</em> se quiser fixar o Lume TV logo na primeira fileira.",
           mock: {
             head: "Android TV · Início",
             rows: [
-              { label: "Lume TV Player ativado (HJUZJ4)", target: true }
+              { label: "Lume TV Player aberto", target: true }
             ],
             hint: "Navegação 100% pronta para o controle remoto."
           }
@@ -760,10 +756,10 @@
           q: "Tem código no Downloader para Android TV / Google TV?",
           intro: "Não precisa de código numérico! A mesma caixinha do Downloader aceita o link curto direto da TV.",
           steps: [
-            "Baixe o app gratuito <strong>Downloader by AFTVnews</strong> na Google Play Store da sua TV.",
+            "Baixe o app <strong>Downloader by AFTVnews</strong> na Google Play Store da sua TV.",
             "Na tela inicial (Home) do Downloader, clique no campo de texto e digite: <code>lume-tv-be0.pages.dev/tv.apk</code>.",
             "Aperte <strong>Go</strong> com o controle remoto — ele já baixa a versão mais nova do Lume TV Android sem precisar caçar arquivo no site.",
-            "Quando pedir permissão de segurança, libere <em>Fontes desconhecidas</em> para o Downloader, clique em <strong>Instalar → Concluído</strong> e ative com <strong class=\"mono\">HJUZJ4</strong>."
+            "Quando pedir permissão de segurança, libere <em>Fontes desconhecidas</em> para o Downloader, clique em <strong>Instalar → Concluído</strong> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google."
           ]
         },
         {
@@ -834,22 +830,22 @@
     },
 
     windows: {
-      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-2.3.8.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
+      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-2.4.1.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
       steps: [
         {
           title: "1. Baixe e execute o Instalador Universal (.exe)",
-          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-2.3.8.exe</code> na pasta Downloads.",
+          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-2.4.1.exe</code> na pasta Downloads.",
           mock: {
             head: "Explorador de Arquivos · Downloads",
             rows: [
-              { label: "Instalar-Lume-TV-2.3.8.exe (90,8 MB)", target: true }
+              { label: "Instalar-Lume-TV-2.4.1.exe (90,8 MB)", target: true }
             ],
             hint: "Dê dois cliques no instalador oficial (.exe)."
           }
         },
         {
           title: "2. Se aparecer a tela azul do Windows SmartScreen",
-          desc: "Como o instalador é independente e gratuito, o Windows mostra a tela <em>“O Windows protegeu o computador”</em> na primeira vez. Clique no texto <strong>Mais informações</strong> e depois no botão <strong>Executar assim mesmo</strong>.",
+          desc: "Como o instalador é independente, o Windows mostra a tela <em>“O Windows protegeu o computador”</em> na primeira vez. Clique no texto <strong>Mais informações</strong> e depois no botão <strong>Executar assim mesmo</strong>.",
           mock: {
             head: "Windows Defender SmartScreen",
             smartscreen: true,
@@ -878,8 +874,8 @@
           }
         },
         {
-          title: "4. Permita no Firewall (se pedir) e ative HJUZJ4",
-          desc: "Na primeira abertura, se o Firewall do Windows perguntar, marque redes privadas e clique em <strong>Permitir acesso</strong>. Depois entre com o código <strong class=\"mono\">HJUZJ4</strong>.",
+          title: "4. Permita no Firewall (se pedir) e abra o app",
+          desc: "Na primeira abertura, se o Firewall do Windows perguntar, marque redes privadas e clique em <strong>Permitir acesso</strong>. Depois escolha <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço o Lume TV</strong> e entre com sua conta Google: aparece um QR para fazer pelo celular.",
           mock: {
             head: "Firewall do Windows Defender",
             rows: [
@@ -888,7 +884,7 @@
             actions: [
               { label: "Permitir acesso", type: "target" }
             ],
-            hint: "Depois disso é só digitar HJUZJ4 e aproveitar."
+            hint: "Depois disso é só escolher o teste grátis de 24 horas e começar."
           }
         }
       ],
@@ -897,7 +893,7 @@
         {
           tag: "SMARTSCREEN",
           q: "Tela azul: “O Windows protegeu o computador” (só aparece o botão Não executar)",
-          intro: "Acontece com qualquer aplicativo novo que não paga certificado caro da Microsoft.",
+          intro: "Acontece com qualquer aplicativo novo que não tem o certificado comercial da Microsoft.",
           steps: [
             "Nessa própria janela azul, clique no link sublinhado <strong>Mais informações</strong> (logo abaixo do texto).",
             "Um segundo botão chamado <strong>Executar assim mesmo</strong> vai aparecer no rodapé — clique nele para iniciar a instalação normalmente."
@@ -965,7 +961,7 @@
           intro: "Se uma versão antiga deixou o processo aberto em segundo plano, o Windows bloqueia a substituição do arquivo.",
           steps: [
             "No instalador atual, ele já fecha automaticamente processos antigos (<code>LumeTV.exe</code>, <code>mpv.exe</code>, <code>torrserver.exe</code>) antes de atualizar, preservando perfis e preferências.",
-            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-2.3.8.exe</code> por cima normalmente (não precisa desinstalar)."
+            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-2.4.1.exe</code> por cima normalmente (não precisa desinstalar)."
           ]
         },
         {
@@ -1074,8 +1070,8 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="error-a" ${idx === 0 ? "" : "hidden"}>
-              <p>${withActiveCode(err.intro)}</p>
-              <ol>${err.steps.map((s) => `<li>${withActiveCode(s)}</li>`).join("")}</ol>
+              <p>${err.intro}</p>
+              <ol>${err.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
             </div>
           </div>
         `
@@ -1129,8 +1125,8 @@
           <article class="guide-step-card">
             <div>
               <span class="guide-step-num">PASSO 0${i + 1}</span>
-              <h4>${withActiveCode(step.title)}</h4>
-              <p>${withActiveCode(step.desc)}</p>
+              <h4>${step.title}</h4>
+              <p>${step.desc}</p>
             </div>
             ${buildMockHtml(step.mock)}
           </article>
@@ -1217,41 +1213,6 @@
       toastEl.hidden = true;
     }, 2600);
   }
-
-  // 4. Copiar código de acesso em qualquer botão
-  document.querySelectorAll(".copy-code-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const code = btn.dataset.code || activeAccessCode;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(code);
-        } else {
-          const tmp = document.createElement("textarea");
-          tmp.value = code;
-          tmp.style.position = "fixed";
-          tmp.style.opacity = "0";
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand("copy");
-          tmp.remove();
-        }
-      } catch (_) {
-        // Fallback silencioso
-      }
-      const label = btn.querySelector(".copy-label");
-      if (label) {
-        const prevHtml = label.innerHTML;
-        label.textContent = "Copiado ✓";
-        setTimeout(() => {
-          label.innerHTML = prevHtml.replace(/[A-Z0-9]{4,16}/g, (m) => (m === prevHtml ? activeAccessCode : m));
-          label.querySelectorAll("[data-access-code]").forEach((el) => {
-            el.textContent = activeAccessCode;
-          });
-        }, 2000);
-      }
-      showToast(`Código ${code} copiado! Use ao abrir o Lume TV Player.`);
-    });
-  });
 
   // 5. Menu Mobile
   const menuToggle = document.getElementById("menuToggle");
@@ -1341,7 +1302,7 @@
     const dlWinNote = document.getElementById("dlWinNote");
     if (dlWinNote) dlWinNote.hidden = key !== "windows";
 
-    // Plano B: versão anterior (se a atual der problema, a pessoa volta para ela e espera a correção)
+    // Alternativa: versão anterior (se a atual der problema, a pessoa volta para ela e espera a correção)
     const prevBox = document.getElementById("dlPrev");
     if (prevBox) {
       const p = data.previous;
@@ -1359,7 +1320,7 @@
     }
 
     if (dlSteps) {
-      dlSteps.innerHTML = data.steps.map((s) => `<li>${withActiveCode(s)}</li>`).join("");
+      dlSteps.innerHTML = data.steps.map((s) => `<li>${s}</li>`).join("");
     }
 
     if (dlQrImg) dlQrImg.src = data.qr;
@@ -1417,13 +1378,13 @@
     return `
       <div class="ui-mock ${mock.smartscreen ? "mock-smartscreen" : ""}" aria-hidden="true">
         <div class="mock-head">
-          <span>${withActiveCode(mock.head)}</span>
+          <span>${mock.head}</span>
           <span class="mock-dots"><i></i><i></i><i></i></span>
         </div>
         <div class="mock-body">
-          ${withActiveCode(rowsHtml)}
-          ${withActiveCode(actionsHtml)}
-          ${withActiveCode(hintHtml)}
+          ${rowsHtml}
+          ${actionsHtml}
+          ${hintHtml}
         </div>
       </div>
     `;
@@ -1440,44 +1401,13 @@
 
   renderGuide("android", "sidestore");
 
-  // 8.5 Sincronização automática do código com o painel (/api/codigo)
-  function applyAccessCode(newCode) {
-    const clean = String(newCode || "").trim().toUpperCase();
-    if (!/^[A-Z0-9]{4,16}$/.test(clean) || clean === activeAccessCode) return;
-    activeAccessCode = clean;
-
-    document.querySelectorAll("[data-access-code]").forEach((el) => {
-      el.textContent = clean;
-    });
-    document.querySelectorAll(".copy-code-btn").forEach((btn) => {
-      btn.dataset.code = clean;
-      if (btn.getAttribute("aria-label")) {
-        btn.setAttribute("aria-label", `Copiar código de ativação ${clean}`);
-      }
-    });
-
-    selectPlatform(activeDownloadPlatform);
-    renderGuide(currentGuidePlatform, currentIosMethod);
-  }
-
-  (async () => {
-    try {
-      const res = await fetch("/api/codigo", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.code) applyAccessCode(data.code);
-    } catch (_) {
-      // Mantém o código padrão em caso de ambiente offline ou local sem Function
-    }
-  })();
-
   // 8.6 Sincronização automática das últimas releases do GitHub (/api/releases + fallback GitHub REST)
   function applyReleaseManifest(manifest) {
     if (!manifest || !manifest.assets) return;
-    const mv = String(manifest.mobileVersion || "2.2.7");
-    const wv = String(manifest.windowsVersion || "2.3.8");
+    const mv = String(manifest.mobileVersion || "2.3.1");
+    const wv = String(manifest.windowsVersion || "2.4.1");
     const a = manifest.assets;
-    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.2.5");
+    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.2.7");
 
     if (a.androidUniversal) {
       DOWNLOADS.android.badge = `● Versão ${mv}`;
@@ -1488,7 +1418,7 @@
       DOWNLOADS.androidtv.mainUrl = a.androidUniversal.url;
       if (a.androidArm64) {
         DOWNLOADS.android.variants = [{
-          label: `ARM64 Leve (${a.androidArm64.sizeMb} MB)`,
+          label: `versão mais leve para celulares recentes`,
           url: a.androidArm64.url
         }];
       }
@@ -1553,8 +1483,8 @@
       const wRel = list.find((r) => !r.draft && !r.prerelease && /^windows-v(\d+\.\d+\.\d+)$/.test(String(r.tag_name || "")));
       const mb = (bytes, fb) => (Number.isFinite(bytes) && bytes > 0) ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : fb;
       const pick = (rel, re) => (Array.isArray(rel?.assets) ? rel.assets.find((x) => re.test(String(x?.name || ""))) : null);
-      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.2.7";
-      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.3.8";
+      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.3.1";
+      const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.4.1";
       const aUni = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?Android\.apk$/i);
       const aArm = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?ARM64\.apk$/i);
       const aFs = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?FireStick\.apk$/i);
