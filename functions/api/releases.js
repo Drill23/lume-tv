@@ -24,7 +24,7 @@ const FALLBACK = {
   windowsVersion: "2.4.4",
   mobileTag: "v2.3.2",
   windowsTag: "windows-v2.4.4",
-  iosVersion: "2.2.8",
+  iosVersion: "2.3.1",
   previous: PREVIOUS,
   assets: {
     androidUniversal: {
@@ -41,7 +41,7 @@ const FALLBACK = {
     },
     iphone: {
       url: `${DL_BASE}/download/v2.3.2/Lume-TV-iPhone.ipa`,
-      file: "Lume-TV-2.2.8-iPhone.ipa",
+      file: "Lume-TV-2.3.1-iPhone.ipa",
       sizeMb: "46,4"
     },
     windowsInstaller: {
