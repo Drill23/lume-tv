@@ -20,41 +20,41 @@ const PREVIOUS = {
 const FALLBACK = {
   ok: true,
   source: "fallback",
-  mobileVersion: "2.3.2",
-  windowsVersion: "2.4.5",
-  mobileTag: "v2.3.2",
-  windowsTag: "windows-v2.4.5",
-  iosVersion: "2.3.1",
+  mobileVersion: "2.3.4",
+  windowsVersion: "2.4.6",
+  mobileTag: "v2.3.4",
+  windowsTag: "windows-v2.4.6",
+  iosVersion: "2.3.2",
   previous: PREVIOUS,
   assets: {
     androidUniversal: {
-      url: `${DL_BASE}/download/v2.3.2/Lume-TV-Android.apk`,
+      url: `${DL_BASE}/download/v2.3.4/Lume-TV-Android.apk`,
       sizeMb: "49,3"
     },
     androidArm64: {
-      url: `${DL_BASE}/download/v2.3.2/Lume-TV-ARM64.apk`,
+      url: `${DL_BASE}/download/v2.3.4/Lume-TV-ARM64.apk`,
       sizeMb: "25,4"
     },
     fireStick: {
-      url: `${DL_BASE}/download/v2.3.2/Lume-TV-FireStick.apk`,
+      url: `${DL_BASE}/download/v2.3.4/Lume-TV-FireStick.apk`,
       sizeMb: "25,9"
     },
     iphone: {
-      url: `${DL_BASE}/download/v2.3.2/Lume-TV-iPhone.ipa`,
-      file: "Lume-TV-2.3.1-iPhone.ipa",
+      url: `${DL_BASE}/download/v2.3.4/Lume-TV-iPhone.ipa`,
+      file: "Lume-TV-2.3.2-iPhone.ipa",
       sizeMb: "46,4"
     },
     windowsInstaller: {
-      url: `${DL_BASE}/download/windows-v2.4.5/Instalar-Lume-TV-2.4.5.exe`,
-      file: "Instalar-Lume-TV-2.4.5.exe",
-      sizeMb: "91,6"
+      url: `${DL_BASE}/download/windows-v2.4.6/Instalar-Lume-TV-2.4.6.exe`,
+      file: "Instalar-Lume-TV-2.4.6.exe",
+      sizeMb: "91,5"
     },
     windowsPortable64: {
-      url: `${DL_BASE}/download/windows-v2.4.5/LumeTV-2.4.5-Win64.zip`,
+      url: `${DL_BASE}/download/windows-v2.4.6/LumeTV-2.4.6-Win64.zip`,
       sizeMb: "61,2"
     },
     windowsPortable32: {
-      url: `${DL_BASE}/download/windows-v2.4.5/LumeTV-2.4.5-Win7-x86.zip`,
+      url: `${DL_BASE}/download/windows-v2.4.6/LumeTV-2.4.6-Win7-x86.zip`,
       sizeMb: "57,2"
     }
   }
@@ -128,19 +128,19 @@ export async function onRequestGet() {
       previous: PREVIOUS,
       assets: {
         androidUniversal: {
-          url: aUni?.browser_download_url || `${DL_BASE}/download/v2.3.2/Lume-TV-Android.apk`,
+          url: aUni?.browser_download_url || `${DL_BASE}/download/v2.3.4/Lume-TV-Android.apk`,
           sizeMb: fmtMb(aUni?.size, FALLBACK.assets.androidUniversal.sizeMb)
         },
         androidArm64: {
-          url: aArm?.browser_download_url || `${DL_BASE}/download/v2.3.2/Lume-TV-ARM64.apk`,
+          url: aArm?.browser_download_url || `${DL_BASE}/download/v2.3.4/Lume-TV-ARM64.apk`,
           sizeMb: fmtMb(aArm?.size, FALLBACK.assets.androidArm64.sizeMb)
         },
         fireStick: {
-          url: aFs?.browser_download_url || `${DL_BASE}/download/v2.3.2/Lume-TV-FireStick.apk`,
+          url: aFs?.browser_download_url || `${DL_BASE}/download/v2.3.4/Lume-TV-FireStick.apk`,
           sizeMb: fmtMb(aFs?.size, FALLBACK.assets.fireStick.sizeMb)
         },
         iphone: {
-          url: aIos?.browser_download_url || `${DL_BASE}/download/v2.3.2/Lume-TV-iPhone.ipa`,
+          url: aIos?.browser_download_url || `${DL_BASE}/download/v2.3.4/Lume-TV-iPhone.ipa`,
           file: aIos?.name || FALLBACK.assets.iphone.file,
           sizeMb: fmtMb(aIos?.size, FALLBACK.assets.iphone.sizeMb)
         },
