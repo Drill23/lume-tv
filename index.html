@@ -1,17 +1,1407 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Lume TV · Voltamos em breve</title><link rel="icon" href="assets/favicon.svg">
-<style>
-html,body{margin:0;height:100%;background:#07080B;color:#F4F1EC;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body{display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(600px 500px at 20% 10%,rgba(255,181,71,.22),transparent 60%),radial-gradient(600px 500px at 90% 90%,rgba(255,107,107,.2),transparent 60%),#07080B}
-main{padding:32px;max-width:560px}img{width:84px;height:84px;border-radius:22px}
-h1{font-size:40px;margin:22px 0 10px;letter-spacing:-1px}p{color:#C9C6C1;font-size:18px;line-height:1.5;margin:0}
-.tag{display:inline-block;margin-top:22px;padding:8px 16px;border:1px solid rgba(255,181,71,.6);border-radius:999px;color:#FFB547;font-weight:700;font-size:13px;letter-spacing:2px}
-small{display:block;margin-top:28px;color:#6D707C;font-size:13px}
-</style></head><body><main>
-<img src="assets/icon-lume.webp" alt="Lume TV">
-<h1>Voltamos em breve</h1>
-<p>O Lume TV está passando por uma atualização rápida. Daqui a pouco tudo volta ao normal, com a nova versão.</p>
-<span class="tag">EM ATUALIZAÇÃO</span>
-<small>O Lume TV Player é apenas um player de vídeo e não hospeda conteúdo.</small>
-</main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume TV — Player de Vídeo para Seus Filmes, Séries e Listas</title>
+  <meta name="description" content="Reprodutor de mídia cinematográfico para organizar e assistir aos seus filmes preferidos, suas séries favoritas, seus animes, desenhos e suas listas ao vivo em português no Fire Stick, Android, Android TV, iPhone e Windows. Não hospeda, não armazena e não distribui conteúdos.">
+  <meta name="theme-color" content="#07080B">
+  <meta property="og:title" content="Lume TV — Player de Vídeo para Seus Conteúdos">
+  <meta property="og:description" content="Seus filmes preferidos, suas séries favoritas, seus animes e suas listas ao vivo em um só player Liquid Glass. O Lume TV não hospeda conteúdos próprios.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lume-tv-be0.pages.dev/">
+  <meta property="og:image" content="https://lume-tv-be0.pages.dev/assets/og-lume-tv.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-lume.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/liquid-glass.css?v=3.0">
+  <link rel="stylesheet" href="css/lume-music-promo.css?v=2">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Fundo cinematográfico Cinema Prism 2.0 -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <canvas id="prismCanvas"></canvas>
+    <div class="cinema-grid"></div>
+    <div class="aurora aurora-amber"></div>
+    <div class="aurora aurora-coral"></div>
+    <div class="aurora aurora-indigo"></div>
+    <div class="ambient-pointer" id="ambientPointer"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Navbar Liquid Glass Flutuante -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a class="brand" href="#topo" aria-label="Lume TV — início">
+        <img src="assets/icon-lume.webp" alt="" width="34" height="34" class="brand-icon">
+        <span class="brand-text">Lume<strong>TV</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#destaques">Destaques</a>
+        <a href="#telas-reais">O Player</a>
+        <a href="#youtube" class="nav-yt">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Player YouTube
+        </a>
+        <a href="#baixar">Baixar</a>
+        <a href="#como-entrar">Como entrar</a>
+        <a href="#como-instalar">Como Instalar</a>
+        <a href="https://lume-music-enq.pages.dev/" target="_blank" rel="noopener" class="nav-music" aria-label="Conhecer o Lume Music (abre em nova aba)">
+          <img src="assets/lume-music-icon.png" alt="" width="18" height="18" class="nav-music-ico">
+          <span>Lume Music</span>
+          <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+        <a href="#apoie" class="nav-support">Apoie esse projeto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#baixar">Baixar Player</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#catalogos">Seu Acervo &amp; Organização</a>
+      <a href="#telas-reais">O que tem no Player</a>
+      <a href="#youtube">Player YouTube Integrado</a>
+      <a href="#funcoes">Todas as funções</a>
+      <a href="#dispositivos">Aparelhos e Em Breve</a>
+      <a href="#como-entrar">Como entrar no Lume TV</a>
+      <a href="#como-instalar">Como Instalar &amp; Resolver Erros</a>
+      <a href="#apoie">Apoie esse projeto</a>
+      <a href="https://lume-music-enq.pages.dev/" target="_blank" rel="noopener" class="drawer-music">
+        <img src="assets/lume-music-icon.png" alt="" width="22" height="22" class="drawer-music-ico">
+        <span>Conheça o <strong>Lume Music</strong></span>
+        <span class="drawer-music-ext" aria-hidden="true">↗</span>
+      </a>
+      <a href="#baixar" class="drawer-cta">Baixar Player · 24 h grátis</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="mono">PLAYER DE VÍDEO · v<span data-mobile-version>2.3.1</span> ANDROID E FIRE STICK · v<span data-ios-version>2.2.7</span> iOS · v<span data-windows-version>2.4.1</span> WINDOWS</span>
+          </div>
+
+          <h1 class="hero-title">
+            Seu <span class="hero-player-word">player</span> de vídeo.<br>
+            Seus conteúdos.<br>
+            <em class="serif-accent">Um só cinema.</em>
+          </h1>
+
+          <p class="hero-subtitle">
+            Seus filmes preferidos, suas séries favoritas, seus animes, desenhos e suas listas ao vivo em um só lugar — um reprodutor cinematográfico pensado apenas para organizar e reproduzir o que você já escolheu assistir, com áudio e legendas em português na TV, celular, iPhone ou Windows.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="#baixar">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Baixar Player + QR Code
+            </a>
+            <a class="btn btn-glass btn-lg" href="#telas-reais">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              O que o Player oferece
+            </a>
+          </div>
+
+          <!-- Como funciona: teste grátis e apoio ao projeto -->
+          <div class="vip-pass">
+            <div class="vip-pass-left">
+              <span class="vip-label">Comece assim</span>
+              <div class="vip-code-row">
+                <span class="vip-code">Teste grátis 24 h</span>
+                <span class="vip-badge">depois, apoio de R$ 10,00 por 30 dias</span>
+              </div>
+              <p class="vip-note">Depois do teste grátis de 24 horas, para continuar usando, apoie o projeto com R$ 10,00 por 30 dias, pelo Pix dentro do app. Nada é cobrado automaticamente.</p>
+            </div>
+          </div>
+
+          <p class="legal-inline">O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo.</p>
+        </div>
+
+        <!-- Palco Visual Hero: Notebook aberto + iPhone com Dynamic Island -->
+        <div class="hero-stage">
+          <div class="stage-ambilight" id="heroAmbilight" aria-hidden="true"></div>
+          <div class="stage-badge stage-badge-tl" aria-hidden="true">
+            <span class="sb-dot"></span>
+            <span>★ Top 10 da Semana</span>
+          </div>
+          <div class="stage-badge stage-badge-br" aria-hidden="true">
+            <span class="mono sb-tag">PT-BR</span>
+            <span>Capas, títulos &amp; áudio FFmpeg</span>
+          </div>
+          <div class="hero-device-render">
+            <img
+              src="assets/hero-devices.webp?v=1"
+              alt="Notebook aberto e iPhone com Dynamic Island exibindo o Lume TV Player em tela cheia"
+              width="1376"
+              height="768"
+              fetchpriority="high"
+            >
+          </div>
+
+          <div class="stage-hud">
+            <div class="hud-tags">
+              <span class="hud-tag">Player de Vídeo</span>
+              <span class="hud-tag">Abre em 1,7s</span>
+              <span class="hud-tag">1080p / 4K · PT-BR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dock Unificado de Métricas Liquid Glass -->
+      <div class="container metrics-dock glass-panel reveal">
+        <div class="metric-item">
+          <strong class="metric-value">1,7 s</strong>
+          <span>para iniciar a reprodução</span>
+        </div>
+        <div class="metric-item">
+          <strong class="metric-value">PT-BR</strong>
+          <span>capas, títulos e áudio em 1º</span>
+        </div>
+        <div class="metric-item">
+          <strong class="metric-value">100%</strong>
+          <span>player limpo, sem anúncios</span>
+        </div>
+        <div class="metric-item">
+          <strong class="metric-value">6 perfis</strong>
+          <span>com PIN e Modo Infantil</span>
+        </div>
+        <div class="metric-item">
+          <strong class="metric-value">24 h grátis</strong>
+          <span>teste e depois apoio de R$ 10,00 por 30 dias</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAMÍLIA LUME · LUME MUSIC ==================== -->
+    <section class="section lm-section" id="lume-music" aria-labelledby="lumeMusicTitle">
+      <div class="container">
+        <div class="lm-showcase glass-panel reveal">
+          <div class="lm-ambient" aria-hidden="true"></div>
+
+          <div class="lm-left">
+            <div class="lm-artwork" aria-hidden="true">
+              <div class="lm-vinyl">
+                <span class="lm-vinyl-grooves"></span>
+                <span class="lm-vinyl-label"></span>
+              </div>
+              <div class="lm-sleeve">
+                <img src="assets/lume-music-icon.png" alt="" width="76" height="76" loading="lazy">
+              </div>
+            </div>
+
+            <div class="lm-copy">
+              <div class="lm-kicker mono">
+                <span class="lm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>DA FAMÍLIA LUME · PLAYER DE MÚSICA</span>
+              </div>
+              <h2 class="lm-title" id="lumeMusicTitle">
+                Conheça o <strong>Lume Music.</strong>
+                <em class="lm-serif">Sua música, em outra luz.</em>
+              </h2>
+              <p class="lm-desc">
+                O aplicativo de música em Liquid Glass para iPhone e Android, com toca-discos em vinil, fita K7, Cover Flow e ondas que dançam com a batida.
+              </p>
+              <div class="lm-pills" aria-hidden="true">
+                <span class="lm-pill">Vinil 33⅓ RPM</span>
+                <span class="lm-pill">Fita K7 &amp; Cover Flow</span>
+                <span class="lm-pill">iPhone &amp; Android</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lm-right">
+            <a class="lm-cta-btn" href="https://lume-music-enq.pages.dev/" target="_blank" rel="noopener" aria-label="Ir para o site oficial do Lume Music (abre em nova aba)">
+              <span class="lm-cta-text">
+                <strong>Conhecer o Lume Music</strong>
+                <small>Abrir site oficial</small>
+              </span>
+              <span class="lm-cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <span class="lm-cta-hint mono">iPhone &amp; Android</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DESTAQUES DO PLAYER — VITRINE INTERATIVA ==================== -->
+    <section class="section" id="destaques">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">DENTRO DO LUME TV PLAYER</span>
+          <h2>Feito sob medida para você só escolher e dar play.</h2>
+          <p class="section-sub">
+            Recursos nativos pensados para deixar seus filmes, séries, animes e vídeos sempre organizados, em português e prontos em segundos.
+          </p>
+        </div>
+
+        <div class="v2-showcase-grid">
+          <!-- Card 1: Top 10 da Semana -->
+          <article class="glass-card v2-feature-card spotlight-card reveal">
+            <div class="v2-feature-head">
+              <span class="whatsnew-badge mono">10</span>
+              <div>
+                <h3>Top 10 filmes da semana</h3>
+                <p>Fileira horizontal dedicada aos filmes mais assistidos nos streamings, com numeração translúcida em Liquid Glass integrada a cada pôster.</p>
+              </div>
+            </div>
+            <div class="mini-top10" aria-hidden="true">
+              <div class="mt10-item">
+                <span class="mt10-num">1</span>
+                <div class="mt10-poster mt10-p1">
+                  <span class="mt10-star">★ 8.4</span>
+                  <span class="mt10-title">Em Alta #1</span>
+                </div>
+              </div>
+              <div class="mt10-item">
+                <span class="mt10-num">2</span>
+                <div class="mt10-poster mt10-p2">
+                  <span class="mt10-star">★ 7.9</span>
+                  <span class="mt10-title">Streaming #2</span>
+                </div>
+              </div>
+              <div class="mt10-item">
+                <span class="mt10-num">3</span>
+                <div class="mt10-poster mt10-p3">
+                  <span class="mt10-star">★ 7.6</span>
+                  <span class="mt10-title">Semana #3</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Capas & Títulos PT-BR -->
+          <article class="glass-card v2-feature-card spotlight-card reveal">
+            <div class="v2-feature-head">
+              <span class="whatsnew-badge mono">PT</span>
+              <div>
+                <h3>Catálogo e capas em português</h3>
+                <p>Capas, títulos e sinopses exibidos em português do Brasil por padrão, com chave rápida nos Ajustes para alternar para o idioma original quando preferir.</p>
+              </div>
+            </div>
+            <div class="mini-pt-demo" id="ptDemoBox">
+              <div class="mini-pt-bar">
+                <span class="mono">Ajustes · Capas e títulos em PT-BR</span>
+                <button type="button" class="mini-pt-toggle is-on" id="ptDemoToggle" aria-pressed="true">PT-BR Ativado</button>
+              </div>
+              <div class="mini-pt-cards">
+                <div class="mini-pt-card">
+                  <span class="mini-pt-chip" id="ptDemoChip1">BR</span>
+                  <strong id="ptDemoTitle1">Vingadores: Ultimato</strong>
+                  <span id="ptDemoSub1">Pôster &amp; título em português</span>
+                </div>
+                <div class="mini-pt-card">
+                  <span class="mini-pt-chip" id="ptDemoChip2">BR</span>
+                  <strong id="ptDemoTitle2">O Espetacular Homem-Aranha</strong>
+                  <span id="ptDemoSub2">Séries, filmes e animes</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: YouTube na Barra Superior -->
+          <article class="glass-card v2-feature-card spotlight-card reveal">
+            <div class="v2-feature-head">
+              <span class="whatsnew-badge mono">▶</span>
+              <div>
+                <h3>YouTube integrado na barra superior</h3>
+                <p>Acesso em um toque no topo da interface para assistir a músicas, aulas, podcasts e canais sem anúncios — oculto automaticamente no Perfil Infantil.</p>
+              </div>
+            </div>
+            <div class="mini-nav-preview" aria-hidden="true">
+              <div class="mini-nav-pill">Início</div>
+              <div class="mini-nav-pill">Filmes</div>
+              <div class="mini-nav-pill">Séries</div>
+              <div class="mini-nav-pill">Minha lista</div>
+              <div class="mini-nav-pill mini-nav-pill-yt">▶ YouTube</div>
+            </div>
+          </article>
+
+          <!-- Card 4: Áudio compatível e continuidade entre telas -->
+          <article class="glass-card v2-feature-card spotlight-card reveal">
+            <div class="v2-feature-head">
+              <span class="whatsnew-badge mono">♪</span>
+              <div>
+                <h3>Áudio compatível e continuidade entre telas</h3>
+                <p>Decodificação de áudio avançada com FFmpeg, retomada exata do segundo onde você parou em qualquer aparelho e suporte completo do Windows 7 ao 11.</p>
+              </div>
+            </div>
+            <div class="mini-health-grid" aria-hidden="true">
+              <span class="health-chip">✓ Áudio FFmpeg integrado</span>
+              <span class="health-chip">✓ Proteção contra vídeo mudo</span>
+              <span class="health-chip">✓ Continua do mesmo segundo</span>
+              <span class="health-chip">✓ Compatível Win 7 ao 11</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEU ACERVO EM UM SÓ PLAYER ==================== -->
+    <section class="section" id="catalogos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">SEU ACERVO EM UM SÓ LUGAR</span>
+          <h2>Seus filmes preferidos, suas séries favoritas e suas listas em um só player.</h2>
+          <p class="section-sub">
+            O Lume TV não disponibiliza nem hospeda arquivos próprios: ele é o seu reprodutor pessoal para organizar e assistir aos filmes, séries, animes, desenhos e listas que você escolher, com visual de cinema.
+          </p>
+        </div>
+
+        <div class="platforms-marquee glass-panel reveal">
+          <div class="platforms-grid">
+            <div class="platform-chip"><span class="p-dot p-amber"></span>Seus Filmes Preferidos</div>
+            <div class="platform-chip"><span class="p-dot p-blue"></span>Suas Séries Favoritas</div>
+            <div class="platform-chip"><span class="p-dot p-green"></span>Seus Animes &amp; Desenhos</div>
+            <div class="platform-chip"><span class="p-dot p-indigo"></span>Suas Sagas &amp; Coleções</div>
+            <div class="platform-chip"><span class="p-dot p-sky"></span>Full HD 1080p &amp; 4K</div>
+            <div class="platform-chip"><span class="p-dot p-coral"></span>Áudio PT-BR &amp; Legendas</div>
+            <div class="platform-chip"><span class="p-dot p-cyan"></span>Suas Listas M3U &amp; TV</div>
+            <div class="platform-chip"><span class="p-dot p-silver"></span>Guia de Programação (EPG)</div>
+            <div class="platform-chip"><span class="p-dot p-orange"></span>Perfis &amp; Modo Infantil</div>
+            <div class="platform-chip"><span class="p-dot p-red"></span>Sincronia entre Telas</div>
+            <div class="platform-chip platform-chip-yt"><span class="p-dot p-yt"></span>Player YouTube Integrado</div>
+          </div>
+        </div>
+
+        <div class="compare-grid reveal">
+          <article class="glass-card compare-old">
+            <div class="compare-head">
+              <span class="compare-tag compare-tag-muted">Players comuns</span>
+              <h3>Interface engessada e sem organização</h3>
+            </div>
+            <ul class="compare-list">
+              <li>Pastas e listas secas sem capas, sem sinopse em português e difíceis de navegar na TV</li>
+              <li>Legendas dessincronizadas e sem troca rápida de faixas de áudio</li>
+              <li>Nenhum filtro inteligente para priorizar seus arquivos com áudio dublado em PT-BR</li>
+              <li>Começa a assistir na TV e perde o ponto onde parou ao abrir no celular ou PC</li>
+            </ul>
+          </article>
+
+          <article class="glass-card compare-lume spotlight-card">
+            <div class="compare-head">
+              <span class="compare-tag compare-tag-lume">Com o Lume TV Player</span>
+              <h3>Seus conteúdos com visual e controle de cinema</h3>
+            </div>
+            <ul class="compare-list">
+              <li>Seus filmes, suas séries e seus animes organizados com capas, sinopses e metadados em PT-BR</li>
+              <li>Áudio em português do Brasil e qualidade 1080p / 4K priorizados automaticamente</li>
+              <li>Smart Auto-Sub, ajuste de legenda em ±0,5 s, velocidade 0.75×–2.0× e Player YouTube integrado</li>
+              <li>Começa na TV da sala e continua do mesmo segundo no celular, iPhone ou Windows</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== O QUE VOCÊ ENCONTRA NO PLAYER (SEM MOCKUPS) ==================== -->
+    <section class="section" id="telas-reais">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">O QUE VOCÊ ENCONTRA NO PLAYER</span>
+          <h2>Tudo organizado para reproduzir seus conteúdos favoritos.</h2>
+          <p class="section-sub">
+            Cada área foi pensada para organizar o que você escolhe assistir — com navegação leve para controle remoto na TV e toque instantâneo no celular.
+          </p>
+        </div>
+
+        <div class="player-areas-grid">
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3 9h18M9 4v16" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">SEUS FILMES</span>
+            <h3>Seus filmes preferidos organizados</h3>
+            <p>
+              Organize e reproduza seus filmes favoritos com filtros por gênero, coleções, sagas e metadados traduzidos em português do Brasil.
+            </p>
+          </article>
+
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16M4 12h11M4 18h14m3-5 2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">SUAS SÉRIES</span>
+            <h3>Suas séries favoritas por temporada</h3>
+            <p>
+              Acompanhe suas séries organizadas por temporadas e episódios, com progresso salvo, marcação de assistidos, pula abertura e próximo episódio.
+            </p>
+          </article>
+
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 1 6 6v3.5l1.5 2.5H4.5L6 12.5V9a6 6 0 0 1 6-6Zm-2 15a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">SEUS ANIMES &amp; KIDS</span>
+            <h3>Seus animes, desenhos &amp; Modo Infantil</h3>
+            <p>
+              Espaço dedicado para seus animes e desenhos com filtro inteligente para priorizar áudio em PT-BR e Perfil Infantil protegido por PIN.
+            </p>
+          </article>
+
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">PLAYER · 3 ZONAS</span>
+            <h3>Player de Cinema Completo</h3>
+            <p>
+              Controles limpos com seleção de áudio PT-BR, Smart Auto-Sub, sincronia de legenda <code>±0,5 s</code>, velocidade <code>0.75×–2.0×</code> e Modo Noturno.
+            </p>
+          </article>
+
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                <path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2m14.2-14.2a10 10 0 0 1 0 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">SUAS LISTAS M3U</span>
+            <h3>Suas listas ao vivo &amp; Guia 24h</h3>
+            <p>
+              Reproduza suas próprias listas M3U com suporte a guia de programação EPG de 12h a 24h e troca instantânea entre canais.
+            </p>
+          </article>
+
+          <article class="glass-card area-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM8 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm8 2c-2.3 0-4.5 1.1-5.2 3.2-.2.5.2.8.7.8h9c.5 0 .9-.3.7-.8-.7-2.1-2.9-3.2-5.2-3.2ZM8 14.5c-2.2 0-4.2 1-4.8 3-.2.4.1.5.5.5h5.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="area-tag mono">SEUS PERFIS</span>
+            <h3>Detalhes em PT-BR &amp; 6 Perfis</h3>
+            <p>
+              Sinopses traduzidas para o seu acervo, até 6 perfis independentes com PIN e continuidade exata entre TV, celular, iPhone e Windows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYER YOUTUBE INTEGRADO ==================== -->
+    <section class="section" id="youtube">
+      <div class="container">
+        <div class="yt-showcase glass-panel reveal">
+          <div class="yt-glow" aria-hidden="true"></div>
+          <div class="yt-grid">
+            <div class="yt-copy">
+              <div class="yt-badge">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.14 5.6 12 5.6 12 5.6s-6.14 0-7.86.46A2.75 2.75 0 0 0 2.2 8.001C1.74 9.72 1.74 12 1.74 12s0 2.28.46 3.999a2.75 2.75 0 0 0 1.94 1.94C5.86 18.4 12 18.4 12 18.4s6.14 0 7.86-.46a2.75 2.75 0 0 0 1.94-1.94C22.26 14.28 22.26 12 22.26 12s0-2.28-.46-3.999ZM9.9 14.9V9.1l5.2 2.9-5.2 2.9Z"/>
+                </svg>
+                <span>RECURSO INTEGRADO AO PLAYER · REPRODUÇÃO LIMPA</span>
+              </div>
+
+              <h2>Player YouTube integrado, <em class="serif-accent">sem interrupções.</em></h2>
+
+              <p class="yt-lead">
+                Dentro do próprio Lume TV você conta com um <strong>player YouTube integrado sem interrupções</strong> — ideal para assistir a músicas, podcasts, aulas e seus canais favoritos com reprodução contínua e limpa.
+              </p>
+
+              <div class="yt-perks">
+                <div class="yt-perk">
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>Reprodução contínua e limpa</strong>
+                    <span>Assista a vídeos, aulas, músicas e podcasts sem interrupções durante o player.</span>
+                  </div>
+                </div>
+                <div class="yt-perk">
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>Direto na barra superior</strong>
+                    <span>Visível logo no menu principal do Lume TV Player.</span>
+                  </div>
+                </div>
+                <div class="yt-perk">
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>Na TV, no celular e no computador</strong>
+                    <span>Funciona no Fire Stick, Android, Android TV, iPhone e Windows.</span>
+                  </div>
+                </div>
+                <div class="yt-perk">
+                  <span class="perk-check">✓</span>
+                  <div>
+                    <strong>Oculto no Modo Infantil</strong>
+                    <span>Desativado automaticamente no perfil Kids para segurança das crianças.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guia Interativo de Acesso ao Player YouTube -->
+            <div class="yt-guide glass-card">
+              <div class="yt-guide-head">
+                <div>
+                  <span class="mono guide-kicker">ONDE ENCONTRAR NO PLAYER</span>
+                  <h3>Como abrir em 3 toques</h3>
+                </div>
+                <div class="yt-mode-switch" role="tablist" aria-label="Escolha o aparelho para ver o guia">
+                  <button type="button" class="yt-mode-btn is-active" data-yt-mode="mobile" role="tab" aria-selected="true">Celular / iPhone</button>
+                  <button type="button" class="yt-mode-btn" data-yt-mode="tv" role="tab" aria-selected="false">TV / Fire Stick</button>
+                </div>
+              </div>
+
+              <!-- Mockup visual minimalista do atalho no menu -->
+              <div class="yt-mini-ui" id="ytMiniUi">
+                <div class="mini-ui-bar">
+                  <span class="mini-logo">Lume<strong>TV</strong></span>
+                  <div class="mini-ui-right">
+                    <span class="mini-pill">Início</span>
+                    <span class="mini-pill">Filmes</span>
+                    <span class="mini-pill mini-pill-highlight" id="miniUiTrigger">▶ YouTube</span>
+                  </div>
+                </div>
+                <div class="mini-ui-menu">
+                  <div class="mini-menu-item mini-menu-yt">
+                    <span class="mini-yt-dot"></span>
+                    <span>YouTube Integrado</span>
+                    <span class="mini-yt-tag">NA BARRA SUPERIOR</span>
+                  </div>
+                  <div class="mini-menu-item">Busca completa sem anúncios</div>
+                  <div class="mini-menu-item">Músicas, podcasts e aulas</div>
+                  <div class="mini-menu-item">Oculto no Perfil Infantil</div>
+                </div>
+              </div>
+
+              <ol class="yt-steps">
+                <li>
+                  <span class="step-num mono">1</span>
+                  <div>
+                    <strong>Abra o Lume TV Player</strong>
+                    <p>Escolha <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço o Lume TV</strong> e entre com sua conta Google.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num mono">2</span>
+                  <div>
+                    <strong id="ytStep2Title">Olhe a barra superior no topo</strong>
+                    <p id="ytStep2Desc">No celular Android e no iPhone, o botão <strong>YouTube</strong> fica logo ao lado de Minha lista.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num mono">3</span>
+                  <div>
+                    <strong>Toque em YouTube e aproveite</strong>
+                    <p>Busca completa e reprodução limpa direto dentro do player.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO GRID — TODAS AS FUNÇÕES ==================== -->
+    <section class="section" id="funcoes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">RECURSOS DO PLAYER</span>
+          <h2>Cada detalhe pensado para você só apertar play.</h2>
+          <p class="section-sub">
+            Da organização inteligente dos seus filmes, séries e listas até a sincronia fina de legenda dentro do vídeo — conheça as funções do Lume TV Player.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card Grande 1 -->
+          <article class="glass-card bento-card bento-wide spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm0 0c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9m0-18c-2.5 2.4-3.8 5.4-3.8 9s1.3 6.6 3.8 9M3.6 9.5h16.8M3.6 14.5h16.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">IDIOMA &amp; QUALIDADE</span>
+            <h3>Português do Brasil sempre em 1º lugar</h3>
+            <p>
+              Nos conteúdos que você reproduz, faixas em português e áudio duplo são priorizados no topo, sinopses aparecem traduzidas e a resolução Full HD 1080p e 4K tem preferência automática. Nos seus animes, o classificador inteligente verifica o idioma real de áudio.
+            </p>
+            <div class="bento-chips">
+              <span>1080p &amp; 4K</span>
+              <span>Áudio PT-BR</span>
+              <span>Metadados Traduzidos</span>
+            </div>
+          </article>
+
+          <!-- Card Grande 2 -->
+          <article class="glass-card bento-card bento-wide spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">PLAYER DE CINEMA</span>
+            <h3>Controle absoluto sem sair do vídeo</h3>
+            <p>
+              <strong>Smart Auto-Sub:</strong> áudio em português desliga a legenda; áudio original liga a legenda PT automaticamente. Ajuste sincronia de legenda em <code>±0,5 s</code>, escolha velocidade de <code>0.75×</code> até <code>2.0×</code>, alterne faixas dentro do player, ative áudio noturno, timer para dormir, trava de tela, toque duplo <code>±15 s</code> no celular e Picture-in-Picture (PiP) no iPhone.
+            </p>
+            <div class="bento-chips">
+              <span>Smart Auto-Sub</span>
+              <span>Sincronia ±0,5 s</span>
+              <span>0.75× a 2.0×</span>
+              <span>Modo Noturno</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">DESEMPENHO</span>
+            <h3>Abre e reproduz em ~1,7 s</h3>
+            <p>
+              Interface Cinema Prism super leve em GPU e pré-carregamento inteligente para iniciar seus vídeos rapidamente sem engasgos.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                <path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2m14.2-14.2a10 10 0 0 1 0 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">SUAS LISTAS &amp; EPG</span>
+            <h3>Suas Listas M3U + Guia de Programação</h3>
+            <p>
+              Reproduza suas listas de canais ao vivo com suporte a guia XMLTV (EPG) completo das próximas 12h a 24h e troca instantânea.
+            </p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM8 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm8 2c-2.3 0-4.5 1.1-5.2 3.2-.2.5.2.8.7.8h9c.5 0 .9-.3.7-.8-.7-2.1-2.9-3.2-5.2-3.2ZM8 14.5c-2.2 0-4.2 1-4.8 3-.2.4.1.5.5.5h5.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">FAMÍLIA &amp; KIDS</span>
+            <h3>Até 6 perfis com PIN e Modo Infantil</h3>
+            <p>
+              Cada pessoa tem sua lista e progresso separados. O Perfil Infantil mostra apenas animações adequadas, com limite diário e proteção por PIN.
+            </p>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="15" y="10" width="7" height="10" rx="1.8" fill="#07080B" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">SINCRONIA TOTAL</span>
+            <h3>Continuar Assistindo entre telas</h3>
+            <p>
+              Comece na TV da sala, continue no celular no caminho e termine no PC — no mesmo segundo, com botão <code>✓ Já assisti</code> e histórico de concluídos.
+            </p>
+          </article>
+
+          <!-- Card 7 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h13m3-6 2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">SÉRIES &amp; SAGAS</span>
+            <h3>Pula abertura, Sagas &amp; Lembretes</h3>
+            <p>
+              Contagem automática do próximo episódio, organização das suas coleções na ordem certa e lembretes do que você acompanha na aba <em>Em Breve</em>.
+            </p>
+          </article>
+
+          <!-- Card 8 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="12" cy="17.5" r="1" fill="currentColor"/>
+                <path d="M10 6h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">CONTROLE NA MÃO</span>
+            <h3>Celular vira controle remoto</h3>
+            <p>
+              Navegue pelos seus filmes e séries no celular e envie com um toque para reproduzir direto na tela grande da TV da sala.
+            </p>
+          </article>
+
+          <!-- Card 9 -->
+          <article class="glass-card bento-card spotlight-card reveal">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="bento-tag mono">MANUTENÇÃO FÁCIL</span>
+            <h3>Atualiza sozinho &amp; Teste em 1 clique</h3>
+            <p>
+              Atualizações chegam dentro do próprio player sem perder suas listas. Nos Ajustes, você ainda testa conexão e reprodução em 1 clique.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DISPONIBILIDADE & CHEGANDO EM BREVE ==================== -->
+    <section class="section" id="dispositivos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">MULTIPLATAFORMA REAL</span>
+          <h2>Um player desenhado para cada tela que você usa.</h2>
+          <p class="section-sub">
+            Interface ajustada para controle remoto na TV, toque no celular, vidro nativo no iPhone e aplicativo completo no Windows.
+          </p>
+        </div>
+
+        <div class="devices-grid reveal">
+          <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="android">
+            <div class="device-top">
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>2.3.1</span></span></span>
+              <span class="mono device-arch">APK</span>
+            </div>
+            <h3>Celular &amp; Tablet Android</h3>
+            <p>Toque duplo ±15s, envio direto para o player da TV e acesso rápido ao YouTube sem anúncios direto na barra superior.</p>
+            <span class="device-jump mono">Baixar para Android →</span>
+          </button>
+
+          <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="androidtv">
+            <div class="device-top">
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>2.3.1</span></span></span>
+              <span class="mono device-arch">TV</span>
+            </div>
+            <h3>Android TV &amp; Google TV</h3>
+            <p>Navegação 100% pelo controle remoto com Top 10 da semana, capas em PT-BR e suporte a áudio FFmpeg.</p>
+            <span class="device-jump mono">Baixar para TV →</span>
+          </button>
+
+          <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="firestick">
+            <div class="device-top">
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>2.3.1</span></span></span>
+              <span class="mono device-arch">32-bit</span>
+            </div>
+            <h3>Amazon Fire TV Stick</h3>
+            <p>Versão leve compatível também com Fire Stick antigo (API 25+), rodando liso a 60 fps com consumo mínimo de memória.</p>
+            <span class="device-jump mono">Baixar para Fire Stick →</span>
+          </button>
+
+          <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="windows">
+            <div class="device-top">
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-windows-version>2.4.1</span></span></span>
+              <span class="mono device-arch">Win7–11</span>
+            </div>
+            <h3>Windows (do 7 ao 11)</h3>
+            <p>Janela nativa com player acoplado e instalador em 1 clique — compatível com PCs 32 e 64 bits desde o Windows 7.</p>
+            <span class="device-jump mono">Baixar para Windows →</span>
+          </button>
+
+          <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="iphone">
+            <div class="device-top">
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-ios-version>2.2.7</span></span></span>
+              <span class="mono device-arch">iOS</span>
+            </div>
+            <h3>iPhone (iOS)</h3>
+            <p>Visual Liquid Glass feito para iPhone, suporte a Picture-in-Picture (PiP) e armazenamento offline dos seus episódios.</p>
+            <span class="device-jump mono">Baixar para iPhone →</span>
+          </button>
+        </div>
+
+        <!-- Banner Especial: Roku TV e Samsung Tizen OS -->
+        <div class="coming-soon-panel glass-panel reveal">
+          <div class="coming-head">
+            <span class="status-pill status-soon">✦ Chegando em breve nas Smart TVs</span>
+            <h3>Expandindo o player para as maiores plataformas de Smart TV</h3>
+            <p>Já estamos trabalhando para levar o Lume TV Player nativamente, sem precisar de aparelhos extras, direto para a sua TV:</p>
+          </div>
+
+          <div class="coming-grid">
+            <article class="glass-card coming-card">
+              <div class="coming-card-top">
+                <div class="coming-brand roku-brand">ROKU</div>
+                <span class="mono soon-tag">EM BREVE</span>
+              </div>
+              <h4>Roku TV (Roku OS)</h4>
+              <p>
+                Versão nativa dedicada para TVs e aparelhos <strong>Roku TV</strong> com sistema <strong>Roku OS</strong> (Philco, AOC, Semp, TCL, Express e mais), mantendo toda a velocidade, áudio em PT-BR e controle remoto simples.
+              </p>
+            </article>
+
+            <article class="glass-card coming-card">
+              <div class="coming-card-top">
+                <div class="coming-brand tizen-brand">TIZEN OS</div>
+                <span class="mono soon-tag">EM BREVE</span>
+              </div>
+              <h4>Samsung Smart TV (Tizen OS / One UI Tizen)</h4>
+              <p>
+                Versão nativa para Smart TVs Samsung com sistema <strong>Tizen OS</strong> (incluindo a interface <strong>One UI Tizen</strong>), levando o seu player pessoal para organizar e assistir aos seus conteúdos direto na sua TV Samsung.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CENTRAL DE DOWNLOAD + QR CODE ==================== -->
+    <section class="section" id="baixar">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">BAIXE O PLAYER &amp; COMECE EM SEGUNDOS</span>
+          <h2>Baixe o app, <span class="text-gradient">teste grátis por 24 horas</span> e, para continuar, apoie o projeto com R$ 10,00 por 30 dias.</h2>
+          <p class="section-sub">
+            Escolha seu aparelho abaixo. No celular Android, basta abrir a câmera e apontar para o QR Code para baixar o instalador oficial na hora.
+          </p>
+          <p class="legal-inline legal-center">O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo.</p>
+        </div>
+
+        <div class="download-layout reveal">
+          <!-- Coluna 1: Como começar -->
+          <aside class="glass-panel ticket-panel">
+            <div class="ticket-glow" aria-hidden="true"></div>
+            <span class="ticket-kicker mono">COMO COMEÇAR</span>
+            <h3>24 horas grátis para testar</h3>
+            <p class="ticket-desc">
+              Ao abrir o Lume TV Player pela primeira vez, aparece <strong>Bem-vindo ao Lume TV Player</strong> com duas opções. Escolha a sua:
+            </p>
+
+            <div class="ticket-logo-preview">
+              <img src="assets/icon-lume.webp" alt="Logo oficial do Lume TV Player" width="60" height="60" loading="lazy">
+              <div class="ticket-logo-copy">
+                <strong>Sou novo aqui</strong>
+                <span>Teste grátis por 24 horas. Depois, para continuar, apoie o projeto.</span>
+              </div>
+            </div>
+            <div class="ticket-logo-preview">
+              <img src="assets/icon-lume.webp" alt="" width="60" height="60" loading="lazy">
+              <div class="ticket-logo-copy">
+                <strong>Já conheço o Lume TV</strong>
+                <span>Apoie o projeto com R$ 10,00 pelo Pix e continue por 30 dias.</span>
+              </div>
+            </div>
+
+            <div class="ticket-steps">
+              <div class="t-step">
+                <span class="t-num mono">01</span>
+                <span>Baixe e instale o Lume TV Player no seu aparelho ao lado.</span>
+              </div>
+              <div class="t-step">
+                <span class="t-num mono">02</span>
+                <span>Entre com sua <strong>conta Google</strong>. No celular abre o Google no próprio aparelho; na TV, Fire Stick ou computador aparece um <strong>QR</strong> para você fazer pelo celular.</span>
+              </div>
+              <div class="t-step">
+                <span class="t-num mono">03</span>
+                <span>Depois do teste grátis de 24 horas, para continuar usando, apoie o projeto com <strong>R$ 10,00 por 30 dias</strong>, pelo Pix dentro do app. Nada é cobrado automaticamente. Dá para apoiar antes pelo botão <strong>Pix</strong> no topo do app. <a href="#como-entrar">Veja como entrar →</a></span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Coluna 2: Seletor de Aparelhos + QR Code Dinâmico -->
+          <div class="glass-panel dl-panel">
+            <div class="dl-tabs" role="tablist" aria-label="Escolha o aparelho para baixar">
+              <button type="button" class="dl-tab is-active" role="tab" aria-selected="true" data-platform="android">Android Celular</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-platform="firestick">Fire TV Stick</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-platform="androidtv">Android TV</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-platform="windows">Windows (7 ao 11)</button>
+              <button type="button" class="dl-tab" role="tab" aria-selected="false" data-platform="iphone">iPhone (iOS)</button>
+            </div>
+
+            <div class="dl-body">
+              <div class="dl-info">
+                <div class="dl-meta">
+                  <span class="status-pill status-live" id="dlBadge">● Versão 2.3.1</span>
+                  <span class="mono dl-size" id="dlSize">APK Universal · 49,3 MB</span>
+                  <span class="dl-sync-pill" id="dlSyncPill">↻ Sincronizado com GitHub</span>
+                </div>
+
+                <h3 id="dlTitle">Lume TV Player para Celular &amp; Tablet Android</h3>
+                <p class="dl-desc" id="dlDesc">
+                  Baixe o player direto no celular ou aponte a câmera para o QR Code ao lado. Compatível com qualquer celular ou tablet Android.
+                </p>
+
+                <div class="dl-actions">
+                  <a
+                    id="dlMainBtn"
+                    class="btn btn-primary btn-lg"
+                    href="https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.1/Lume-TV-Android.apk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="dlMainBtnLabel">Baixar Lume TV Android (.apk)</span>
+                  </a>
+                </div>
+
+                <!-- Alternativas extras -->
+                <div class="dl-variants" id="dlVariants"></div>
+
+                <!-- Ajuda rápida Windows (visível só na aba Windows) -->
+                <div class="dl-howto dl-win-note" id="dlWinNote" hidden>
+                  <span class="mono howto-label">O WINDOWS NÃO ABRIU O LUMETV.EXE?</span>
+                  <p>Clique com o botão direito no <code>.zip</code> → <strong>Propriedades</strong> → marque <strong>Desbloquear</strong> e extraia de novo.</p>
+                  <p>Se o antivírus bloquear, permita o app em <strong>Segurança do Windows → Proteção contra vírus e ameaças → Histórico de proteção</strong>.</p>
+                </div>
+
+                <!-- Versão anterior: alternativa se a atual der problema -->
+                <div class="dl-prev" id="dlPrev" hidden>
+                  <div class="dl-prev-top">
+                    <span class="dl-prev-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div class="dl-prev-copy">
+                      <span class="mono howto-label">PROBLEMA COM A VERSÃO ATUAL?</span>
+                      <p class="dl-prev-lead">Instale de novo a <strong>versão anterior <span id="dlPrevVersion">2.2.7</span></strong>, que já funcionava, e continue assistindo normalmente até sair a correção.</p>
+                    </div>
+                  </div>
+                  <a id="dlPrevBtn" class="dl-prev-btn" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span id="dlPrevLabel">Baixar versão anterior</span>
+                  </a>
+                  <p class="dl-prev-note" id="dlPrevNote"></p>
+                </div>
+
+                <div class="dl-howto">
+                  <span class="mono howto-label">RESUMO RÁPIDO</span>
+                  <ol id="dlSteps">
+                    <li>Aponte a câmera do celular para o QR Code ou toque em <strong>Baixar Lume TV Android</strong>.</li>
+                    <li>Abra o arquivo <code>Lume-TV-Android.apk</code> e, se o Android pedir, permita <strong>Instalar apps desconhecidos</strong>.</li>
+                    <li>Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto) e entre com sua conta Google.</li>
+                  </ol>
+                  <a href="#como-instalar" class="guide-jump-link" id="jumpToGuideBtn">Ver guia visual passo a passo e soluções de erros →</a>
+                </div>
+              </div>
+
+              <!-- Cartão QR Code Escaneável -->
+              <div class="qr-card">
+                <div class="qr-frame">
+                  <img
+                    id="dlQrImg"
+                    src="assets/qr/qr-android.svg"
+                    alt="QR Code para baixar o Lume TV Player no celular Android"
+                    width="220"
+                    height="220"
+                  >
+                </div>
+                <strong class="qr-title" id="dlQrTitle">Aponte a câmera do celular</strong>
+                <p class="qr-sub" id="dlQrSub">Baixa o instalador oficial do player Android direto no telefone.</p>
+                <div class="qr-switch" id="qrSwitch">
+                  <button type="button" class="qr-pill is-active" data-qr="assets/qr/qr-android.svg" data-qr-title="Android Universal (49,2 MB)" data-qr-sub="Funciona em qualquer celular, TV Box ou Fire Stick.">Universal</button>
+                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-arm64.svg" data-qr-title="Android ARM64 Leve (25,3 MB)" data-qr-sub="Metade do tamanho para celulares mais novos.">ARM64 Leve</button>
+                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-firestick.svg" data-qr-title="Fire TV Stick (25,9 MB)" data-qr-sub="Versão leve 32 bits para Fire Stick (API 25+).">Fire Stick</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMO ENTRAR NO LUME TV (NOVO JEITO) ==================== -->
+    <section class="section" id="como-entrar">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">PASSO A PASSO · ENTRADA COM GOOGLE</span>
+          <h2>Como entrar no Lume TV <span class="text-gradient">(novo jeito)</span></h2>
+          <p class="section-sub">
+            A entrada agora é feita com a sua conta Google, em poucos toques. Escolha abaixo o seu aparelho e siga na ordem.
+          </p>
+        </div>
+
+        <div class="enter-grid reveal">
+          <article class="glass-card enter-card">
+            <header class="enter-head">
+              <span class="enter-tag mono">CELULAR</span>
+              <h3>Android e iPhone</h3>
+            </header>
+            <ol class="enter-steps">
+              <li>Abra o app <strong>Lume TV Player</strong>. Na tela <strong>Bem-vindo ao Lume TV Player</strong>, toque em <strong>Sou novo aqui</strong> (teste grátis de 24 horas) ou em <strong>Já conheço o Lume TV</strong> (para apoiar o projeto).</li>
+              <li>Toque em <strong>Continuar com o Google</strong>.</li>
+              <li>No navegador, escolha a sua conta Google ou crie uma nova.</li>
+              <li>Volte para o app e <strong>aguarde alguns segundos com ele aberto</strong>: a entrada é automática.</li>
+              <li>No teste grátis, marque as duas caixas e toque em <strong>Começar meu teste de 24 horas</strong>.</li>
+            </ol>
+          </article>
+
+          <article class="glass-card enter-card">
+            <header class="enter-head">
+              <span class="enter-tag mono">TV · FIRE STICK · PROJETOR · COMPUTADOR</span>
+              <h3>Entrar pelo celular</h3>
+            </header>
+            <ol class="enter-steps">
+              <li>Abra o Lume TV na TV, Fire Stick, projetor ou computador. Vai aparecer um <strong>QR code</strong> e um <strong>código</strong> na tela.</li>
+              <li>Aponte a câmera do celular para o QR code. Se preferir, abra no navegador do celular <code>lume-tv-be0.pages.dev/conta/cadastro</code> e digite o código.</li>
+              <li>No celular, entre com a sua conta Google.</li>
+              <li>Pronto: a TV ou o computador entra sozinho em alguns segundos.</li>
+            </ol>
+          </article>
+
+          <article class="glass-card enter-card enter-card-wide">
+            <header class="enter-head">
+              <span class="enter-tag mono">APOIAR O PROJETO</span>
+              <h3>Apoio de R$ 10,00 por 30 dias</h3>
+            </header>
+            <p class="enter-lead">Depois do teste grátis de 24 horas, para continuar usando, apoie o projeto pelo Pix dentro do app. Também dá para apoiar antes, pelo botão <strong>Pix</strong> no topo do app. Nada é cobrado automaticamente.</p>
+            <ol class="enter-steps">
+              <li>Marque as caixas de confirmação na tela de apoio.</li>
+              <li>Toque em <strong>Gerar Pix de R$ 10,00</strong>.</li>
+              <li>No app do seu banco, leia o QR code ou use o <strong>Pix copia e cola</strong>.</li>
+              <li>A liberação é automática, logo depois que o Pix é confirmado.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="enter-help glass-panel reveal">
+          <span class="kicker mono">PROBLEMAS COMUNS</span>
+          <div class="faq-list">
+            <div class="faq-item glass-card">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Voltei do Google e nada aconteceu</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Aguarde alguns segundos com o app aberto: a entrada é automática. Se passar de 1 minuto, toque em <strong>Continuar com o Google</strong> de novo.</p>
+              </div>
+            </div>
+            <div class="faq-item glass-card">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Apareceu “este aparelho já usou o teste grátis”</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>O teste grátis de 24 horas vale uma vez por aparelho. Para continuar usando neste aparelho, apoie o projeto com R$ 10,00 por 30 dias, pelo Pix dentro do app.</p>
+              </div>
+            </div>
+            <div class="faq-item glass-card">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Eu já tenho conta (usuário e senha antigos)</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Toque em <strong>Já tenho conta</strong>. O usuário e a senha antigos continuam funcionando normalmente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GUIA COMPLETO DE INSTALAÇÃO + ERROS COMUNS ==================== -->
+    <section class="section" id="como-instalar">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">GUIA ILUSTRADO · PASSO A PASSO &amp; SOLUÇÕES</span>
+          <h2>Como instalar em cada sistema — e resolver qualquer erro.</h2>
+          <p class="section-sub">
+            Escolha o seu aparelho abaixo para ver o passo a passo desenhado do que aparece na tela, exatamente onde tocar ou clicar e como corrigir os erros mais comuns na hora da instalação.
+          </p>
+        </div>
+
+        <div class="guide-shell glass-panel reveal">
+          <div class="guide-tabs" role="tablist" aria-label="Escolha o sistema operacional para ver o guia de instalação">
+            <button type="button" class="guide-tab is-active" role="tab" aria-selected="true" data-guide="android">Celular Android</button>
+            <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="iphone">iPhone (iOS)</button>
+            <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="firestick">Fire TV Stick</button>
+            <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="androidtv">Android TV / Google TV</button>
+            <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="windows">Windows (7 ao 11)</button>
+          </div>
+
+          <!-- Sub-seletor exclusivo do iPhone (SideStore + LocalDevVPN ou LiveContainer) -->
+          <div class="guide-subtabs" id="iphoneMethodTabs" hidden role="tablist" aria-label="Método de instalação no iPhone">
+            <button type="button" class="guide-subtab is-active" role="tab" aria-selected="true" data-ios-method="sidestore">
+              <strong>Opção 1 · SideStore + LocalDevVPN</strong>
+              <span>Renova automático pelo Wi-Fi sem precisar de PC toda semana</span>
+            </button>
+            <button type="button" class="guide-subtab" role="tab" aria-selected="false" data-ios-method="livecontainer">
+              <strong>Opção 2 · LiveContainer (via SideStore)</strong>
+              <span>Recomendado se você já atingiu o limite de 3 apps da conta Apple</span>
+            </button>
+          </div>
+
+          <div class="guide-summary" id="guideSummary"></div>
+
+          <!-- Passos com ilustrações de tela -->
+          <div class="guide-steps-grid" id="guideStepsGrid"></div>
+
+          <!-- Erros mais comuns e soluções -->
+          <div class="troubleshoot-panel" id="troubleshootPanel">
+            <div class="troubleshoot-head">
+              <div>
+                <span class="kicker mono">CENTRAL DE SOLUÇÕES · BUSCA INSTANTÂNEA</span>
+                <h3 id="troubleshootTitle">Erros mais comuns e como resolver</h3>
+              </div>
+              <span class="mono error-count-pill" id="errorCountPill">10 soluções</span>
+            </div>
+
+            <div class="troubleshoot-tools">
+              <div class="err-search-wrap">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input type="search" id="errorSearchInput" class="err-search-input" placeholder="Buscar erro ou dúvida (ex.: sem som, atualizar por cima, Fire OS 6, tela preta, YouTube, termos)..." autocomplete="off">
+                <button type="button" id="errorSearchClear" class="err-search-clear" hidden aria-label="Limpar busca">Limpar</button>
+              </div>
+              <div class="err-chips" role="group" aria-label="Filtros rápidos de problemas comuns">
+                <button type="button" class="err-chip" data-err-query="Downloader">Downloader (sem código)</button>
+                <button type="button" class="err-chip" data-err-query="som">Sem som / mudo</button>
+                <button type="button" class="err-chip" data-err-query="atualizar">Atualizar por cima</button>
+                <button type="button" class="err-chip" data-err-query="Fire OS 6">Fire Stick antigo</button>
+                <button type="button" class="err-chip" data-err-query="tela preta">Tela preta</button>
+                <button type="button" class="err-chip" data-err-query="termos">Termos / botão travado</button>
+                <button type="button" class="err-chip" data-err-query="YouTube">Onde fica o YouTube</button>
+                <button type="button" class="err-chip" data-err-query="inglês">Capas em português</button>
+              </div>
+            </div>
+
+            <div class="error-list" id="errorList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <span class="kicker mono">DÚVIDAS RÁPIDAS</span>
+          <h2>Perguntas frequentes</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>O que é o Lume TV? Ele hospeda ou disponibiliza filmes e séries?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Não. O <strong>Lume TV é exclusivamente um player de vídeo (reprodutor de mídia) e organizador pessoal</strong>. O aplicativo não hospeda, armazena, comercializa nem disponibiliza filmes, séries, canais ou arquivos de vídeo próprios. Ele serve apenas para você organizar e reproduzir seus próprios conteúdos, listas e fontes escolhidas por você. Também não nos responsabilizamos pelo uso que cada usuário faz do aplicativo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Como funciona o teste grátis de 24 horas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Baixe e abra o Lume TV Player. Na tela <strong>Bem-vindo ao Lume TV Player</strong>, toque em <strong>Sou novo aqui</strong> e entre com sua conta Google (no celular abre o Google no próprio aparelho; na TV, Fire Stick ou computador aparece um QR para fazer pelo celular). Você usa tudo por 24 horas. Depois do teste grátis, para continuar usando, é preciso apoiar o projeto com R$ 10,00 por 30 dias, pelo Pix dentro do app. Nada é cobrado automaticamente.</p>
+            </div>
+          </div>
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Como apoio o projeto?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>O apoio é feito pelo <strong>Pix dentro do próprio app</strong>, com QR code ou Pix copia e cola: <strong>R$ 10,00 por 30 dias</strong>. Nada é cobrado automaticamente; quando os 30 dias acabam, você decide se quer apoiar de novo. Você pode apoiar antes do fim do teste pelo botão <strong>Pix</strong> no topo do app, ou escolher <strong>Já conheço o Lume TV</strong> na primeira abertura.</p>
+            </div>
+          </div>
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Como entro no Lume TV pela primeira vez?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>A entrada é feita com a sua <strong>conta Google</strong>: no celular, o Google abre no navegador; na TV, Fire Stick ou computador, aparece um QR code para você ler com o celular. O passo a passo completo está em <a href="#como-entrar">Como entrar no Lume TV</a>.</p>
+            </div>
+          </div>
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Posso testar de novo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>O teste grátis de 24 horas vale uma vez por aparelho (e por conta Google). Depois dele, para continuar usando, apoie o projeto com R$ 10,00 por 30 dias, pelo Pix do app.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Quem é responsável pelo que eu assisto no aplicativo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo. Cada pessoa é responsável pelos conteúdos, listas e fontes que escolhe usar.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Como instalar usando o app Downloader?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p><strong>Não precisa de código numérico no Downloader!</strong> Os códigos numéricos do Downloader expiram ou mudam; por aqui você digita direto o endereço curto oficial que sempre baixa a última versão na hora:</p>
+              <ol>
+                <li>No Fire Stick (loja Amazon) ou na Android TV / Google TV (Play Store), instale o app <strong>Downloader</strong> (ícone laranja).</li>
+                <li>Libere a permissão <strong>Instalar apps desconhecidos → Downloader (ATIVADO)</strong> nas configurações da sua TV / Fire TV.</li>
+                <li>Abra o <strong>Downloader</strong> e clique na caixinha branca da tela inicial (<em>Enter a URL or Search Term</em>).</li>
+                <li>Digite <code>lume-tv-be0.pages.dev/fire.apk</code> (para <strong>Fire Stick</strong>) ou <code>lume-tv-be0.pages.dev/tv.apk</code> (para <strong>Android TV / Google TV / TV Box</strong>) e aperte <strong>Go</strong>.</li>
+                <li>O download inicia sozinho. Clique em <strong>Instalar → Concluído → Delete</strong>, abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço o Lume TV</strong> e entre com sua conta Google (aparece um QR para fazer pelo celular).</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Como funciona o Player YouTube integrado?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>O Lume TV traz um módulo de reprodução do YouTube sem anúncios integrado diretamente na <strong>barra superior</strong> do player. Basta clicar ou tocar em <strong>YouTube</strong> no topo da tela (Android, Fire Stick, iPhone ou Windows). Ele fica oculto automaticamente no Perfil Infantil.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Vai funcionar na minha Roku TV ou TV Samsung (Tizen OS)?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Estamos desenvolvendo as versões nativas para <strong>Roku TV (Roku OS)</strong> e <strong>Samsung Smart TV (Tizen OS / One UI Tizen)</strong>, que estão chegando em breve! Enquanto isso, se você já usa um Fire TV Stick, TV Box Android, celular Android, iPhone ou PC com Windows conectado na TV, já pode usar hoje mesmo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>O Perfil Infantil é realmente seguro para crianças?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Sim. O Modo Infantil filtra a interface para exibir apenas animações adequadas, oculta listas e conteúdos fora da faixa etária, não exibe o módulo do YouTube e permite definir PIN nos perfis adultos além de limite de tempo diário.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Funciona em computador Windows antigo, como Windows 7?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Sim! A versão <code data-windows-version>2.4.1</code> do Lume TV Player para Windows foi feita sob medida para rodar desde o <strong>Windows 7 (mesmo sem SP1, em 32 ou 64 bits)</strong> até o <strong>Windows 11</strong>, atualizando por cima de versões antigas sem erros e já com tudo empacotado em 1 clique.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aviso explícito de natureza do player -->
+        <div class="legal-notice glass-panel reveal">
+          <div class="legal-copy">
+            <span class="kicker mono">AVISO DE TRANSPARÊNCIA · PLAYER DE VÍDEO</span>
+            <h3>Software reprodutor de mídia pessoal</h3>
+            <p>
+              O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo. Cada usuário é responsável pelos conteúdos e listas que reproduz no aplicativo.
+            </p>
+          </div>
+          <div class="legal-badge">
+            <strong>100% Media Player</strong>
+            <span class="mono">Demerzel Studio</span>
+          </div>
+        </div>
+
+        <!-- Apoio voluntário via Pix -->
+        <div class="support-card glass-panel reveal" id="apoie">
+          <div class="support-copy">
+            <span class="kicker mono">APOIE ESSE PROJETO</span>
+            <h3>Apoie esse projeto</h3>
+            <p>
+              O Lume TV Player é um projeto independente e apenas um player de vídeo. Depois do teste grátis de 24 horas, para continuar usando, o apoio é de R$ 10,00 por 30 dias, pelo Pix dentro do app. Se quiser ajudar ainda mais, você pode apoiar esse projeto com qualquer quantia voluntária escaneando o QR Code Pix ao lado no app do seu banco.
+            </p>
+          </div>
+          <div class="support-qr">
+            <div class="qr-frame qr-frame-sm">
+              <img src="assets/qr/qr-pix.svg" alt="QR Code Pix para apoiar o projeto Lume TV" width="160" height="160" loading="lazy">
+            </div>
+            <span class="mono support-qr-label">Apoie via Pix · qualquer quantia</span>
+            <button type="button" class="qr-pill support-copy" data-copy-pix="d0a9a4ea-96dd-4125-b161-1d7fc83ffd1d" aria-label="Copiar chave Pix">Copiar chave Pix</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon-lume.webp" alt="" width="28" height="28">
+        <div>
+          <strong>Lume TV Player</strong>
+          <span>v<span data-mobile-version>2.3.1</span> Android e Fire Stick · v<span data-ios-version>2.2.7</span> iPhone · v<span data-windows-version>2.4.1</span> Windows</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#catalogos">Seu Acervo</a>
+        <a href="#telas-reais">O Player</a>
+        <a href="#youtube">Player YouTube</a>
+        <a href="#baixar">Baixar + QR Code</a>
+        <a href="#como-entrar">Como entrar</a>
+        <a href="#como-instalar">Como Instalar</a>
+        <a href="#apoie">Apoie esse projeto</a>
+        <a href="https://lume-music-enq.pages.dev/" target="_blank" rel="noopener" class="footer-lm">Lume Music ↗</a>
+      </div>
+
+      <p class="footer-credit">Demerzel Studio</p>
+    </div>
+    <div class="container footer-legal">
+      <p>O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo.</p>
+    </div>
+  </footer>
+
+  <!-- Toast de Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Pronto!</span>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/liquid-glass.js?v=3.1" defer></script>
+<script>
+document.querySelectorAll('[data-copy-pix]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-copy-pix'),t=b.textContent;function ok(){b.textContent='Chave copiada!';setTimeout(function(){b.textContent=t},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(k).then(ok,function(){prompt('Copie a chave Pix:',k)})}else{prompt('Copie a chave Pix:',k)}})});
+</script>
+</body>
+</html>
