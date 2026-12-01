@@ -2315,6 +2315,28 @@ a:focus-visible,
   margin-top: 6px;
 }
 
+.dl-arch-note {
+  margin-bottom: 12px;
+}
+
+.dl-arch-note[hidden] {
+  display: none;
+}
+
+.arch-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.arch-list strong {
+  color: var(--text);
+}
+
 .howto-label {
   display: block;
   font-size: 0.72rem;

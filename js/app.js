@@ -11,25 +11,29 @@
   const DOWNLOADS = {
     android: {
       badge: "● Versão 2.3.4",
-      size: "APK Universal · 49,3 MB",
+      size: "APK Universal (32 e 64 bits) · 49,3 MB",
       title: "Lume TV Player para Celular & Tablet Android",
-      desc: "Baixe o player direto no celular ou aponte a câmera para o QR Code ao lado. Compatível com qualquer celular, tablet Android ou Fire Stick (API 25+).",
+      desc: "Baixe o arquivo Universal (funciona em 32 e 64 bits) ou escolha abaixo a versão leve de 32 bits ou 64 bits conforme o seu aparelho.",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-Android.apk",
-      mainLabel: "Baixar Lume TV Android (.apk)",
+      mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
       variants: [
         {
-          label: "versão mais leve para celulares recentes",
+          label: "Versão 32 bits Leve (25,9 MB) · celulares antigos e TV Box 32 bits",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-FireStick.apk"
+        },
+        {
+          label: "Versão 64 bits Leve / ARM64 (25,4 MB) · só celulares novos",
           url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-ARM64.apk"
         }
       ],
       steps: [
-        "Aponte a câmera do celular para o QR Code ou toque em <strong>Baixar Lume TV Android</strong>.",
-        "Abra o arquivo <code>Lume-TV-Android.apk</code> e, se o Android pedir, permita <strong>Instalar apps desconhecidos</strong>.",
+        "Aponte a câmera do celular para o QR Code ou toque em <strong>Baixar Universal — 32 e 64 bits</strong> (se quiser um arquivo menor, escolha <strong>32 bits Leve</strong> ou <strong>64 bits Leve</strong> logo abaixo).",
+        "Abra o arquivo <code>.apk</code> baixado e, se o Android pedir, permita <strong>Instalar apps desconhecidos</strong>.",
         "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google."
       ],
       qr: "assets/qr/qr-android.svg",
       qrTitle: "Aponte a câmera do celular",
-      qrSub: "Baixa o instalador oficial do player Android direto no telefone.",
+      qrSub: "Baixa o instalador Universal (32 e 64 bits) direto no telefone.",
       showQrSwitch: false,
       previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-Android.apk", note: "O Android não deixa instalar uma versão mais antiga por cima da atual: desinstale o Lume TV primeiro (segure o ícone → <strong>Desinstalar</strong>), instale a anterior e entre de novo com o seu código. Se o app avisar de atualização, toque em <strong>Agora não</strong> até sair a correção." }
     },
@@ -37,43 +41,48 @@
       badge: "● Versão 2.3.4",
       size: "APK 32 bits Leve · 25,9 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
-      desc: "Compilação leve compatível até com Fire Stick mais antigo (API 25+), rodando seus vídeos em PT-BR com fluidez e áudio FFmpeg.",
+      desc: "Versão leve 32 bits compatível com todos os modelos de Fire TV Stick (API 25+), ocupando metade do espaço da versão Universal.",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-FireStick.apk",
-      mainLabel: "Baixar versão Fire Stick (.apk)",
+      mainLabel: "Baixar 32 bits Leve — Fire Stick (.apk)",
       variants: [
         {
-          label: "Universal (49,3 MB)",
+          label: "Versão Universal — 32 e 64 bits (49,3 MB)",
           url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-Android.apk"
         }
       ],
       steps: [
         "Na loja da Amazon no Fire Stick, instale o app <strong>Downloader</strong> e libere <em>Instalar apps desconhecidos</em> para ele.",
-        "<strong>Sem código:</strong> na caixinha da tela inicial do Downloader, digite <code>lume-tv-be0.pages.dev/fire.apk</code> e aperte <strong>Go</strong>.",
+        "<strong>Sem código:</strong> na caixinha da tela inicial do Downloader, digite <code>lume-tv-be0.pages.dev/fire.apk</code> (versão <strong>32 bits Leve</strong>) e aperte <strong>Go</strong>.",
         "Instale o aplicativo e apague o <code>.apk</code> ao finalizar.",
         "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google. Na TV aparece um QR para entrar pelo celular."
       ],
       qr: "assets/qr/qr-firestick.svg",
-      qrTitle: "QR Code · Fire TV Stick (25,9 MB)",
-      qrSub: "Link direto da versão leve 32 bits para Fire Stick (API 25+).",
+      qrTitle: "QR Code · 32 bits Leve (25,9 MB)",
+      qrSub: "Link direto da versão leve 32 bits para Fire Stick e aparelhos 32 bits.",
       showQrSwitch: false,
       previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-FireStick.apk", note: "No Fire Stick, desinstale o Lume TV atual primeiro (<strong>Configurações → Aplicativos → Gerenciar aplicativos instalados → Lume TV → Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code> e entre de novo com o seu código." }
     },
     androidtv: {
       badge: "● Versão 2.3.4",
-      size: "APK Universal · 49,3 MB",
-      title: "Lume TV Player para Android TV & Google TV",
-      desc: "Interface feita para o controle remoto com Top 10 da semana, capas em PT-BR, YouTube na barra superior e áudio FFmpeg.",
+      size: "APK Universal (32 e 64 bits) · 49,3 MB",
+      title: "Lume TV Player para Android TV, Google TV & TV Box",
+      desc: "Interface feita para controle remoto. Baixe a versão Universal (32 e 64 bits) ou a versão 32 bits Leve logo abaixo (metade do tamanho, ideal para TV Box e aparelhos 32 bits).",
       mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-Android.apk",
-      mainLabel: "Baixar para Android TV (.apk)",
-      variants: [],
+      mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
+      variants: [
+        {
+          label: "Versão 32 bits Leve (25,9 MB) · TV Box e Android TV 32 bits",
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-FireStick.apk"
+        }
+      ],
       steps: [
-        "Na Play Store da TV, instale o <strong>Downloader</strong> (ou <strong>Send Files to TV</strong>) e permita instalar apps desconhecidos.",
-        "<strong>Sem código numérico:</strong> na caixa do Downloader, digite <code>lume-tv-be0.pages.dev/tv.apk</code> e aperte <strong>Go</strong> (ou envie pelo celular).",
+        "Na Play Store da TV ou TV Box, instale o <strong>Downloader</strong> (ou <strong>Send Files to TV</strong>) e permita <em>Instalar apps desconhecidos</em>.",
+        "<strong>Sem código numérico no Downloader:</strong> digite <code>lume-tv-be0.pages.dev/32.apk</code> para a versão <strong>32 bits Leve (~26 MB, indicada para TV Box e Android TV 32 bits ou com pouco espaço)</strong> — ou <code>lume-tv-be0.pages.dev/tv.apk</code> para a <strong>Universal (~49 MB, 32 e 64 bits)</strong> — e aperte <strong>Go</strong>.",
         "Abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google. Na TV aparece um QR para entrar pelo celular."
       ],
       qr: "assets/qr/qr-android.svg",
-      qrTitle: "QR Code · Android TV (49,3 MB)",
-      qrSub: "Escaneie no celular para baixar e enviar para sua TV.",
+      qrTitle: "QR Code · Android TV / TV Box (49,3 MB)",
+      qrSub: "Escaneie no celular para baixar o APK Universal (32 e 64 bits) e enviar para sua TV.",
       showQrSwitch: false,
       previous: { version: "2.2.7", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.2.7/Lume-TV-2.2.7-Android.apk", note: "Na TV, desinstale o Lume TV atual primeiro (Configurações → Apps → Lume TV → <strong>Desinstalar</strong>). Depois, no Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code> e entre de novo com o seu código." }
     },
@@ -202,11 +211,11 @@
         {
           tag: "ERRO COMUM",
           q: "Apareceu “O app não foi instalado” ou “Conflito de pacote”",
-          intro: "Normalmente ocorre quando existe uma versão muito antiga assinada de forma diferente ou falta espaço livre.",
+          intro: "Normalmente ocorre quando foi baixada a versão errada (64 bits em aparelho 32 bits), existe uma versão antiga instalada ou falta espaço livre.",
           steps: [
-            "Verifique se há uma versão antiga do Lume TV instalada no celular. Se houver e for de uma versão muito anterior, desinstale a antiga primeiro e instale a <strong>v2.1.0</strong>.",
-            "Confira se o celular tem pelo menos <strong>300 MB livres</strong> de armazenamento.",
-            "Se você baixou a versão <strong>ARM64 Leve</strong> e seu celular for mais antigo (32-bit), baixe a versão <strong>APK Universal (49,2 MB)</strong>."
+            "Se você baixou a versão <strong>64 bits Leve (ARM64)</strong> e seu aparelho for 32 bits, troque pela <strong>Versão 32 bits Leve (~26 MB)</strong> ou pela <strong>Versão Universal — 32 e 64 bits (~49 MB)</strong> na seção Baixar.",
+            "Verifique se há uma versão muito antiga do Lume TV instalada. Se houver, desinstale a antiga primeiro e instale a versão atual.",
+            "Confira se o aparelho tem pelo menos <strong>300 MB livres</strong> de armazenamento."
           ]
         },
         {
@@ -697,33 +706,34 @@
     },
 
     androidtv: {
-      summary: "<strong>Android TV &amp; Google TV (TCL, Philips, Sony, Mi Box, Chromecast):</strong> o jeito mais fácil é baixar pelo <strong>Downloader</strong> direto na TV ou enviar o arquivo do celular para a TV em segundos com o <strong>Send Files to TV</strong>.",
+      summary: "<strong>Android TV, Google TV &amp; TV Box:</strong> o jeito mais fácil é baixar pelo <strong>Downloader</strong> direto na TV/Box (use <code>/32.apk</code> para a versão <strong>32 bits Leve</strong> ou <code>/tv.apk</code> para a <strong>Universal 32 e 64 bits</strong>) ou enviar o arquivo do celular com o <strong>Send Files to TV</strong>.",
       steps: [
         {
-          title: "1. Instale o Send Files to TV (ou Downloader) na Play Store da TV",
-          desc: "Abra a <strong>Google Play Store</strong> na sua TV e instale o app <strong>Send Files to TV</strong> (instale também no seu celular se quiser enviar do telefone).",
+          title: "1. Instale o Downloader (ou Send Files to TV) na Play Store da TV",
+          desc: "Abra a <strong>Google Play Store</strong> na sua TV ou TV Box e instale o app <strong>Downloader by AFTVnews</strong> (ou <strong>Send Files to TV</strong> se quiser enviar o arquivo pelo celular).",
           mock: {
-            head: "Google Play Store · TV",
+            head: "Google Play Store · TV / Box",
             rows: [
-              { label: "Send Files to TV", target: true },
-              { label: "Downloader by AFTVnews (Alternativa)" }
+              { label: "Downloader by AFTVnews (Direto na TV)", target: true },
+              { label: "Send Files to TV (Enviar do celular)" }
             ],
-            hint: "Os dois funcionam perfeitamente em qualquer Android TV / Google TV."
+            hint: "Os dois funcionam perfeitamente em Android TV, Google TV e TV Box."
           }
         },
         {
-          title: "2. Baixe no Downloader (sem código) ou envie pelo celular",
-          desc: "No <strong>Downloader</strong>: na caixa da tela inicial digite <code>lume-tv-be0.pages.dev/tv.apk</code> e aperte <strong>Go</strong> (não precisa de código numérico). Ou pelo <strong>Send Files to TV</strong>: abra <em>Receive</em> na TV e envie o APK do celular.",
+          title: "2. Baixe a versão certa no Downloader (sem código) ou envie pelo celular",
+          desc: "No <strong>Downloader</strong>: digite <code>lume-tv-be0.pages.dev/32.apk</code> para a versão <strong>32 bits Leve (~26 MB — recomendada para TV Box e Android TV 32 bits ou com pouco espaço)</strong> ou <code>lume-tv-be0.pages.dev/tv.apk</code> para a <strong>Universal (~49 MB — 32 e 64 bits)</strong> e aperte <strong>Go</strong>.",
           mock: {
-            head: "Downloader · ou Send Files",
+            head: "Downloader · Escolha o link",
             rows: [
-              { label: "lume-tv-be0.pages.dev/tv.apk (Downloader)", target: true }
+              { label: "lume-tv-be0.pages.dev/32.apk (32 bits Leve · ~26 MB)", target: true },
+              { label: "lume-tv-be0.pages.dev/tv.apk (Universal 32/64 bits · ~49 MB)" }
             ],
             actions: [
               { label: "Go (Downloader)", type: "target" },
               { label: "Receive (Send Files)", type: "link" }
             ],
-            hint: "Escolha o jeito que preferir na sua TV."
+            hint: "Na dúvida ou se a TV Box for 32 bits / tiver 8 GB, use /32.apk."
           }
         },
         {
@@ -752,14 +762,26 @@
       errorsTitle: "Erros mais comuns em Android TV / Google TV / TV Box",
       errors: [
         {
-          tag: "CÓDIGO DOWNLOADER",
-          q: "Tem código no Downloader para Android TV / Google TV?",
-          intro: "Não precisa de código numérico! A mesma caixinha do Downloader aceita o link curto direto da TV.",
+          tag: "APP NÃO INSTALADO · 32 BITS",
+          q: "Apareceu “O app não foi instalado” ou “Erro ao analisar o pacote” na TV ou TV Box",
+          intro: "Na maioria das vezes isso acontece porque a TV ou TV Box roda Android 32 bits (não aceita o arquivo 64 bits / ARM64), faltou liberar permissão de instalação, o Play Protect bloqueou ou há pouco espaço interno livre.",
           steps: [
-            "Baixe o app <strong>Downloader by AFTVnews</strong> na Google Play Store da sua TV.",
-            "Na tela inicial (Home) do Downloader, clique no campo de texto e digite: <code>lume-tv-be0.pages.dev/tv.apk</code>.",
-            "Aperte <strong>Go</strong> com o controle remoto — ele já baixa a versão mais nova do Lume TV Android sem precisar caçar arquivo no site.",
-            "Quando pedir permissão de segurança, libere <em>Fontes desconhecidas</em> para o Downloader, clique em <strong>Instalar → Concluído</strong> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google."
+            "<strong>Baixe a versão correta aqui no site:</strong> na aba <strong>Android TV / TV Box</strong> (em Baixar), escolha a <strong>Versão 32 bits Leve (~26 MB)</strong> — ou, no app Downloader, digite <code>lume-tv-be0.pages.dev/32.apk</code>. Se preferir o arquivo maior que funciona em 32 e 64 bits juntos, use a <strong>Versão Universal (~49 MB)</strong> (<code>lume-tv-be0.pages.dev/tv.apk</code>). <strong>Não baixe a versão 64 bits / ARM64</strong>, pois ela só instala em celulares 64 bits.",
+            "<strong>Libere a permissão na TV ou TV Box:</strong> abra <strong>Configurações → Apps → Acesso especial a apps → Instalar apps desconhecidos</strong> (em alguns aparelhos fica em <em>Configurações → Segurança e restrições → Fontes desconhecidas</em>) e ative para o <strong>Downloader</strong> ou gerenciador de arquivos usado.",
+            "<strong>Verifique o Google Play Protect:</strong> se aparecer aviso de bloqueio durante a instalação, selecione <strong>Mais detalhes → Instalar assim mesmo</strong>. Se continuar bloqueando, abra a <strong>Play Store → sua foto → Play Protect → Engrenagem</strong>, desative temporariamente, instale o Lume TV e reative depois.",
+            "<strong>Confira o espaço livre:</strong> TV Boxes com 8 GB enchem rápido. Vá em <strong>Configurações → Armazenamento</strong> e garanta pelo menos <strong>300 a 400 MB livres</strong> (no Downloader, apague arquivos <code>.apk</code> antigos).",
+            "<strong>Desinstale versões muito antigas antes:</strong> se já houver um Lume TV antigo instalado, remova-o primeiro em <strong>Configurações → Apps → Lume TV → Desinstalar</strong> e instale o novo arquivo."
+          ]
+        },
+        {
+          tag: "CÓDIGO DOWNLOADER",
+          q: "Tem código no Downloader para Android TV / Google TV / TV Box?",
+          intro: "Não precisa de código numérico! A mesma caixinha do Downloader aceita os links curtos oficiais que sempre baixam a última versão.",
+          steps: [
+            "Baixe o app <strong>Downloader by AFTVnews</strong> na Google Play Store da sua TV ou TV Box.",
+            "Na tela inicial (Home) do Downloader, clique no campo de texto e digite <code>lume-tv-be0.pages.dev/32.apk</code> (<strong>versão 32 bits Leve ~26 MB</strong>, recomendada para TV Box e aparelhos 32 bits ou com pouco espaço) ou <code>lume-tv-be0.pages.dev/tv.apk</code> (<strong>Universal 32 e 64 bits ~49 MB</strong>).",
+            "Aperte <strong>Go</strong> com o controle remoto — o download da versão mais nova começa sozinho.",
+            "Quando pedir permissão de segurança, libere <em>Instalar apps desconhecidos</em> para o Downloader, clique em <strong>Instalar → Concluído → Delete</strong> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google."
           ]
         },
         {
@@ -770,15 +792,6 @@
             "Vá na engrenagem <strong>Configurações → Apps → Segurança e restrições → Fontes desconhecidas</strong> (ou <em>Acesso especial a apps → Instalar apps desconhecidos</em>).",
             "Ative para o <strong>Send Files to TV</strong>, <strong>Downloader</strong> ou gerenciador de arquivos (ex.: <em>Cx File Explorer</em>).",
             "Se não abrir pelo Send Files to TV, abra o APK usando o app <strong>Cx File Explorer</strong> ou <strong>File Commander</strong> da Play Store da TV."
-          ]
-        },
-        {
-          tag: "TV BOX ANTIGA",
-          q: "TV Box antiga deu “Erro ao analisar o pacote” ou “App não instalado”",
-          intro: "Muitas TV Boxes antigas usam processador 32-bit ou Android bem antigo.",
-          steps: [
-            "Se você baixou o APK ARM64, troque para o <strong>APK Universal (49,2 MB)</strong> ou para a versão <strong>32-bit Leve (25,9 MB)</strong> na aba Fire Stick.",
-            "Confira se há pelo menos 400 MB de espaço livre nas configurações de Armazenamento da Box."
           ]
         },
         {
@@ -1011,7 +1024,7 @@
     android: "Celular Android",
     iphone: "iPhone (iOS)",
     firestick: "Fire TV Stick",
-    androidtv: "Android TV / Google TV",
+    androidtv: "Android TV / Google TV / TV Box",
     windows: "Windows (7 ao 11)"
   };
 
@@ -1299,6 +1312,9 @@
       });
     }
 
+    const dlArchNote = document.getElementById("dlArchNote");
+    if (dlArchNote) dlArchNote.hidden = !["android", "androidtv", "firestick"].includes(key);
+
     const dlWinNote = document.getElementById("dlWinNote");
     if (dlWinNote) dlWinNote.hidden = key !== "windows";
 
@@ -1399,38 +1415,51 @@
     sub.addEventListener("click", () => renderGuide("iphone", sub.dataset.iosMethod));
   });
 
-  renderGuide("android", "sidestore");
+  selectPlatform("android");
 
   // 8.6 Sincronização automática das últimas releases do GitHub (/api/releases + fallback GitHub REST)
   function applyReleaseManifest(manifest) {
     if (!manifest || !manifest.assets) return;
-    const mv = String(manifest.mobileVersion || "2.3.2");
+    const mv = String(manifest.mobileVersion || "2.3.4");
     const wv = String(manifest.windowsVersion || "2.4.6");
     const a = manifest.assets;
-    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.3.1");
+    const iv = String(manifest.iosVersion || (String(a.iphone?.file || "").match(/\d+\.\d+\.\d+/) || [])[0] || "2.3.2");
 
     if (a.androidUniversal) {
       DOWNLOADS.android.badge = `● Versão ${mv}`;
-      DOWNLOADS.android.size = `APK Universal · ${a.androidUniversal.sizeMb} MB`;
+      DOWNLOADS.android.size = `APK Universal (32 e 64 bits) · ${a.androidUniversal.sizeMb} MB`;
       DOWNLOADS.android.mainUrl = a.androidUniversal.url;
       DOWNLOADS.androidtv.badge = `● Versão ${mv}`;
-      DOWNLOADS.androidtv.size = `APK Universal · ${a.androidUniversal.sizeMb} MB`;
+      DOWNLOADS.androidtv.size = `APK Universal (32 e 64 bits) · ${a.androidUniversal.sizeMb} MB`;
       DOWNLOADS.androidtv.mainUrl = a.androidUniversal.url;
-      if (a.androidArm64) {
-        DOWNLOADS.android.variants = [{
-          label: `versão mais leve para celulares recentes`,
-          url: a.androidArm64.url
-        }];
+      DOWNLOADS.androidtv.qrTitle = `QR Code · Android TV / TV Box (${a.androidUniversal.sizeMb} MB)`;
+      const androidVars = [];
+      if (a.fireStick) {
+        androidVars.push({
+          label: `Versão 32 bits Leve (${a.fireStick.sizeMb} MB) · celulares antigos e TV Box 32 bits`,
+          url: a.fireStick.url
+        });
       }
+      if (a.androidArm64) {
+        androidVars.push({
+          label: `Versão 64 bits Leve / ARM64 (${a.androidArm64.sizeMb} MB) · só celulares novos`,
+          url: a.androidArm64.url
+        });
+      }
+      if (androidVars.length) DOWNLOADS.android.variants = androidVars;
     }
     if (a.fireStick) {
       DOWNLOADS.firestick.badge = `● Versão ${mv}`;
       DOWNLOADS.firestick.size = `APK 32 bits Leve · ${a.fireStick.sizeMb} MB`;
       DOWNLOADS.firestick.mainUrl = a.fireStick.url;
-      DOWNLOADS.firestick.qrTitle = `QR Code · Fire TV Stick (${a.fireStick.sizeMb} MB)`;
+      DOWNLOADS.firestick.qrTitle = `QR Code · 32 bits Leve (${a.fireStick.sizeMb} MB)`;
+      DOWNLOADS.androidtv.variants = [{
+        label: `Versão 32 bits Leve (${a.fireStick.sizeMb} MB) · TV Box e Android TV 32 bits`,
+        url: a.fireStick.url
+      }];
       if (a.androidUniversal) {
         DOWNLOADS.firestick.variants = [{
-          label: `Universal (${a.androidUniversal.sizeMb} MB)`,
+          label: `Versão Universal — 32 e 64 bits (${a.androidUniversal.sizeMb} MB)`,
           url: a.androidUniversal.url
         }];
       }
@@ -1483,7 +1512,7 @@
       const wRel = list.find((r) => !r.draft && !r.prerelease && /^windows-v(\d+\.\d+\.\d+)$/.test(String(r.tag_name || "")));
       const mb = (bytes, fb) => (Number.isFinite(bytes) && bytes > 0) ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : fb;
       const pick = (rel, re) => (Array.isArray(rel?.assets) ? rel.assets.find((x) => re.test(String(x?.name || ""))) : null);
-      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.3.2";
+      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "2.3.4";
       const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "2.4.6";
       const aUni = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?Android\.apk$/i);
       const aArm = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?ARM64\.apk$/i);
@@ -1496,8 +1525,8 @@
         mobileVersion: mv,
         windowsVersion: wv,
         assets: {
-          androidUniversal: { url: aUni?.browser_download_url || DOWNLOADS.android.mainUrl, sizeMb: mb(aUni?.size, "49,2") },
-          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[0].url, sizeMb: mb(aArm?.size, "25,4") },
+          androidUniversal: { url: aUni?.browser_download_url || DOWNLOADS.android.mainUrl, sizeMb: mb(aUni?.size, "49,3") },
+          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[1]?.url || "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.3.4/Lume-TV-ARM64.apk", sizeMb: mb(aArm?.size, "25,4") },
           fireStick: { url: aFs?.browser_download_url || DOWNLOADS.firestick.mainUrl, sizeMb: mb(aFs?.size, "25,9") },
           iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, file: aIos?.name, sizeMb: mb(aIos?.size, "46,4") },
           windowsInstaller: { url: wExe?.browser_download_url || DOWNLOADS.windows.mainUrl, file: wExe?.name || `Instalar-Lume-TV-${wv}.exe`, sizeMb: mb(wExe?.size, "95,2") },
