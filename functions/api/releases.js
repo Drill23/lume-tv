@@ -21,9 +21,9 @@ const FALLBACK = {
   ok: true,
   source: "fallback",
   mobileVersion: "2.3.2",
-  windowsVersion: "2.4.2",
+  windowsVersion: "2.4.4",
   mobileTag: "v2.3.2",
-  windowsTag: "windows-v2.4.2",
+  windowsTag: "windows-v2.4.4",
   iosVersion: "2.2.8",
   previous: PREVIOUS,
   assets: {
@@ -45,17 +45,17 @@ const FALLBACK = {
       sizeMb: "46,4"
     },
     windowsInstaller: {
-      url: `${DL_BASE}/download/windows-v2.4.2/Instalar-Lume-TV-2.4.2.exe`,
-      file: "Instalar-Lume-TV-2.4.2.exe",
+      url: `${DL_BASE}/download/windows-v2.4.4/Instalar-Lume-TV-2.4.4.exe`,
+      file: "Instalar-Lume-TV-2.4.4.exe",
       sizeMb: "91,6"
     },
     windowsPortable64: {
-      url: `${DL_BASE}/download/windows-v2.4.2/LumeTV-2.4.2-Win64.zip`,
-      sizeMb: "61,3"
+      url: `${DL_BASE}/download/windows-v2.4.4/LumeTV-2.4.4-Win64.zip`,
+      sizeMb: "61,2"
     },
     windowsPortable32: {
-      url: `${DL_BASE}/download/windows-v2.4.2/LumeTV-2.4.2-Win7-x86.zip`,
-      sizeMb: "57,3"
+      url: `${DL_BASE}/download/windows-v2.4.4/LumeTV-2.4.4-Win7-x86.zip`,
+      sizeMb: "57,2"
     }
   }
 };
