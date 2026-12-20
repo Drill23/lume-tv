@@ -10,20 +10,20 @@
   // 1. Dados da Central de Downloads (links oficiais + sincronizados automaticamente com GitHub)
   const DOWNLOADS = {
     android: {
-      badge: "● Versão 4.1.2",
+      badge: "● Versão 4.1.3",
       size: "APK Universal (32 e 64 bits) · 49,6 MB",
       title: "Lume TV Player para Celular & Tablet Android",
       desc: "Baixe o arquivo Universal (funciona em 32 e 64 bits) ou escolha abaixo a versão leve de 32 bits ou 64 bits conforme o seu aparelho.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-Android.apk",
       mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
       variants: [
         {
           label: "Versão 32 bits Leve (26,2 MB) · celulares antigos e TV Box 32 bits",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-FireStick.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-FireStick.apk"
         },
         {
           label: "Versão 64 bits Leve / ARM64 (25,7 MB) · aparelhos ARM64",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-ARM64.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-ARM64.apk"
         }
       ],
       steps: [
@@ -38,16 +38,16 @@
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-Android.apk", note: "O APK universal funciona em 32 e 64 bits. Se a versão nova já estiver instalada, o sistema pode exigir que você a remova antes de voltar. Salve seus dados locais antes de desinstalar e tenha seu acesso à conta em mãos." }
     },
     firestick: {
-      badge: "● Versão 4.1.2",
+      badge: "● Versão 4.1.3",
       size: "APK 32 bits Leve · 26,2 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
       desc: "Versão leve 32 bits para Fire TV Stick com Fire OS baseado em Android (API 25+), ocupando metade do espaço da versão Universal.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-FireStick.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-FireStick.apk",
       mainLabel: "Baixar 32 bits Leve — Fire Stick (.apk)",
       variants: [
         {
           label: "Versão Universal — 32 e 64 bits (49,6 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-Android.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-Android.apk"
         }
       ],
       steps: [
@@ -63,16 +63,16 @@
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-FireStick.apk", note: "No Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code>. Se a versão nova já estiver instalada, o sistema pode exigir que você a remova antes de voltar. Salve seus dados locais antes de desinstalar e tenha seu acesso à conta em mãos." }
     },
     androidtv: {
-      badge: "● Versão 4.1.2",
+      badge: "● Versão 4.1.3",
       size: "APK Universal (32 e 64 bits) · 49,6 MB",
       title: "Lume TV Player para Android TV, Google TV & TV Box",
       desc: "Interface feita para controle remoto. Baixe a versão Universal (32 e 64 bits) ou a versão 32 bits Leve logo abaixo (metade do tamanho, ideal para TV Box e aparelhos 32 bits).",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-Android.apk",
       mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
       variants: [
         {
           label: "Versão 32 bits Leve (26,2 MB) · TV Box e Android TV 32 bits",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-FireStick.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-FireStick.apk"
         }
       ],
       steps: [
@@ -119,7 +119,7 @@
       size: "Pacote iOS (.ipa) · 45,9 MB",
       title: "Lume TV Player para iPhone (iOS)",
       desc: "Visual Aurora Clara, Picture-in-Picture (PiP), capas e títulos em PT-BR, Top 10 da semana e YouTube no topo.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-iPhone.ipa",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-iPhone.ipa",
       mainLabel: "Baixar Lume TV iPhone (.ipa)",
       variants: [],
       steps: [
@@ -660,7 +660,7 @@
           q: "Fire Stick antigo deu “Erro ao analisar o pacote” ou não deixou instalar",
           intro: "Aparelhos antigos com Fire OS 6 (API 25) recusam APKs que exigem Android 8.0+.",
           steps: [
-            "Use sempre o link atualizado da versão <strong>4.1.2 Fire Stick</strong> (ou <code>lume-tv-be0.pages.dev/fire.apk</code>), compilado com suporte mantido para <strong>API 25 (Fire OS 6+)</strong>.",
+            "Use sempre o link atualizado da versão <strong>4.1.3 Fire Stick</strong> (ou <code>lume-tv-be0.pages.dev/fire.apk</code>), compilado com suporte mantido para <strong>API 25 (Fire OS 6+)</strong>.",
             "Libere pelo menos <strong>500 MB livres</strong> apagando APKs antigos em <em>Downloader › Files</em> antes de clicar em Instalar.",
             "Importante: apenas o modelo novo <em>Fire TV Stick 4K Select com Vega OS</em> não aceita APKs Android."
           ]
@@ -1515,7 +1515,7 @@
       const wRel = list.find((r) => !r.draft && !r.prerelease && /^windows-v(\d+\.\d+\.\d+)$/.test(String(r.tag_name || "")));
       const mb = (bytes, fb) => (Number.isFinite(bytes) && bytes > 0) ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : fb;
       const pick = (rel, re) => (Array.isArray(rel?.assets) ? rel.assets.find((x) => re.test(String(x?.name || ""))) : null);
-      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "4.1.2";
+      const mv = mRel ? String(mRel.tag_name).replace(/^v/, "") : "4.1.3";
       const wv = wRel ? String(wRel.tag_name).replace(/^windows-v/, "") : "4.1.2";
       const aUni = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?Android\.apk$/i);
       const aArm = pick(mRel, /^Lume-TV-(?:\d+\.\d+\.\d+-)?ARM64\.apk$/i);
@@ -1529,7 +1529,7 @@
         windowsVersion: wv,
         assets: {
           androidUniversal: { url: aUni?.browser_download_url || DOWNLOADS.android.mainUrl, sizeMb: mb(aUni?.size, "49,6") },
-          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[1]?.url || "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.2/Lume-TV-ARM64.apk", sizeMb: mb(aArm?.size, "25,7") },
+          androidArm64: { url: aArm?.browser_download_url || DOWNLOADS.android.variants[1]?.url || "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-ARM64.apk", sizeMb: mb(aArm?.size, "25,7") },
           fireStick: { url: aFs?.browser_download_url || DOWNLOADS.firestick.mainUrl, sizeMb: mb(aFs?.size, "26,2") },
           iphone: { url: aIos?.browser_download_url || DOWNLOADS.iphone.mainUrl, file: aIos?.name, sizeMb: mb(aIos?.size, "45,9") },
           windowsInstaller: { url: wExe?.browser_download_url || DOWNLOADS.windows.mainUrl, file: wExe?.name || `Instalar-Lume-TV-${wv}.exe`, sizeMb: mb(wExe?.size, "92,7") },

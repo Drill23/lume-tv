@@ -1,4 +1,4 @@
-# Lume TV Player 4.1.2 — Site oficial
+# Lume TV Player 4.1.3 — Site oficial
 
 Página oficial de apresentação e download do **Lume TV Player** no GitHub Pages:
 

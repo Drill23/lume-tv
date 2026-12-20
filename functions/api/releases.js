@@ -20,27 +20,27 @@ const PREVIOUS = {
 const FALLBACK = {
   ok: true,
   source: "fallback",
-  mobileVersion: "4.1.2",
+  mobileVersion: "4.1.3",
   windowsVersion: "4.1.2",
-  mobileTag: "v4.1.2",
+  mobileTag: "v4.1.3",
   windowsTag: "windows-v4.1.2",
   iosVersion: "4.1.2",
   previous: PREVIOUS,
   assets: {
     androidUniversal: {
-      url: `${DL_BASE}/download/v4.1.2/Lume-TV-Android.apk`,
+      url: `${DL_BASE}/download/v4.1.3/Lume-TV-Android.apk`,
       sizeMb: "49,6"
     },
     androidArm64: {
-      url: `${DL_BASE}/download/v4.1.2/Lume-TV-ARM64.apk`,
+      url: `${DL_BASE}/download/v4.1.3/Lume-TV-ARM64.apk`,
       sizeMb: "25,7"
     },
     fireStick: {
-      url: `${DL_BASE}/download/v4.1.2/Lume-TV-FireStick.apk`,
+      url: `${DL_BASE}/download/v4.1.3/Lume-TV-FireStick.apk`,
       sizeMb: "26,2"
     },
     iphone: {
-      url: `${DL_BASE}/download/v4.1.2/Lume-TV-iPhone.ipa`,
+      url: `${DL_BASE}/download/v4.1.3/Lume-TV-iPhone.ipa`,
       file: "Lume-TV-4.1.2-iPhone.ipa",
       sizeMb: "45,9"
     },
@@ -134,19 +134,19 @@ export async function onRequestGet() {
       previous: PREVIOUS,
       assets: {
         androidUniversal: {
-          url: aUni?.browser_download_url || `${DL_BASE}/download/v4.1.2/Lume-TV-Android.apk`,
+          url: aUni?.browser_download_url || `${DL_BASE}/download/v4.1.3/Lume-TV-Android.apk`,
           sizeMb: fmtMb(aUni?.size, FALLBACK.assets.androidUniversal.sizeMb)
         },
         androidArm64: {
-          url: aArm?.browser_download_url || `${DL_BASE}/download/v4.1.2/Lume-TV-ARM64.apk`,
+          url: aArm?.browser_download_url || `${DL_BASE}/download/v4.1.3/Lume-TV-ARM64.apk`,
           sizeMb: fmtMb(aArm?.size, FALLBACK.assets.androidArm64.sizeMb)
         },
         fireStick: {
-          url: aFs?.browser_download_url || `${DL_BASE}/download/v4.1.2/Lume-TV-FireStick.apk`,
+          url: aFs?.browser_download_url || `${DL_BASE}/download/v4.1.3/Lume-TV-FireStick.apk`,
           sizeMb: fmtMb(aFs?.size, FALLBACK.assets.fireStick.sizeMb)
         },
         iphone: {
-          url: aIos?.browser_download_url || `${DL_BASE}/download/v4.1.2/Lume-TV-iPhone.ipa`,
+          url: aIos?.browser_download_url || `${DL_BASE}/download/v4.1.3/Lume-TV-iPhone.ipa`,
           file: aIos?.name || FALLBACK.assets.iphone.file,
           sizeMb: fmtMb(aIos?.size, FALLBACK.assets.iphone.sizeMb)
         },
