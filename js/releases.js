@@ -2,15 +2,15 @@
 const repo = "Drill23/lume-tv-atualizacoes";
 const base = `https://github.com/${repo}/releases/download`;
 export const endpoint = `https://api.github.com/repos/${repo}/releases?per_page=30`;
-export const bundled = "4.1.4";
+export const bundled = "4.1.5";
 const bytes = {
   "Lume-TV-{v}-ARM64.apk": 27352956,
   "Lume-TV-{v}-Android.apk": 52817943,
   "Lume-TV-{v}-FireStick.apk": 27963264,
-  "Lume-TV-{v}-iPhone.ipa": 48238843,
-  "Instalar-Lume-TV-{v}.exe": 147987054,
-  "LumeTV-{v}-Win64.zip": 99166682,
-  "LumeTV-{v}-Win7-x86.zip": 94393210
+  "Lume-TV-{v}-iPhone.ipa": 48239809,
+  "Instalar-Lume-TV-{v}.exe": 147971683,
+  "LumeTV-{v}-Win64.zip": 99166768,
+  "LumeTV-{v}-Win7-x86.zip": 94393453
 };
 const templates = {
   androidUniversal: "Lume-TV-{v}-Android.apk",

@@ -128,3 +128,4 @@ body :is(.navbar-inner,.mobile-drawer){background-color:#15111fec}
   .n7-metrics { display:flex; }
   .n7-metrics button { flex:1; padding:9px 5px; font-size:13px; }
 }
+.news410 .release-fixes{max-width:75ch;margin:18px 0 28px;line-height:1.6;color:#c5c3d2;font-size:clamp(15px,1.3vw,17px)}.news410 .release-fixes strong{color:#ffffff}

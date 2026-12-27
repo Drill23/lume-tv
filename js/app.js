@@ -10,20 +10,20 @@
   // 1. Dados da Central de Downloads (links oficiais + sincronizados automaticamente com GitHub)
   const DOWNLOADS = {
     android: {
-      badge: "● Versão 4.1.4",
+      badge: "● Versão 4.1.5",
       size: "APK Universal (32 e 64 bits) · 52,8 MB",
       title: "Lume TV Player para Celular & Tablet Android",
       desc: "Android 7.1 ou posterior. O APK Universal atende aparelhos ARM de 32 e 64 bits. Para economizar espaço, escolha a versão da sua arquitetura.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-Android.apk",
       mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
       variants: [
         {
           label: "Versão 32 bits Leve (28,0 MB) · celulares antigos e TV Box 32 bits",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-FireStick.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-FireStick.apk"
         },
         {
           label: "Versão 64 bits Leve / ARM64 (27,4 MB) · aparelhos ARM64",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-ARM64.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-ARM64.apk"
         }
       ],
       steps: [
@@ -38,16 +38,16 @@
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-Android.apk", note: "O APK universal funciona em 32 e 64 bits. Se a versão nova já estiver instalada, o sistema pode exigir que você a remova antes de voltar. Salve seus dados locais antes de desinstalar e tenha seu acesso à conta em mãos." }
     },
     firestick: {
-      badge: "● Versão 4.1.4",
+      badge: "● Versão 4.1.5",
       size: "APK 32 bits Leve · 28,0 MB",
       title: "Lume TV Player para Amazon Fire TV Stick",
       desc: "Versão leve 32 bits para Fire TV Stick com Fire OS baseado em Android (API 25+), ocupando metade do espaço da versão Universal.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-FireStick.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-FireStick.apk",
       mainLabel: "Baixar 32 bits Leve — Fire Stick (.apk)",
       variants: [
         {
           label: "Versão Universal — 32 e 64 bits (52,8 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-Android.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-Android.apk"
         }
       ],
       steps: [
@@ -63,16 +63,16 @@
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-FireStick.apk", note: "No Downloader, digite <code>lume-tv-be0.pages.dev/fire-anterior.apk</code>. Se a versão nova já estiver instalada, o sistema pode exigir que você a remova antes de voltar. Salve seus dados locais antes de desinstalar e tenha seu acesso à conta em mãos." }
     },
     androidtv: {
-      badge: "● Versão 4.1.4",
+      badge: "● Versão 4.1.5",
       size: "APK Universal (32 e 64 bits) · 52,8 MB",
       title: "Lume TV Player para Android TV, Google TV & TV Box",
       desc: "Interface feita para controle remoto. Baixe a versão Universal (32 e 64 bits) ou a versão 32 bits Leve logo abaixo (metade do tamanho, ideal para TV Box e aparelhos 32 bits).",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-Android.apk",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-Android.apk",
       mainLabel: "Baixar Universal — 32 e 64 bits (.apk)",
       variants: [
         {
           label: "Versão 32 bits Leve (28,0 MB) · TV Box e Android TV 32 bits",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-FireStick.apk"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-FireStick.apk"
         }
       ],
       steps: [
@@ -87,47 +87,47 @@
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-Android.apk", note: "No Downloader, digite <code>lume-tv-be0.pages.dev/tv-anterior.apk</code>. Se a versão nova já estiver instalada, o sistema pode exigir que você a remova antes de voltar. Salve seus dados locais antes de desinstalar e tenha seu acesso à conta em mãos." }
     },
     windows: {
-      badge: "● Versão 4.1.4",
+      badge: "● Versão 4.1.5",
       size: "Instalador Universal · 148,0 MB",
       title: "Lume TV Player para Windows (7 ao 11)",
       desc: "App nativo com player acoplado. Instalador para 32 e 64 bits a partir do Windows 7, inclusive sem SP1.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.4/Instalar-Lume-TV-4.1.4.exe",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.5/Instalar-Lume-TV-4.1.5.exe",
       mainLabel: "Baixar Instalador Windows (.exe)",
       variants: [
         {
           label: "Portátil x64 (99,2 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.4/LumeTV-4.1.4-Win64.zip"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.5/LumeTV-4.1.5-Win64.zip"
         },
         {
           label: "Portátil Win7 32-bit (94,4 MB)",
-          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.4/LumeTV-4.1.4-Win7-x86.zip"
+          url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v4.1.5/LumeTV-4.1.5-Win7-x86.zip"
         }
       ],
       steps: [
-        "Baixe e execute o arquivo <code>Instalar-Lume-TV-4.1.4.exe</code>.",
+        "Baixe e execute o arquivo <code>Instalar-Lume-TV-4.1.5.exe</code>.",
         "Se o Windows bloquear a instalação, interrompa o processo e confira a origem do arquivo e o aviso de segurança.",
         "Abra o Lume TV pela Área de Trabalho, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto) e entre com sua conta Google: aparece um QR para entrar pelo celular."
       ],
-      qr: "assets/qr/qr-site.svg?v=4.1.4",
+      qr: "assets/qr/qr-site.svg?v=4.1.5",
       qrTitle: "Abrir lume-tv-be0.pages.dev",
       qrSub: "Compartilhe o link oficial do Lume TV Player.",
       showQrSwitch: false,
       previous: { version: "2.5.0", url: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/windows-v2.5.0/Instalar-Lume-TV-2.5.0.exe", note: "Feche o Lume TV e abra o instalador anterior. Ele atende a PCs de 32 e 64 bits." }
     },
     iphone: {
-      badge: "● Versão 4.1.4",
+      badge: "● Versão 4.1.5",
       size: "Pacote iOS (.ipa) · 48,2 MB",
       title: "Lume TV Player para iPhone (iOS)",
       desc: "Requer iOS 18 ou posterior. Salve o IPA em Arquivos e importe no LiveContainer ou assine com o SideStore. A instalação é manual.",
-      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-iPhone.ipa",
+      mainUrl: "https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.5/Lume-TV-4.1.5-iPhone.ipa",
       mainLabel: "Baixar Lume TV iPhone (.ipa)",
       variants: [],
       steps: [
-        "Baixe o arquivo oficial <code>Lume-TV-4.1.4-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
+        "Baixe o arquivo oficial <code>Lume-TV-4.1.5-iPhone.ipa</code> pelo Safari e salve em <strong>Arquivos</strong>.",
         "Instale via <strong>SideStore + LocalDevVPN</strong> ou dentro do <strong>LiveContainer</strong> (veja o guia ilustrado abaixo).",
         "Abra o Lume TV, escolha <strong>Sou novo aqui</strong> para testar 24 horas grátis (ou <strong>Já conheço o Lume TV</strong> para apoiar o projeto com R$ 10,00 por 30 dias) e entre com sua conta Google."
       ],
-      qr: "assets/qr/qr-iphone.svg?v=4.1.4",
+      qr: "assets/qr/qr-iphone.svg?v=4.1.5",
       qrTitle: "Baixar o IPA no iPhone",
       qrSub: "Escaneie no iPhone para baixar o pacote .ipa diretamente.",
       showQrSwitch: false,
@@ -255,7 +255,7 @@
           q: "O vídeo abre sem som (áudio mudo) ou só aparece a imagem",
           intro: "Alguns arquivos usam áudio multicanal (EAC3/AC3/DTS) ou o aparelho começa com a faixa silenciada.",
           steps: [
-            "Atualize para a versão <strong>4.1.4</strong> (código 100): ela já inclui decodificador <strong>FFmpeg integrado</strong> e proteção anti-mudo automática logo que o vídeo inicia.",
+            "Atualize para a versão <strong>4.1.5</strong> (código 101): ela já inclui decodificador <strong>FFmpeg integrado</strong> e proteção anti-mudo automática logo que o vídeo inicia.",
             "Durante a reprodução, toque no ícone de <strong>Áudio</strong> e alterne entre as faixas disponíveis (priorize <strong>Português / AAC</strong>).",
             "Se ainda ficar sem som em fone Bluetooth, desconecte/reconecte o fone e reabra o filme — o app retoma do mesmo segundo."
           ]
@@ -263,7 +263,7 @@
         {
           tag: "IDIOMA PT-BR",
           q: "Capas ou nomes dos filmes estão aparecendo em inglês",
-          intro: "Na versão 4.1.4, capas e títulos em português vêm ativados por padrão.",
+          intro: "Na versão 4.1.5, capas e títulos em português vêm ativados por padrão.",
           steps: [
             "Abra <strong>Ajustes → Reprodução</strong> dentro do Lume TV e confira se <strong>Capas e títulos em português</strong> está <strong>Ativado</strong>.",
             "Se preferir voltar ao título original em inglês, basta desligar essa mesma opção e voltar para a tela inicial."
@@ -290,7 +290,7 @@
         {
           tag: "RETOMADA",
           q: "Parei um filme no meio e ele não apareceu em Continuar Assistindo",
-          intro: "A versão 4.1.4 salva seu progresso continuamente no disco e sincroniza com o painel.",
+          intro: "A versão 4.1.5 salva seu progresso continuamente no disco e sincroniza com o painel.",
           steps: [
             "Sempre que for parar no meio, use o botão <strong>Voltar</strong> dentro do player antes de fechar o aplicativo direto pelos recentes.",
             "Ao abrir de novo (no celular, TV ou PC), o título aparece na fileira <strong>Continuar assistindo</strong> e retoma do minuto exato onde você parou."
@@ -346,11 +346,11 @@
             },
             {
               title: "4. Adicione o Lume TV (.ipa) no SideStore e abra o app",
-              desc: "Baixe o <code>Lume-TV-4.1.4-iPhone.ipa</code> aqui no site (salve em <strong>Arquivos</strong>). Com o LocalDevVPN conectado, abra <strong>SideStore → My Apps → +</strong>, escolha o <code>.ipa</code> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
+              desc: "Baixe o <code>Lume-TV-4.1.5-iPhone.ipa</code> aqui no site (salve em <strong>Arquivos</strong>). Com o LocalDevVPN conectado, abra <strong>SideStore → My Apps → +</strong>, escolha o <code>.ipa</code> e abra o Lume TV Player: escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
               mock: {
                 head: "SideStore · My Apps",
                 rows: [
-                  { label: "Lume-TV-4.1.4-iPhone.ipa" }
+                  { label: "Lume-TV-4.1.5-iPhone.ipa" }
                 ],
                 actions: [
                   { label: "+ Adicionar IPA", type: "target" },
@@ -404,11 +404,11 @@
             },
             {
               title: "4. Adicione o Lume TV (.ipa) e dê Play",
-              desc: "Baixe <code>Lume-TV-4.1.4-iPhone.ipa</code> aqui no site, abra o <strong>LiveContainer → botão +</strong>, selecione o arquivo do Lume TV, toque nele para iniciar, escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
+              desc: "Baixe <code>Lume-TV-4.1.5-iPhone.ipa</code> aqui no site, abra o <strong>LiveContainer → botão +</strong>, selecione o arquivo do Lume TV, toque nele para iniciar, escolha <strong>Sou novo aqui</strong> (24 h grátis) e entre com sua conta Google.",
               mock: {
                 head: "LiveContainer · Apps",
                 rows: [
-                  { label: "Lume TV Player (v4.1.4)", target: true }
+                  { label: "Lume TV Player (v4.1.5)", target: true }
                 ],
                 actions: [
                   { label: "+ Importar IPA", type: "link" },
@@ -495,7 +495,7 @@
           q: "Como atualizar o Lume TV no iPhone sem perder perfis nem histórico?",
           intro: "Você não precisa apagar o aplicativo antigo nem perder onde parou nos episódios.",
           steps: [
-            "Baixe o novo <code>Lume-TV-4.1.4-iPhone.ipa</code> aqui pelo Safari e salve em <strong>Arquivos</strong>.",
+            "Baixe o novo <code>Lume-TV-4.1.5-iPhone.ipa</code> aqui pelo Safari e salve em <strong>Arquivos</strong>.",
             "No <strong>SideStore</strong> ou <strong>LiveContainer</strong>, toque em <strong>+ / Importar</strong> e selecione o novo <code>.ipa</code> por cima — seus dados ficam preservados.",
             "Na primeira abertura após atualizar, marque os 2 itens dos <strong>Termos de Uso</strong> para liberar o player."
           ]
@@ -503,7 +503,7 @@
         {
           tag: "IMAGEM",
           q: "O iPhone tem som, mas fica com a tela preta",
-          intro: "A versão 4.1.4 recria a saída de vídeo ao abrir um novo arquivo, inclusive ao trocar entre 4K e 1080p.",
+          intro: "A versão 4.1.5 recria a saída de vídeo ao abrir um novo arquivo, inclusive ao trocar entre 4K e 1080p.",
           steps: [
             "Toque na tela e abra <strong>Mais → Recuperar imagem</strong>. O player tenta outro decodificador perto da posição atual.",
             "Se a imagem continuar ausente, abra <strong>Mais → Trocar versão</strong> e escolha outra opção disponível."
@@ -515,7 +515,7 @@
           intro: "Confira a chave lateral de silêncio do iPhone e as faixas do vídeo.",
           steps: [
             "Verifique se o botão físico lateral de <strong>Silencioso</strong> no iPhone está desligado e aumente o volume de mídia.",
-            "A versão <strong>4.1.4</strong> já aplica verificação anti-mudo após iniciar o player e mantém o botão rápido de <strong>Áudio</strong> para trocar para PT-BR."
+            "A versão <strong>4.1.5</strong> já aplica verificação anti-mudo após iniciar o player e mantém o botão rápido de <strong>Áudio</strong> para trocar para PT-BR."
           ]
         },
         {
@@ -663,7 +663,7 @@
           q: "Fire Stick antigo deu “Erro ao analisar o pacote” ou não deixou instalar",
           intro: "Aparelhos antigos com Fire OS 6 (API 25) recusam APKs que exigem Android 8.0+.",
           steps: [
-            "Use sempre o link atualizado da versão <strong>4.1.4 Fire Stick</strong> (ou <code>lume-tv-be0.pages.dev/fire.apk</code>), compilado com suporte mantido para <strong>API 25 (Fire OS 6+)</strong>.",
+            "Use sempre o link atualizado da versão <strong>4.1.5 Fire Stick</strong> (ou <code>lume-tv-be0.pages.dev/fire.apk</code>), compilado com suporte mantido para <strong>API 25 (Fire OS 6+)</strong>.",
             "Libere pelo menos <strong>500 MB livres</strong> apagando APKs antigos em <em>Downloader › Files</em> antes de clicar em Instalar.",
             "Importante: apenas o modelo novo <em>Fire TV Stick 4K Select com Vega OS</em> não aceita APKs Android."
           ]
@@ -673,7 +673,7 @@
           q: "Filme ou série abre com imagem perfeita, mas sem som na TV",
           intro: "Várias TVs e barras de som antigas não aceitam áudio EAC3/Surround direto pelo HDMI.",
           steps: [
-            "A versão <strong>4.1.4</strong> inclui decodificação <strong>FFmpeg por software</strong> (<code>EXTENSION_RENDERER_MODE_ON</code>) + proteção anti-mudo +2,5s ao iniciar.",
+            "A versão <strong>4.1.5</strong> inclui decodificação <strong>FFmpeg por software</strong> (<code>EXTENSION_RENDERER_MODE_ON</code>) + proteção anti-mudo +2,5s ao iniciar.",
             "Se sua TV continuar muda, abra no Fire Stick: <strong>Configurações → Tela e sons → Áudio → Áudio surround → PCM</strong> (ou Estéreo).",
             "Dentro do player, aperte <strong>OK → Áudio</strong> e teste outra faixa (ex.: <strong>Português · AAC</strong>)."
           ]
@@ -702,7 +702,7 @@
           intro: "O player grava a posição periodicamente e ao voltar pelo controle.",
           steps: [
             "Em vez de desligar direto da tomada ou apertar Home, aperte <strong>Voltar</strong> uma vez no controle para fechar o player salvando o ponto exato.",
-            "Na versão <strong>4.1.4</strong>, o ponto salvo é reaplicado automaticamente assim que o filme carrega."
+            "Na versão <strong>4.1.5</strong>, o ponto salvo é reaplicado automaticamente assim que o filme carrega."
           ]
         }
       ]
@@ -819,9 +819,9 @@
         {
           tag: "ÁUDIO / SOM",
           q: "Vídeo na Smart TV ou TV Box está sem som (áudio mudo)",
-          intro: "Faixas AC3/EAC3/DTS agora são decodificadas internamente na versão 4.1.4.",
+          intro: "Faixas AC3/EAC3/DTS agora são decodificadas internamente na versão 4.1.5.",
           steps: [
-            "Atualize para a <strong>4.1.4</strong> (FFmpeg integrado + anti-mudo automático) e priorize faixas <strong>AAC / Português</strong> dentro do player.",
+            "Atualize para a <strong>4.1.5</strong> (FFmpeg integrado + anti-mudo automático) e priorize faixas <strong>AAC / Português</strong> dentro do player.",
             "Nas configurações de som da TV/Box, mude a saída digital/HDMI de <em>Automático/Dolby</em> para <strong>PCM</strong> caso sua TV não suporte passthrough."
           ]
         },
@@ -836,7 +836,7 @@
         {
           tag: "YOUTUBE / PT-BR",
           q: "Onde fica o YouTube sem anúncios e a troca de idioma das capas?",
-          intro: "Na versão 4.1.4 tudo fica no topo e nos Ajustes.",
+          intro: "Na versão 4.1.5 tudo fica no topo e nos Ajustes.",
           steps: [
             "O botão <strong>YouTube</strong> fica agora direto na barra superior da Home (oculto no Perfil Infantil).",
             "Para desligar/ligar a tradução automática de pôsteres e nomes, abra <strong>Ajustes → Capas e títulos em português</strong>."
@@ -846,15 +846,15 @@
     },
 
     windows: {
-      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-4.1.4.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
+      summary: "<strong>Windows (7 sem SP1, 8, 10 e 11 — 32 e 64 bits):</strong> baixe o instalador em 1 clique <code>Instalar-Lume-TV-4.1.5.exe</code>. Ele atualiza por cima de versões antigas sem erros mantendo perfis e preferências.",
       steps: [
         {
           title: "1. Baixe e execute o Instalador Universal (.exe)",
-          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-4.1.4.exe</code> na pasta Downloads.",
+          desc: "Na aba <strong>Windows</strong> acima, clique em <strong>Baixar Instalador Windows (.exe)</strong> e dê dois cliques em <code>Instalar-Lume-TV-4.1.5.exe</code> na pasta Downloads.",
           mock: {
             head: "Explorador de Arquivos · Downloads",
             rows: [
-              { label: "Instalar-Lume-TV-4.1.4.exe (148,0 MB)", target: true }
+              { label: "Instalar-Lume-TV-4.1.5.exe (148,0 MB)", target: true }
             ],
             hint: "Dê dois cliques no instalador oficial (.exe)."
           }
@@ -865,8 +865,8 @@
           mock: {
             head: "Instalador do Lume TV Player",
             rows: [
-              { label: "Instalar-Lume-TV-4.1.4.exe" },
-              { label: "SHA256-Windows-4.1.4.txt" }
+              { label: "Instalar-Lume-TV-4.1.5.exe" },
+              { label: "SHA256-Windows-4.1.5.txt" }
             ],
             hint: "Se houver divergência ou o bloqueio persistir, procure o suporte."
           }
@@ -953,7 +953,7 @@
           q: "Janela abriu branca ou o vídeo fechou no PC antigo sem placa de vídeo moderna",
           intro: "Drivers antigos de vídeo no Windows 7/8 podem rejeitar aceleração padrão.",
           steps: [
-            "A versão <strong>4.1.4</strong> já detecta automaticamente Windows 7/8 e aplica fallbacks seguros contra tela preta.",
+            "A versão <strong>4.1.5</strong> já detecta automaticamente Windows 7/8 e aplica fallbacks seguros contra tela preta.",
             "Se o PC estiver sem WebView2 no Windows 10/11, execute o <strong>Instalador Universal atual (.exe)</strong> que ele baixa e instala o runtime oficial automaticamente."
           ]
         },
@@ -972,7 +972,7 @@
           intro: "Se uma versão antiga deixou o processo aberto em segundo plano, o Windows bloqueia a substituição do arquivo.",
           steps: [
             "No instalador atual, ele já fecha automaticamente processos antigos (<code>LumeTV.exe</code>, <code>mpv.exe</code>, <code>torrserver.exe</code>) antes de atualizar, preservando perfis e preferências.",
-            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-4.1.4.exe</code> por cima normalmente (não precisa desinstalar)."
+            "Se o instalador da versão anterior travar antes disso: aperte <code>Ctrl + Shift + Esc</code> para abrir o <strong>Gerenciador de Tarefas</strong>, finalize <strong>Lume TV</strong> / <strong>mpv</strong> / <strong>torrserver</strong> e rode <code>Instalar-Lume-TV-4.1.5.exe</code> por cima normalmente (não precisa desinstalar)."
           ]
         },
         {
@@ -987,7 +987,7 @@
         {
           tag: "ÁUDIO / SOM",
           q: "O vídeo toca no Windows, mas sai sem som (ou mudo no HDMI/Bluetooth)",
-          intro: "A v4.1.4 adiciona cadeia automática WASAPI → WinMM → SDL e verificação anti-mudo.",
+          intro: "A v4.1.5 inclui a cadeia automática WASAPI → WinMM → SDL e verificação anti-mudo.",
           steps: [
             "Atualize para a <strong>versão atual</strong>: se um driver falhar, o player alterna automaticamente para a próxima saída de áudio sem ficar mudo.",
             "Confira no canto do relógio do Windows (ícone de alto-falante) se o dispositivo de saída correto (TV HDMI ou fone) está selecionado antes de abrir o vídeo."
@@ -1500,15 +1500,15 @@
       const win = link.dataset.releaseType === "windows";
       link.href = "https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/" + (win ? manifest.windowsTag : manifest.mobileTag);
     }
-    if (mv !== "4.1.4") {
+    if (mv !== "4.1.5") {
       // Keep the installation instructions and example filenames in step with the buttons.
       const changes = new Map([
         ["52,8 MB", a.androidUniversal.sizeMb+" MB"], ["27,4 MB", a.androidArm64.sizeMb+" MB"],
         ["28,0 MB", a.fireStick.sizeMb+" MB"], ["148,0 MB", a.windowsInstaller.sizeMb+" MB"],
-        ["4.1.4", mv]
+        ["4.1.5", mv]
       ]);
       const update = value => {
-        if (typeof value === "string") return value.replace(/(?:52,8|27,4|28,0|148,0) MB|4\.1\.4/g, match=>changes.get(match));
+        if (typeof value === "string") return value.replace(/(?:52,8|27,4|28,0|148,0) MB|4\.1\.5/g, match=>changes.get(match));
         if (value && typeof value === "object") for (const key of Object.keys(value)) value[key]=update(value[key]);
         return value;
       };
@@ -1522,7 +1522,7 @@
   (async () => {
     if (location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname)) return;
     try {
-      const releases = await import("./releases.js?v=4.1.4");
+      const releases = await import("./releases.js?v=4.1.5");
       if (!location.hostname.endsWith(".github.io")) {
         try {
           const res = await fetch("/api/releases", {cache:"no-store", signal: AbortSignal.timeout(5500)});
