@@ -3,30 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lume TV Player 4.1.3 para TV, Windows, iPhone e Android</title>
-  <meta name="description" content="Organize seus catálogos e reproduza seus vídeos no Lume TV Player. Conheça a versão 4.1.3 para Android, Fire TV Stick, Android TV, TV Box, Windows e iPhone.">
+  <title>Lume TV Player 4.1.4 para TV, Windows, iPhone e Android</title>
+  <meta name="description" content="Conheça o motor N7, a nova marca Prisma e a reprodução de episódios com um toque. Baixe o Lume TV Player 4.1.4 para Android, TV, Fire TV Stick, Windows e iPhone.">
   <meta name="theme-color" content="#0D0B14">
-  <meta property="og:title" content="Lume TV Player 4.1.3">
-  <meta property="og:description" content="Seus vídeos, em cada tela. Conheça o visual Aurora Clara, os ajustes de sincronia e as novas opções de reprodução.">
+  <meta property="og:title" content="Lume TV Player 4.1.4">
+  <meta property="og:description" content="Seus filmes e séries com o motor N7. Veja como ele reage quando uma fonte perde velocidade e baixe a versão para seu aparelho.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lume-tv-be0.pages.dev/">
-  <meta property="og:image" content="https://lume-tv-be0.pages.dev/assets/og-lume-tv.png?v=4.1.0-2">
-  <meta property="og:image:alt" content="Ícone do Lume TV Player e a tela inicial na TV">
-  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://lume-tv-be0.pages.dev/assets/og-lume-tv.png?v=4.1.4">
+  <meta property="og:image:alt" content="Sala com a tela do Lume TV Player, o novo Prisma e Avengers: Doomsday em destaque na TV">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/icone-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icone-180.png">
-  <link rel="stylesheet" href="css/style.css?v=4.1.0">
-  <link rel="stylesheet" href="css/liquid-glass.css?v=4.1.0">
+  <link rel="icon" href="assets/favicon.svg?v=4.1.4" type="image/svg+xml">
+  <link rel="icon" href="assets/icone-64.png?v=4.1.4" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icone-180.png?v=4.1.4">
+  <link rel="stylesheet" href="css/style.css?v=4.1.4">
+  <link rel="stylesheet" href="css/liquid-glass.css?v=4.1.4">
   <link rel="stylesheet" href="css/lume-music-promo.css?v=2">
-  <link rel="stylesheet" href="css/aurora.css?v=4.1.0-3">
+  <link rel="stylesheet" href="css/aurora.css?v=4.1.4">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="navbar" id="navbar">
     <div class="navbar-inner">
       <a class="brand" href="#topo" aria-label="Lume TV Player · início">
-        <img src="assets/icon-lume.webp?v=4.1.0" alt="" width="34" height="34" class="brand-icon">
+        <img src="assets/icon-lume.webp?v=4.1.4" alt="" width="34" height="34" class="brand-icon">
         <span class="brand-text">Lume TV Player</span>
       </a>
 
@@ -73,31 +74,54 @@
 
   <main id="topo">
     <!-- ==================== HERO ==================== -->
-    <section class="launch container" aria-label="Lume TV Player 4.1.3">
+    <section class="launch container" aria-label="Lume TV Player 4.1.4">
       <div class="pitch">
-        <div class="release-line"><i></i>Lume TV Player <span>4.1.3</span></div>
+        <div class="release-line"><i></i>Lume TV Player <span data-mobile-version>4.1.4</span></div>
         <h1>Seu cinema<br><em>em cada tela.</em></h1>
-        <p>Organize seus catálogos e dê play nos seus vídeos. O visual Aurora Clara chega à TV, ao computador e ao celular.</p>
+        <p>O novo motor <strong>N7</strong> prepara o vídeo enquanto você escolhe. Se uma fonte perde velocidade, outra compatível pode ajudar a manter a cena em movimento.</p>
         <div class="launch-links"><a class="btn btn-primary" href="#baixar">Baixar o player <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="#como-instalar">Como instalar</a></div>
         <small>24 horas grátis. Depois, R$ 10 por 30 dias. <br>Sem renovação automática.</small>
       </div>
       <div class="showroom">
-        <figure id="device-view" aria-live="polite"><img id="campaign-photo" src="assets/aurora/TV.webp?v=4.1.0-2" width="1280" height="853" alt="Lume TV Player na TV com a tela inicial do Fire TV Stick e Duna em destaque" fetchpriority="high"></figure>
-        <div class="screen-picks" role="group" aria-label="Ver o player em outro aparelho">
-          <button type="button" data-screen="TV" aria-pressed="true">TV</button>
-          <button type="button" data-screen="Windows" aria-pressed="false">Windows</button>
-          <button type="button" data-screen="iPhone" aria-pressed="false">iPhone</button>
-          <button type="button" data-screen="Android" aria-pressed="false">Android</button>
+        <figure id="device-view" aria-live="polite">
+          <img id="campaign-photo" src="assets/n7/sala-1600.webp" srcset="assets/n7/sala-800.webp 800w, assets/n7/sala-1600.webp 1600w" sizes="(max-width:800px) 94vw, (max-width:1280px) 54vw, 760px" width="1600" height="900" alt="Sala com a tela inicial do Lume TV Player na televisão e Avengers: Doomsday em destaque" fetchpriority="high">
+        </figure>
+        <div class="screen-picks" role="group" aria-label="Imagens do Lume TV Player">
+          <button type="button" data-screen="sala" aria-pressed="true" aria-controls="device-view">Na sala</button>
+          <button type="button" data-screen="fire-tv" aria-pressed="false" aria-controls="device-view">Tela do Fire TV Stick</button>
         </div>
       </div>
     </section>
     <section id="destaques" class="news410 container">
       <h2>O que muda <em>na hora do play</em></h2>
       <div class="updates">
-        <article><span>01 / Sincronia</span><h3>Legenda no tempo da fala</h3><p>No Android e na TV, adiante ou atrase a legenda em passos de 0,5 ou 2 segundos sem reiniciar o vídeo. No Windows e no iPhone, ajuste também o áudio.</p></article>
-        <article><span>02 / Compatibilidade</span><h3>Se a imagem sumir</h3><p>O player no Android e no Fire TV Stick tenta recuperar a imagem e pode trocar de decodificador. A versão 4.1.0 também melhora a compatibilidade com Hi10P e VC-1.</p></article>
-        <article><span>03 / Desempenho</span><h3>Antes de apertar Assistir</h3><p>O app começa a preparar a reprodução enquanto você vê os detalhes do título. O motor nativo agora também roda em 64 bits no Android.</p></article>
+        <article><span>01 / N7</span><h3>Uma segunda fonte</h3><p>Quando duas fontes compatíveis oferecem o mesmo vídeo, o N7 pode usar as duas para carregar os próximos trechos.</p></article>
+        <article><span>02 / Episódios</span><h3>Um toque basta</h3><p>Escolha um episódio de qualquer temporada. “Preparando, aguarde…” confirma a escolha. O episódio começa sozinho quando estiver pronto.</p><button type="button" class="n7-guide" aria-haspopup="dialog">O que é “Preparando…”? <span aria-hidden="true">↗</span></button></article>
+        <article><span>03 / Idiomas</span><h3>O áudio que você escolheu</h3><p>O player procura o idioma preferido. Se você aceitar outra opção com legenda, a escolha vale para aquela sessão. Sua preferência continua salva.</p></article>
       </div>
+      <section class="n7-comparison" aria-labelledby="n7-test-title">
+        <div class="n7-info">
+          <span class="n7-caption">Teste em 4K · Fire TV Stick</span>
+          <h3 id="n7-test-title">E quando a conexão oscila?</h3>
+          <p>Durante dez minutos, as duas versões enfrentaram as mesmas quedas de velocidade. O N7 acumulou menos atraso durante a reprodução.</p>
+        </div>
+        <div class="n7-graph">
+          <div class="n7-metrics" role="group" aria-label="Escolha a medida do teste">
+            <button type="button" data-stat="atraso" aria-pressed="true">Atraso acumulado</button>
+            <button type="button" data-stat="inicio" aria-pressed="false">Primeiro quadro</button>
+          </div>
+          <div class="n7-data" aria-live="polite" aria-atomic="true">
+            <div class="n7-stat"><span>4.1.3</span><strong>120,026 s</strong><div aria-hidden="true"><i style="width:100%"></i></div></div>
+            <div class="n7-stat"><span>4.1.4 · N7</span><strong>0,333 s</strong><div aria-hidden="true"><i style="width:0.27744%"></i></div></div>
+            <p class="n7-explain">Soma dos atrasos acima de 83 ms. Quanto menor, melhor.</p>
+          </div>
+        </div>
+        <p class="n7-note">Uma execução por versão no mesmo aparelho, com duas fontes locais e os motores já ligados. A 4.1.3 exibiu a primeira imagem 71 ms antes. O resultado depende do arquivo, da conexão e das fontes disponíveis.</p>
+      </section>
+      <dialog id="n7-help" aria-label="Como funciona a preparação do vídeo">
+        <button type="button" class="n7-close" aria-label="Fechar explicação" autofocus>×</button>
+        <img src="assets/n7/preparando.webp" loading="lazy" width="840" height="945" alt="Na ficha, Preparando significa que o player está procurando uma fonte e carregando o início. Quando aparecer Assistir ou Continuar, selecione a opção. Se você já escolheu um episódio na lista, espere. Ele começará automaticamente.">
+      </dialog>
       <p class="notice410">O Lume TV Player reproduz e organiza os seus conteúdos. Não inclui filmes, séries ou canais. Os títulos exibidos nas telas são exemplos de catálogo.</p>
     </section>
 
@@ -708,17 +732,17 @@
         <div class="devices-grid reveal">
           <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="android">
             <div class="device-top">
-              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.3</span></span></span>
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.4</span></span></span>
               <span class="mono device-arch">APK</span>
             </div>
             <h3>Celular &amp; Tablet Android</h3>
-            <p>Toque duplo ±15s, envio direto para o player da TV e acesso rápido ao YouTube sem anúncios direto na barra superior.</p>
+            <p>Android 7.1 ou posterior. Escolha a versão universal para ARM de 32 e 64 bits ou a versão leve para o seu aparelho.</p>
             <span class="device-jump mono">Baixar para Android →</span>
           </button>
 
           <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="androidtv">
             <div class="device-top">
-              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.3</span></span></span>
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.4</span></span></span>
               <span class="mono device-arch">32/64-bit</span>
             </div>
             <h3>Android TV, Google TV &amp; TV Box</h3>
@@ -728,7 +752,7 @@
 
           <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="firestick">
             <div class="device-top">
-              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.3</span></span></span>
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-mobile-version>4.1.4</span></span></span>
               <span class="mono device-arch">32-bit</span>
             </div>
             <h3>Amazon Fire TV Stick</h3>
@@ -738,7 +762,7 @@
 
           <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="windows">
             <div class="device-top">
-              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-windows-version>4.1.2</span></span></span>
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-windows-version>4.1.4</span></span></span>
               <span class="mono device-arch">x86 / x64</span>
             </div>
             <h3>Windows a partir do 7</h3>
@@ -748,11 +772,11 @@
 
           <button type="button" class="glass-card device-card spotlight-card" data-jump-platform="iphone">
             <div class="device-top">
-              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-ios-version>4.1.2</span></span></span>
+              <span class="status-pill status-live"><span class="sp-dot" aria-hidden="true"></span><span>v<span data-ios-version>4.1.4</span></span></span>
               <span class="mono device-arch">iOS</span>
             </div>
             <h3>iPhone (iOS)</h3>
-            <p>Ajustes de áudio e legenda, Picture-in-Picture e episódios salvos para ver offline.</p>
+            <p>Requer iOS 18 ou posterior. Pacote IPA para importar no LiveContainer ou assinar com o SideStore.</p>
             <span class="device-jump mono">Baixar para iPhone →</span>
           </button>
         </div>
@@ -796,10 +820,10 @@
     <section class="section" id="baixar">
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker mono">BAIXE O PLAYER &amp; COMECE EM SEGUNDOS</span>
+          <span class="kicker mono">DOWNLOADS OFICIAIS</span>
           <h2>Baixe o <em class="serif-accent">Lume TV Player</em></h2>
           <p class="section-sub">
-            Escolha seu aparelho abaixo. No celular Android, basta abrir a câmera e apontar para o QR Code para baixar o instalador oficial na hora.
+            Escolha seu aparelho. Para baixar no celular, aponte a câmera para o QR da versão desejada.
           </p>
           <p class="legal-inline legal-center">O Lume TV Player é apenas um player para reproduzir vídeos e organizar o conteúdo do próprio usuário. Ele não hospeda, não armazena e não distribui filmes, séries ou canais, e não nos responsabilizamos pelo uso que cada usuário faz do aplicativo.</p>
         </div>
@@ -815,14 +839,14 @@
             </p>
 
             <div class="ticket-logo-preview">
-              <img src="assets/icon-lume.webp?v=4.1.0" alt="Logo oficial do Lume TV Player" width="60" height="60" loading="lazy">
+              <img src="assets/icon-lume.webp?v=4.1.4" alt="Logo oficial do Lume TV Player" width="60" height="60" loading="lazy">
               <div class="ticket-logo-copy">
                 <strong>Sou novo aqui</strong>
                 <span>Teste grátis por 24 horas. Depois, para continuar, apoie o projeto.</span>
               </div>
             </div>
             <div class="ticket-logo-preview">
-              <img src="assets/icon-lume.webp?v=4.1.0" alt="" width="60" height="60" loading="lazy">
+              <img src="assets/icon-lume.webp?v=4.1.4" alt="" width="60" height="60" loading="lazy">
               <div class="ticket-logo-copy">
                 <strong>Já conheço o Lume TV</strong>
                 <span>Apoie o projeto com R$ 10,00 pelo Pix e continue por 30 dias.</span>
@@ -858,9 +882,9 @@
             <div class="dl-body">
               <div class="dl-info">
                 <div class="dl-meta">
-                  <span class="status-pill status-live" id="dlBadge">● Versão 4.1.3</span>
-                  <span class="mono dl-size" id="dlSize">APK Universal (32 e 64 bits) · 49,6 MB</span>
-                  <span class="dl-sync-pill" id="dlSyncPill">Versão 4.1.3</span>
+                  <span class="status-pill status-live" id="dlBadge">● Versão 4.1.4</span>
+                  <span class="mono dl-size" id="dlSize">APK Universal (32 e 64 bits) · 52,8 MB</span>
+                  <span class="dl-sync-pill" id="dlSyncPill">Versão 4.1.4</span>
                 </div>
 
                 <h3 id="dlTitle">Lume TV Player para Celular &amp; Tablet Android</h3>
@@ -872,7 +896,7 @@
                   <a
                     id="dlMainBtn"
                     class="btn btn-primary btn-lg"
-                    href="https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.3/Lume-TV-Android.apk"
+                    href="https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v4.1.4/Lume-TV-4.1.4-Android.apk"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -883,6 +907,11 @@
                   </a>
                 </div>
 
+                <div class="n7-links">
+                  <span>Arquivos e SHA-256 no GitHub</span>
+                  <a data-release-type="mobile" href="https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/v4.1.4" target="_blank" rel="noopener noreferrer">Android, TV e iPhone</a>
+                  <a data-release-type="windows" href="https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/windows-v4.1.4" target="_blank" rel="noopener noreferrer">Windows</a>
+                </div>
                 <!-- Alternativas extras -->
                 <div class="dl-variants" id="dlVariants"></div>
 
@@ -897,7 +926,7 @@
                       <p class="dl-prev-lead">Para continuar assistindo, volte à <strong>versão anterior <span id="dlPrevVersion">2.5.0</span></strong> do seu aparelho.</p>
                     </div>
                   </div>
-                  <a id="dlPrevBtn" class="dl-prev-btn" href="#" target="_blank" rel="noopener noreferrer">
+                  <a id="dlPrevBtn" class="dl-prev-btn" href="https://github.com/Drill23/lume-tv-atualizacoes/releases/download/v2.5.0/Lume-TV-2.5.0-Android.apk" target="_blank" rel="noopener noreferrer">
                     <svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span id="dlPrevLabel">Baixar versão anterior</span>
                   </a>
@@ -909,9 +938,9 @@
                 <div class="dl-howto dl-arch-note" id="dlArchNote">
                   <span class="mono howto-label">QUAL ARQUIVO ESCOLHER? (UNIVERSAL × 32 BITS × 64 BITS)</span>
                   <ul class="arch-list">
-                    <li><strong>Universal — 32 e 64 bits (~49 MB):</strong> arquivo maior porque traz os dois sistemas juntos. Funciona na maioria dos celulares, Android TV e TV Box sem precisar saber se o aparelho é 32 ou 64 bits.</li>
-                    <li><strong>32 bits Leve (~26 MB):</strong> metade do tamanho — indicada para <strong>TV Box, Android TV, Fire Stick e celulares 32 bits</strong>, ou aparelhos com pouco espaço livre.</li>
-                    <li><strong>64 bits Leve / ARM64 (~25 MB):</strong> metade do tamanho — somente para <strong>celulares e tablets Android recentes (64 bits)</strong>. Não instala em aparelhos 32 bits.</li>
+                    <li><strong>Universal — 32 e 64 bits (~53 MB):</strong> arquivo maior porque traz os dois sistemas juntos. Funciona na maioria dos celulares, Android TV e TV Box sem precisar saber se o aparelho é 32 ou 64 bits.</li>
+                    <li><strong>32 bits Leve (~28 MB):</strong> metade do tamanho — indicada para <strong>TV Box, Android TV, Fire Stick e celulares 32 bits</strong>, ou aparelhos com pouco espaço livre.</li>
+                    <li><strong>64 bits Leve / ARM64 (~27 MB):</strong> metade do tamanho — somente para <strong>celulares e tablets Android recentes (64 bits)</strong>. Não instala em aparelhos 32 bits.</li>
                   </ul>
                 </div>
 
@@ -919,7 +948,7 @@
                 <div class="dl-howto dl-win-note" id="dlWinNote" hidden>
                   <span class="mono howto-label">O WINDOWS NÃO ABRIU O LUMETV.EXE?</span>
                   <p>Clique com o botão direito no <code>.zip</code> → <strong>Propriedades</strong> → marque <strong>Desbloquear</strong> e extraia de novo.</p>
-                  <p>Se o antivírus bloquear, permita o app em <strong>Segurança do Windows → Proteção contra vírus e ameaças → Histórico de proteção</strong>.</p>
+                  <p>Se houver um bloqueio de segurança, consulte o aviso e procure o suporte antes de abrir o arquivo.</p>
                 </div>
 
                 <div class="dl-howto">
@@ -947,9 +976,9 @@
                 <strong class="qr-title" id="dlQrTitle">Aponte a câmera do celular</strong>
                 <p class="qr-sub" id="dlQrSub">Baixa o instalador oficial do player Android direto no telefone.</p>
                 <div class="qr-switch" id="qrSwitch">
-                  <button type="button" class="qr-pill is-active" data-qr="assets/qr/qr-android.svg" data-qr-title="Android Universal (49,6 MB)" data-qr-sub="Funciona em qualquer celular, TV Box ou Fire Stick.">Universal</button>
-                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-arm64.svg" data-qr-title="Android ARM64 Leve (25,7 MB)" data-qr-sub="Metade do tamanho para celulares mais novos.">ARM64 Leve</button>
-                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-firestick.svg" data-qr-title="Fire TV Stick (26,2 MB)" data-qr-sub="Versão leve 32 bits para Fire Stick (API 25+).">Fire Stick</button>
+                  <button type="button" class="qr-pill is-active" data-qr="assets/qr/qr-android.svg" data-qr-title="Android Universal (52,8 MB)" data-qr-sub="Para aparelhos ARM de 32 e 64 bits com Android 7.1 ou posterior.">Universal</button>
+                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-arm64.svg" data-qr-title="Android ARM64 Leve (27,4 MB)" data-qr-sub="Metade do tamanho para celulares mais novos.">ARM64 Leve</button>
+                  <button type="button" class="qr-pill" data-qr="assets/qr/qr-firestick.svg" data-qr-title="Fire TV Stick (28,0 MB)" data-qr-sub="Versão leve 32 bits para Fire Stick (API 25+).">Fire Stick</button>
                 </div>
               </div>
             </div>
@@ -1199,7 +1228,7 @@
                 <li>No Fire Stick (loja Amazon) ou na Android TV / Google TV (Play Store), instale o app <strong>Downloader</strong> (ícone laranja).</li>
                 <li>Libere a permissão <strong>Instalar apps desconhecidos → Downloader (ATIVADO)</strong> nas configurações da sua TV / Fire TV.</li>
                 <li>Abra o <strong>Downloader</strong> e clique na caixinha branca da tela inicial (<em>Enter a URL or Search Term</em>).</li>
-                <li>Digite <code>lume-tv-be0.pages.dev/tv.apk</code> (<strong>Universal 32 e 64 bits</strong>, ~49 MB), <code>lume-tv-be0.pages.dev/32.apk</code> (<strong>32 bits Leve</strong>, ~26 MB — ideal para TV Box / aparelhos 32 bits ou com pouco espaço) ou <code>lume-tv-be0.pages.dev/fire.apk</code> (<strong>Fire Stick 32 bits</strong>) e aperte <strong>Go</strong>.</li>
+                <li>Digite <code>lume-tv-be0.pages.dev/tv.apk</code> (<strong>Universal 32 e 64 bits</strong>, ~53 MB), <code>lume-tv-be0.pages.dev/32.apk</code> (<strong>32 bits Leve</strong>, ~28 MB — ideal para TV Box / aparelhos 32 bits ou com pouco espaço) ou <code>lume-tv-be0.pages.dev/fire.apk</code> (<strong>Fire Stick 32 bits</strong>) e aperte <strong>Go</strong>.</li>
                 <li>O download inicia sozinho. Clique em <strong>Instalar → Concluído → Delete</strong>, abra o Lume TV Player, escolha <strong>Sou novo aqui</strong> (24 h grátis) ou <strong>Já conheço o Lume TV</strong> e entre com sua conta Google (aparece um QR para fazer pelo celular).</li>
               </ol>
             </div>
@@ -1241,7 +1270,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a" hidden>
-              <p>Sim! A versão <code data-windows-version>4.1.2</code> do Lume TV Player para Windows foi feita sob medida para rodar desde o <strong>Windows 7 (mesmo sem SP1, em 32 ou 64 bits)</strong> até as versões mais recentes. O instalador seleciona a arquitetura do computador.</p>
+              <p>Sim! A versão <code data-windows-version>4.1.4</code> do Lume TV Player para Windows foi feita sob medida para rodar desde o <strong>Windows 7 (mesmo sem SP1, em 32 ou 64 bits)</strong> até as versões mais recentes. O instalador seleciona a arquitetura do computador.</p>
             </div>
           </div>
         </div>
@@ -1286,10 +1315,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/icon-lume.webp?v=4.1.0" alt="" width="28" height="28">
+        <img src="assets/icon-lume.webp?v=4.1.4" alt="" width="28" height="28">
         <div>
           <strong>Lume TV Player</strong>
-          <span>v<span data-mobile-version>4.1.3</span> Android e Fire Stick · v<span data-ios-version>4.1.2</span> iPhone · v<span data-windows-version>4.1.2</span> Windows</span>
+          <span>v<span data-mobile-version>4.1.4</span> Android e Fire Stick · v<span data-ios-version>4.1.4</span> iPhone · v<span data-windows-version>4.1.4</span> Windows</span>
         </div>
       </div>
 
@@ -1318,8 +1347,8 @@
     <span id="toastText">Pronto!</span>
   </div>
 
-  <script src="js/aurora.js?v=4.1.0-2"></script>
-  <script src="js/app.js?v=4.1.3"></script>
+  <script src="js/aurora.js?v=4.1.4"></script>
+  <script src="js/app.js?v=4.1.4"></script>
   <script src="js/liquid-glass.js?v=3.1" defer></script>
 <script>
 document.querySelectorAll('[data-copy-pix]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-copy-pix'),t=b.textContent;function ok(){b.textContent='Chave copiada!';setTimeout(function(){b.textContent=t},2200)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(k).then(ok,function(){prompt('Copie a chave Pix:',k)})}else{prompt('Copie a chave Pix:',k)}})});
