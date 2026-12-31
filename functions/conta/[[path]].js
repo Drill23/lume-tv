@@ -31,6 +31,14 @@ export async function onRequest({ request, params }) {
   const target = ROUTES[rest];
   if (!target) return Response.redirect("https://" + PUBLIC_HOST + "/", 302);
   const url = new URL(request.url);
+  const refs = url.searchParams.getAll("ref");
+  if (rest === "cadastro" && !url.searchParams.has("pair") &&
+      refs.length === 1 && /^[a-f0-9]{32}$/.test(refs[0])) {
+    return new Response(null, { status: 302, headers: {
+      Location: "https://" + PUBLIC_HOST + "/?ref=" + refs[0],
+      "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"
+    }});
+  }
   const upstream = PANEL + target + url.search;
   if (!(await panelKnowsProxy())) return Response.redirect(upstream, 302);
   const headers = new Headers({ "X-Lume-Public-Host": PUBLIC_HOST });
