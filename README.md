@@ -1,12 +1,12 @@
-# Lume TV Player 4.1.7
+# Lume TV Player 4.1.8
 
 [Site oficial](https://lume-tv-be0.pages.dev/) · [Espelho no GitHub Pages](https://drill23.github.io/lume-tv/) · [Downloads](https://lume-tv-be0.pages.dev/#baixar)
 
 ![Prisma na tela inicial do Lume TV Player no Fire TV Stick](assets/n7/fire-tv-1600.webp)
 
-## Novidades da 4.1.7
+## Novidades da 4.1.8
 
-Melhoramos a atualização do aplicativo e as orientações para retomar uma instalação interrompida. Quem chega por um link de indicação pode conhecer o Lume TV antes de criar uma conta.
+Agora você pode filtrar filmes e séries em Minha lista e conferir dois Top 10 da semana. Também corrigimos capas em Destaques, ajustamos os cartões e melhoramos a seleção de áudio em vídeos 4K.
 
 ## N7 e Prisma
 
@@ -18,8 +18,8 @@ O site compara a versão 4.1.3 com a 4.1.4 em uma execução por motor, no mesmo
 
 ## Instalação
 
-- [Android, Android TV, TV Box, Fire TV Stick e iPhone](https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/v4.1.7)
-- [Windows 7 a 11, instalador e edições portáteis](https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/windows-v4.1.7)
+- [Android, Android TV, TV Box, Fire TV Stick e iPhone](https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/v4.1.8)
+- [Windows 7 a 11, instalador e edições portáteis](https://github.com/Drill23/lume-tv-atualizacoes/releases/tag/windows-v4.1.8)
 - [Guia de instalação e ajuda](https://lume-tv-be0.pages.dev/#como-instalar)
 
 A página inclui uma versão completa dos links para uso em caso de indisponibilidade da API. O site e o espelho consultam as versões públicas no GitHub e validam os arquivos antes de atualizar as abas. A alternativa manual 2.5.0 é independente.
